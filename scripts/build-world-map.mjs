@@ -202,9 +202,19 @@ function pathOf(rings, offsetY) {
     .join('');
 }
 
+/** Share of the largest ring's area a ring needs to count towards the country's box. */
+const MAIN_SHARE = 0.1;
+
+/**
+ * Bounds of the country's main parts: far-flung small islands (Chatham Islands across the
+ * date line, the Aleutians) would otherwise stretch the box over the whole map.
+ */
 function boxOf(rings) {
-  const xs = rings.flat().map((p) => p[0]);
-  const ys = rings.flat().map((p) => p[1]);
+  const areas = rings.map(area);
+  const big = Math.max(...areas);
+  const main = rings.filter((_, i) => areas[i] >= big * MAIN_SHARE);
+  const xs = main.flat().map((p) => p[0]);
+  const ys = main.flat().map((p) => p[1]);
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 
