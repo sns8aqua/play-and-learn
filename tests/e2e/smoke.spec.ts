@@ -58,3 +58,28 @@ test('mobile menu opens, navigates and closes', async ({ page }) => {
   await expect(menu).toBeHidden();
   await expect(button).toBeFocused();
 });
+
+test('game cards are compact rows on phones and full cards on desktop', async ({ page }) => {
+  const layout = async () => {
+    const card = page.getByRole('article', { name: 'Trivia Battle' });
+    const [c, h, b] = await Promise.all([
+      card.boundingBox(),
+      card.getByRole('heading').boundingBox(),
+      card.getByRole('button', { name: 'Play' }).boundingBox(),
+    ]);
+    return { c: c!, h: h!, b: b! };
+  };
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/general');
+  const phone = await layout();
+  // Play sits to the right of the text, inside a short card.
+  expect(phone.b.x).toBeGreaterThan(phone.h.x + phone.h.width - 1);
+  expect(phone.b.height).toBeGreaterThanOrEqual(44);
+  expect(phone.c.height).toBeLessThan(160);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const desktop = await layout();
+  // Play is a wide button under the text.
+  expect(desktop.b.y).toBeGreaterThan(desktop.h.y + desktop.h.height);
+  expect(desktop.b.width).toBeGreaterThan(desktop.c.width * 0.8);
+});
