@@ -1,4 +1,4 @@
-import type { GameOutcome, GameRecord, Player, ProfileStats } from './types';
+import type { GameOutcome, GameParticipant, GameRecord, Player, ProfileStats } from './types';
 
 export const HISTORY_CAP = 300;
 
@@ -6,8 +6,22 @@ export type Aggregates = Record<string, ProfileStats>;
 
 export const emptyStats = (): ProfileStats => ({ wins: 0, games: 0, points: 0, bestByGame: {} });
 
-/** Natural comparable value for a participant: metric when the game defines one, else score. */
-const natural = (p: { score: number; metric?: number }) => p.metric ?? p.score;
+/** `bestByGame` key: the game id, or `gameId:variant` so variants never share a best. */
+export const bestKey = (gameId: string, variant?: string): string =>
+  variant ? `${gameId}:${variant}` : gameId;
+
+/**
+ * Natural comparable value for a participant: the metric when the game defines one, else the
+ * score. For a lower-is-better metric a missing value means "not measured" (for example a player
+ * who did not finish), so there is no value at all rather than a score that would read as a best.
+ */
+export function naturalValue(
+  p: { score: number; metric?: number },
+  lowerIsBetter?: boolean,
+): number | undefined {
+  if (p.metric !== undefined) return p.metric;
+  return lowerIsBetter ? undefined : p.score;
+}
 
 function better(lowerIsBetter: boolean | undefined, a: number, b: number | undefined): boolean {
   if (b === undefined) return true;
@@ -44,35 +58,38 @@ export function buildRecord(
     participants,
     ...(outcome.metricLabel ? { metricLabel: outcome.metricLabel } : {}),
     ...(outcome.lowerIsBetter ? { lowerIsBetter: true } : {}),
+    ...(outcome.variant ? { variant: outcome.variant } : {}),
   };
 }
 
-/** True when this record's value for a profile beats their stored best for the game. */
+/** True when a participant's value in this record beats their stored best (same game and variant). */
 export function isPersonalBest(
   aggregates: Aggregates,
-  gameId: string,
-  profileId: string,
-  value: number,
-  lowerIsBetter?: boolean,
+  record: Pick<GameRecord, 'gameId' | 'variant' | 'lowerIsBetter'>,
+  participant: Pick<GameParticipant, 'profileId' | 'score' | 'metric'>,
 ): boolean {
-  const best = aggregates[profileId]?.bestByGame[gameId];
-  return best !== undefined && better(lowerIsBetter, value, best);
+  const value = naturalValue(participant, record.lowerIsBetter);
+  const best =
+    aggregates[participant.profileId]?.bestByGame[bestKey(record.gameId, record.variant)];
+  return value !== undefined && best !== undefined && better(record.lowerIsBetter, value, best);
 }
 
 /** Applies a record to aggregates (pure). Aggregates are never trimmed by the history cap. */
 export function applyRecord(aggregates: Aggregates, record: GameRecord): Aggregates {
   const next: Aggregates = { ...aggregates };
+  const key = bestKey(record.gameId, record.variant);
   for (const p of record.participants) {
     const prev = next[p.profileId] ?? emptyStats();
-    const value = natural(p);
-    const best = prev.bestByGame[record.gameId];
+    const value = naturalValue(p, record.lowerIsBetter);
+    const best = prev.bestByGame[key];
     next[p.profileId] = {
       wins: prev.wins + (p.won ? 1 : 0),
       games: prev.games + 1,
       points: prev.points + p.score,
-      bestByGame: better(record.lowerIsBetter, value, best)
-        ? { ...prev.bestByGame, [record.gameId]: value }
-        : prev.bestByGame,
+      bestByGame:
+        value !== undefined && better(record.lowerIsBetter, value, best)
+          ? { ...prev.bestByGame, [key]: value }
+          : prev.bestByGame,
     };
   }
   return next;

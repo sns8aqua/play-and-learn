@@ -53,6 +53,11 @@ export function isAppSettings(v: unknown): v is AppSettings {
   );
 }
 
+/** Variants are short labels such as `4x3`; anything else in a save or backup is rejected. */
+export const MAX_VARIANT_LENGTH = 24;
+export const isVariant = (v: unknown): v is string =>
+  isStr(v) && v.length > 0 && v.length <= MAX_VARIANT_LENGTH && /^[\w .-]+$/.test(v);
+
 function isParticipant(v: unknown): v is GameParticipant {
   return (
     isObject(v) &&
@@ -73,7 +78,8 @@ export function isGameRecord(v: unknown): v is GameRecord {
     Array.isArray(v.participants) &&
     v.participants.every(isParticipant) &&
     (v.metricLabel === undefined || isStr(v.metricLabel)) &&
-    (v.lowerIsBetter === undefined || typeof v.lowerIsBetter === 'boolean')
+    (v.lowerIsBetter === undefined || typeof v.lowerIsBetter === 'boolean') &&
+    (v.variant === undefined || isVariant(v.variant))
   );
 }
 

@@ -1,4 +1,4 @@
-import { SCHEMA_VERSION } from './migrations';
+import { migrateState, SCHEMA_VERSION } from './migrations';
 import type { AppSettings, Profile } from './types';
 import {
   isAppSettings,
@@ -46,17 +46,19 @@ export function parseBackup(text: string): ImportResult {
     return { ok: false, error: 'The profiles in this backup are damaged.' };
   if (!isAppSettings(raw.settings))
     return { ok: false, error: 'The settings in this backup are damaged.' };
-  if (!isHistoryData(raw.history))
+  // Older backups are upgraded exactly like older saves, then validated.
+  const history = migrateState('history', raw.history, raw.version);
+  if (!isHistoryData(history))
     return { ok: false, error: 'The history in this backup is damaged.' };
   return {
     ok: true,
     data: {
       app: BACKUP_APP,
-      version: raw.version,
+      version: SCHEMA_VERSION,
       exportedAt: typeof raw.exportedAt === 'number' ? raw.exportedAt : 0,
       profiles: raw.profiles,
       settings: raw.settings,
-      history: raw.history,
+      history,
     },
   };
 }

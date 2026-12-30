@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Trophy } from 'lucide-react';
 import { EmptyState } from '@/components/EmptyState';
-import { buildLeaderboard, type Period } from '@/core/leaderboard';
+import { buildLeaderboard, variantsOf, type Period } from '@/core/leaderboard';
 import { GAMES } from '@/games/registry';
 import { useHistoryStore } from '@/platform/stores/historyStore';
 import { useProfilesStore } from '@/platform/stores/profilesStore';
+import { LeaderboardTable } from './LeaderboardTable';
 
 const PERIODS: { id: Period; label: string }[] = [
   { id: 'all', label: 'All time' },
@@ -20,6 +21,7 @@ export function LeaderboardPage() {
   const profiles = useProfilesStore((s) => s.profiles);
   const [period, setPeriod] = useState<Period>('all');
   const [gameId, setGameId] = useState('');
+  const [variant, setVariant] = useState('');
   const [now] = useState(Date.now); // fixed at page open; reopening refreshes the window
 
   const gameName = (id: string) => GAMES.find((g) => g.id === id)?.name ?? id;
@@ -30,6 +32,7 @@ export function LeaderboardPage() {
       ),
     [records],
   );
+  const variants = useMemo(() => (gameId ? variantsOf(records, gameId) : []), [records, gameId]);
 
   const rows = useMemo(
     () =>
@@ -40,21 +43,35 @@ export function LeaderboardPage() {
         period,
         now,
         gameId: gameId || undefined,
+        variant: variant || undefined,
       }),
-    [records, aggregates, profiles, period, gameId, now],
+    [records, aggregates, profiles, period, gameId, variant, now],
   );
   const avatar = (id: string) => profiles.find((p) => p.id === id)?.avatar ?? '🙂';
   const metric = records.find((r) => r.gameId === gameId && r.metricLabel);
-  const bestLabel = metric?.metricLabel ?? 'Best score';
+  // A best is only meaningful within one variant: hide the column while variants are mixed.
+  const mixed = variants.length > 1 && !variant;
+  const bestLabel = gameId && !mixed ? (metric?.metricLabel ?? 'Best score') : undefined;
+  const caption = [
+    gameId ? gameName(gameId) : 'Overall',
+    variant,
+    'leaderboard,',
+    PERIODS.find((p) => p.id === period)!.label,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className="flex flex-col gap-5">
       <h1 className="text-4xl font-bold">Leaderboard</h1>
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <select
           aria-label="Game"
           value={gameId}
-          onChange={(e) => setGameId(e.target.value)}
+          onChange={(e) => {
+            setGameId(e.target.value);
+            setVariant('');
+          }}
           className={SELECT}
         >
           <option value="">Overall</option>
@@ -64,6 +81,21 @@ export function LeaderboardPage() {
             </option>
           ))}
         </select>
+        {variants.length > 0 && (
+          <select
+            aria-label="Variant"
+            value={variant}
+            onChange={(e) => setVariant(e.target.value)}
+            className={SELECT}
+          >
+            <option value="">All variants</option>
+            {variants.map((v) => (
+              <option key={v} value={v}>
+                {v}
+              </option>
+            ))}
+          </select>
+        )}
         <select
           aria-label="Time period"
           value={period}
@@ -77,6 +109,9 @@ export function LeaderboardPage() {
           ))}
         </select>
       </div>
+      {mixed && rows.length > 0 && (
+        <p className="text-muted">Pick a variant to see the best for each one.</p>
+      )}
 
       {rows.length === 0 ? (
         <EmptyState
@@ -85,56 +120,7 @@ export function LeaderboardPage() {
           message="Play a game with saved profiles and the results will show up here. Guests are not listed."
         />
       ) : (
-        <div className="overflow-x-auto rounded-card bg-surface shadow-card">
-          <table className="w-full text-left">
-            <caption className="sr-only">
-              {gameId ? gameName(gameId) : 'Overall'} leaderboard,{' '}
-              {PERIODS.find((p) => p.id === period)!.label}
-            </caption>
-            <thead>
-              <tr className="border-b border-edge text-sm text-muted">
-                <th scope="col" className="p-3">
-                  #
-                </th>
-                <th scope="col" className="p-3">
-                  Player
-                </th>
-                <th scope="col" className="p-3">
-                  Wins
-                </th>
-                <th scope="col" className="p-3">
-                  Win rate
-                </th>
-                <th scope="col" className="p-3">
-                  Games
-                </th>
-                <th scope="col" className="p-3">
-                  Points
-                </th>
-                {gameId && (
-                  <th scope="col" className="p-3">
-                    {bestLabel}
-                  </th>
-                )}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r, i) => (
-                <tr key={r.profileId} className="border-b border-indigo-50 text-lg">
-                  <td className="p-3 font-bold">{i + 1}</td>
-                  <th scope="row" className="p-3 font-bold">
-                    <span aria-hidden>{avatar(r.profileId)}</span> {r.name}
-                  </th>
-                  <td className="p-3">{r.wins}</td>
-                  <td className="p-3">{Math.round(r.winRate * 100)}%</td>
-                  <td className="p-3">{r.games}</td>
-                  <td className="p-3">{r.points}</td>
-                  {gameId && <td className="p-3">{r.best}</td>}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <LeaderboardTable rows={rows} caption={caption} bestLabel={bestLabel} avatar={avatar} />
       )}
     </div>
   );

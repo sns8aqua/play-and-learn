@@ -167,6 +167,8 @@ describe('end of game', () => {
     expect(r.winnerIds).toEqual(['p0']);
     expect(r.metricLabel).toBe('Moves');
     expect(r.lowerIsBetter).toBe(true);
+    // Phase 13: the board size is the variant, so bests are kept per size.
+    expect(r.variant).toBe('4x3');
     expect(selectCurrentPlayerId(s)).toBeNull();
     expect(run(s, { type: 'flip', index: 0 })).toBe(s);
   });

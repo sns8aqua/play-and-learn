@@ -105,9 +105,10 @@ describe('solo history rule', () => {
     expect(rec.participants[0]!.won).toBe(false);
     const agg = applyRecord({}, rec);
     expect(agg.prof0).toMatchObject({ wins: 0, games: 1, points: 40, bestByGame: { g: 40 } });
-    expect(isPersonalBest(agg, 'g', 'prof0', 50)).toBe(true);
-    expect(isPersonalBest(agg, 'g', 'prof0', 30)).toBe(false);
-    expect(isPersonalBest({}, 'g', 'prof0', 30)).toBe(false);
+    const part = (score: number) => ({ profileId: 'prof0', score });
+    expect(isPersonalBest(agg, { gameId: 'g' }, part(50))).toBe(true);
+    expect(isPersonalBest(agg, { gameId: 'g' }, part(30))).toBe(false);
+    expect(isPersonalBest({}, { gameId: 'g' }, part(30))).toBe(false);
   });
   it('still records wins with two players', async () => {
     const { buildRecord } = await import('./history');

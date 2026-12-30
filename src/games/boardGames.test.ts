@@ -102,7 +102,7 @@ describe('solo history', () => {
     }
     const stats = useHistoryStore.getState().aggregates['profile-s']!;
     expect(stats).toMatchObject({ games: 1, wins: 0 });
-    expect(stats.bestByGame['memory-match']).toBe(6); // a perfect game: one move per pair
+    expect(stats.bestByGame['memory-match:4x3']).toBe(6); // a perfect game: one move per pair
   });
 });
 

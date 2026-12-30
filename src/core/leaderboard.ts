@@ -1,4 +1,4 @@
-import type { Aggregates } from './history';
+import { naturalValue, type Aggregates } from './history';
 import type { GameRecord } from './types';
 
 export type Period = 'all' | 'month' | 'week';
@@ -37,6 +37,15 @@ interface Input {
   period: Period;
   now: number;
   gameId?: string;
+  /** Per-game boards only: keep just this variant (for example one Memory board size). */
+  variant?: string;
+}
+
+/** Variants recorded for a game, sorted; empty when the game has none. */
+export function variantsOf(records: readonly GameRecord[], gameId: string): string[] {
+  const set = new Set<string>();
+  for (const r of records) if (r.gameId === gameId && r.variant) set.add(r.variant);
+  return [...set].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 }
 
 /**
@@ -50,6 +59,7 @@ export function buildLeaderboard({
   period,
   now,
   gameId,
+  variant,
 }: Input): LeaderboardRow[] {
   const rows: LeaderboardRow[] = [];
   if (period === 'all' && !gameId) {
@@ -68,9 +78,10 @@ export function buildLeaderboard({
   }
 
   const cutoff = periodCutoff(period, now);
-  const acc = new Map<string, LeaderboardRow & { lower?: boolean }>();
+  const acc = new Map<string, LeaderboardRow>();
   for (const r of records) {
     if (r.finishedAt < cutoff || (gameId && r.gameId !== gameId)) continue;
+    if (gameId && variant && r.variant !== variant) continue;
     for (const p of r.participants) {
       const row = acc.get(p.profileId) ?? {
         profileId: p.profileId,
@@ -84,17 +95,16 @@ export function buildLeaderboard({
       row.wins += p.won ? 1 : 0;
       row.points += p.score;
       if (gameId) {
-        const v = p.metric ?? p.score;
         const lower = r.lowerIsBetter === true;
-        row.lower = lower;
-        if (row.best === undefined || (lower ? v < row.best : v > row.best)) row.best = v;
+        const v = naturalValue(p, lower);
+        if (v !== undefined && (row.best === undefined || (lower ? v < row.best : v > row.best)))
+          row.best = v;
       }
       acc.set(p.profileId, row);
     }
   }
   for (const row of acc.values()) {
     row.winRate = row.wins / row.games;
-    delete row.lower;
     rows.push(row);
   }
   return rows.sort(compareRows);

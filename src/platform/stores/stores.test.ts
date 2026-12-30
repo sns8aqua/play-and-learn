@@ -214,4 +214,32 @@ describe('persisted stores', () => {
     await useProfilesStore.persist.rehydrate();
     expect(useProfilesStore.getState().profiles).toEqual([profile]);
   });
+
+  it('upgrades a version 1 history save: the mixed Memory best goes, everything else stays', async () => {
+    const record = {
+      id: 'r1',
+      gameId: 'memory-match',
+      finishedAt: 1,
+      metricLabel: 'Moves',
+      lowerIsBetter: true,
+      participants: [{ profileId: 'x', name: 'Zed', score: 3, won: false, metric: 12 }],
+    };
+    const stats = { wins: 2, games: 5, points: 60 };
+    localStorage.setItem(
+      'pal:v1:history',
+      JSON.stringify({
+        state: {
+          records: [record],
+          aggregates: { x: { ...stats, bestByGame: { 'memory-match': 12, 'flag-challenge': 30 } } },
+        },
+        version: 1,
+      }),
+    );
+    await useHistoryStore.persist.rehydrate();
+    const h = useHistoryStore.getState();
+    expect(h.records).toEqual([record]);
+    expect(h.aggregates).toEqual({ x: { ...stats, bestByGame: { 'flag-challenge': 30 } } });
+    expect(useNoticeStore.getState().notices).toEqual([]);
+    expect(JSON.parse(localStorage.getItem('pal:v1:history')!).version).toBe(2);
+  });
 });

@@ -81,6 +81,11 @@ export interface GameOutcome {
   metricLabel?: string;
   metrics?: Record<string, number>;
   lowerIsBetter?: boolean;
+  /**
+   * Optional game variant (board size, grid...). Bests are kept per variant so a 4x3 and a
+   * 6x5 Memory game never compete. Short and human-readable: it is shown on the leaderboard.
+   */
+  variant?: string;
 }
 
 export interface GameViewProps<S, A> {
@@ -119,13 +124,18 @@ export interface GameRecord {
   participants: GameParticipant[];
   metricLabel?: string;
   lowerIsBetter?: boolean;
+  /** Copied from GameOutcome.variant. */
+  variant?: string;
 }
 
 export interface ProfileStats {
   wins: number;
   games: number;
   points: number;
-  /** Best natural value per game id (score, or metric when the game defines one). */
+  /**
+   * Best natural value (score, or metric when the game defines one), keyed by `bestKey`:
+   * `gameId`, or `gameId:variant` when the game reports a variant.
+   */
   bestByGame: Record<string, number>;
 }
 

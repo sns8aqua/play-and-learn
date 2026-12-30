@@ -100,16 +100,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
         personalBests = session.players
           .filter((p) => {
             const part = record.participants.find((r) => r.profileId === p.profileId);
-            return (
-              part !== undefined &&
-              isPersonalBest(
-                history.aggregates,
-                record.gameId,
-                part.profileId,
-                part.metric ?? part.score,
-                record.lowerIsBetter,
-              )
-            );
+            return part !== undefined && isPersonalBest(history.aggregates, record, part);
           })
           .map((p) => p.id);
         history.record(record);

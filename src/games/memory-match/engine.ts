@@ -130,5 +130,7 @@ export function selectResult(s: MemState): GameOutcome | null {
     metricLabel: 'Moves',
     metrics: s.moves,
     lowerIsBetter: true,
+    // Bests are kept per board size (Phase 13): a 4x3 game never competes with a 6x5 one.
+    ...(s.size ? { variant: s.size.id } : {}),
   };
 }
