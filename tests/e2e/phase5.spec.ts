@@ -214,3 +214,37 @@ test.describe('Memory Match', () => {
     }
   });
 });
+
+test.describe('Odd One Out', () => {
+  async function playThrough(page: Page, total: number) {
+    for (let i = 1; i <= total; i++) {
+      await expect(page.getByText(`Question ${i} of ${total}`)).toBeVisible();
+      await expect(page.getByText('Which one does not belong?')).toBeVisible();
+      await page.getByRole('group', { name: 'Answers' }).getByRole('button').first().click();
+      const feedback = page.getByLabel('Answer feedback');
+      await expect(feedback).toContainText(/Correct!|Not quite/);
+      await feedback.getByRole('button').click();
+    }
+    return page.getByRole('region', { name: 'Result' });
+  }
+
+  for (const n of [2, 4]) {
+    test(`${n} players take turns and reach a result`, async ({ page }) => {
+      const errors = trackErrors(page);
+      await startGame(page, 'Odd One Out', NAMES.slice(0, n));
+      const result = await playThrough(page, n * 5);
+      await expect(result).toBeVisible();
+      await expect(result.getByRole('list', { name: 'Final scoreboard' })).toContainText('correct');
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('solo play ends with no winner', async ({ page }) => {
+    const errors = trackErrors(page);
+    await startGame(page, 'Odd One Out', ['Ann']);
+    const result = await playThrough(page, 5);
+    await expect(result.getByRole('heading', { level: 2 })).toHaveText('Great round, Ann!');
+    await expect(result).not.toContainText(/wins!|tie|draw/i);
+    expect(errors).toEqual([]);
+  });
+});

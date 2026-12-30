@@ -7,6 +7,8 @@ import { TYPED_WRONG } from '@/core/questions/text';
 import type { QuizAction, QuizState } from '@/core/questions/quizGame';
 import type { Difficulty, GameModule, GameSettings, Player } from '@/core/types';
 import { GameResult } from '@/platform/session/GameResult';
+import { oddOneOutModule } from './odd-one-out';
+import { ODD_QUESTIONS } from './odd-one-out/data/questions';
 import { guessTheCountryModule } from './guess-the-country';
 import { GUESS_QUESTIONS } from './guess-the-country/data/questions';
 import { triviaBattleModule } from './trivia-battle';
@@ -30,6 +32,7 @@ const GAMES: [string, Mod, { difficulty: Difficulty }[]][] = [
   ['Guess the Country', guessTheCountryModule as Mod, GUESS_QUESTIONS],
   ['Trivia Battle', triviaBattleModule as Mod, TRIVIA_QUESTIONS],
   ['True or False', trueOrFalseModule as Mod, TF_QUESTIONS],
+  ['Odd One Out', oddOneOutModule as Mod, ODD_QUESTIONS],
 ];
 
 describe.each(GAMES)('%s engine', (_name, mod, pool) => {

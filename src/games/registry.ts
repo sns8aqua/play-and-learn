@@ -150,19 +150,22 @@ export const GAMES: GameDefinition[] = [
     },
     async () => (await import('./memory-match')).memoryMatchModule,
   ),
-  spec({
-    id: 'odd-one-out',
-    name: 'Odd One Out',
-    category: 'brain',
-    icon: 'Search',
-    description: 'Which one does not belong?',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 8,
-    difficulty: 2,
-    playMode: 'turn',
-    usesEducationEngine: false,
-  }),
+  playable(
+    {
+      id: 'odd-one-out',
+      name: 'Odd One Out',
+      category: 'brain',
+      icon: 'Search',
+      description: 'Which one does not belong?',
+      minPlayers: 1,
+      maxPlayers: 4,
+      estMinutes: 8,
+      difficulty: 2,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./odd-one-out')).oddOneOutModule,
+  ),
 
   // Planned games (registry data only)
   spec({
