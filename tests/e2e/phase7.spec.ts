@@ -112,3 +112,29 @@ test('corrupted storage is quarantined, the app starts fresh and says so', async
   // Expected console noise is none: corruption is handled, not thrown.
   expect(errors).toEqual([]);
 });
+
+test('QA-1: the result screen fits a 375px phone with the longest player names', async ({
+  page,
+}) => {
+  const errors = trackErrors(page);
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto('/play/dummy-game');
+  for (const name of ['WWWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWV']) {
+    await page.getByRole('button', { name: /Add new player/ }).click();
+    await page.getByLabel('Name').fill(name);
+    await page.getByRole('button', { name: 'Play as guest' }).click();
+  }
+  await page.getByRole('button', { name: 'Start game' }).click();
+  await expect(page.getByRole('list', { name: 'Scoreboard' })).toBeVisible();
+  for (let i = 0; i < 40; i++) {
+    const draw = page.getByRole('button', { name: /^Draw for(?!.*out of turn)/ });
+    if (!(await draw.count())) break;
+    await draw.first().click();
+  }
+  await expect(page.getByRole('region', { name: 'Result' })).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  expect(errors).toEqual([]);
+});

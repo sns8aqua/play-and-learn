@@ -28,7 +28,7 @@ export function GameResult({ players, outcome, personalBests = [], onRestart, on
   return (
     <section aria-label="Result" className="mx-auto flex max-w-xl flex-col gap-5 text-center">
       <Trophy size={56} className="mx-auto text-amber-500" aria-hidden />
-      <h2 className="text-4xl font-bold">{headline}</h2>
+      <h2 className="text-4xl font-bold [overflow-wrap:anywhere]">{headline}</h2>
       <p className="text-lg text-slate-600">
         {solo
           ? 'Every game helps you learn something new. Can you beat your score next time?'
