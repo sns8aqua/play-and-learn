@@ -11,7 +11,7 @@ const TODAY = '2026-12-30';
 
 const clone = () => structuredClone(REAL);
 const tf = (files: RawFile[]) => files.find((f) => f.path.includes('true-or-false'))!;
-const trivia = (files: RawFile[]) => files.find((f) => f.path.includes('animals'))!;
+const trivia = (files: RawFile[]) => files.find((f) => f.path.includes('trivia-battle/animals'))!;
 const items = (f: RawFile) => (f.data as { items: Record<string, unknown>[] }).items;
 
 describe('content check', () => {
@@ -19,7 +19,7 @@ describe('content check', () => {
     const r = checkContent(REAL, { today: TODAY });
     expect(r.errors).toEqual([]);
     expect(r.warnings.some((w) => /draft/.test(w))).toBe(true);
-    expect(r.stats.map((s) => s.total)).toEqual([114, 36, 108, 96]);
+    expect(r.stats.map((s) => s.total)).toEqual([114, 36, 108, 96, 90]);
   });
 
   it('release mode fails on drafts, and passes once everything is reviewed', () => {

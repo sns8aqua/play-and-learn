@@ -44,6 +44,7 @@ const GAME_TITLES: Record<string, string> = {
   'guess-the-country': 'Guess the Country',
   'trivia-battle': 'Trivia Battle',
   'true-or-false': 'True or False',
+  'odd-one-out': 'Odd One Out',
 };
 const titleOf = (bank: string) => GAME_TITLES[bank] ?? bank;
 

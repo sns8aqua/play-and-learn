@@ -1,6 +1,6 @@
 import { validateQuestions } from '../../src/core/questions/validate.ts';
 import { bankConfig } from '../../src/games/content/banks.ts';
-import { mcqEntries, tfEntries } from '../../src/games/content/build.ts';
+import { mcqEntries, oddEntries, tfEntries } from '../../src/games/content/build.ts';
 import { checkContent, type RawFile } from '../../src/games/content/check.ts';
 import {
   CONTENT_SCHEMA_VERSION,
@@ -10,6 +10,7 @@ import {
   type ContentFile,
   type ContentItem,
   type McqItem,
+  type OddItem,
   type TfItem,
 } from '../../src/games/content/schema.ts';
 import { parseCsv } from './csv.ts';
@@ -27,6 +28,10 @@ export const CSV_LAYOUTS: Record<BankKind, { required: string[]; optional: strin
   flag: {
     required: ['code', 'name', 'continent', 'difficulty', 'fact'],
     optional: ['source', 'volatile', 'recheck_by'],
+  },
+  odd: {
+    required: ['category', 'difficulty', 'item1', 'item2', 'item3', 'item4', 'odd', 'explanation'],
+    optional: ['item5', 'item6', 'source', 'volatile', 'recheck_by'],
   },
   guess: {
     required: ['code', 'difficulty', 'clue1', 'clue2', 'clue3', 'clue4'],
@@ -102,6 +107,11 @@ export function importCsv(
   const usedIds = new Set(allIds);
   const usedPrompts = new Set(
     existingItems.map((i) => norm((i as McqItem | TfItem).prompt ?? '')).filter(Boolean),
+  );
+  // Odd One Out has no prompt, so duplicates are detected by the (sorted) set of items.
+  const setKey = (items: readonly string[]) => items.map(norm).sort().join('|');
+  const usedSets = new Set(
+    existingItems.flatMap((i) => ((i as OddItem).items ? [setKey((i as OddItem).items)] : [])),
   );
   const flagCodes = new Set(
     existing
@@ -188,6 +198,39 @@ export function importCsv(
         };
       }
       usedPrompts.add(norm(prompt));
+    } else if (config.kind === 'odd') {
+      const category = cell('category');
+      const allowed = config.rules.categories;
+      if (allowed && !allowed.includes(category)) {
+        errors.push(`${at}: category "${category}" is not one of: ${allowed.join(', ')}`);
+        continue;
+      }
+      if (!['easy', 'medium', 'hard'].includes(difficulty)) {
+        errors.push(`${at}: difficulty must be easy, medium or hard`);
+        continue;
+      }
+      const items = ['item1', 'item2', 'item3', 'item4', 'item5', 'item6']
+        .map(cell)
+        .filter((c) => c !== '');
+      const odd = items.find((i) => norm(i) === norm(cell('odd')));
+      if (!odd) {
+        errors.push(`${at}: "odd" must match one of the items`);
+        continue;
+      }
+      if (usedSets.has(setKey(items))) {
+        errors.push(`${at}: this set of items already exists`);
+        continue;
+      }
+      usedSets.add(setKey(items));
+      item = {
+        id: nextId?.(difficulty) ?? '',
+        category,
+        difficulty: difficulty as OddItem['difficulty'],
+        items,
+        odd,
+        explanation: cell('explanation'),
+        ...meta,
+      };
     } else if (config.kind === 'flag') {
       const code = cell('code').toLowerCase();
       if (flagCodes.has(code)) {
@@ -235,9 +278,13 @@ export function importCsv(
       bankId,
     );
     errors.push(...shape.errors.map((e) => e.replace(/^line \d+: item "[^"]*": /, `${at}: `)));
-    if (shape.errors.length === 0 && (config.kind === 'mcq' || config.kind === 'tf')) {
+    if (
+      shape.errors.length === 0 &&
+      (config.kind === 'mcq' || config.kind === 'tf' || config.kind === 'odd')
+    ) {
       const loaded = [{ path: at, file: { schema: 1, bank: bankId, items: [item] } }] as never;
-      const entry = config.kind === 'mcq' ? mcqEntries(bankId, loaded) : tfEntries(bankId, loaded);
+      const build = { mcq: mcqEntries, tf: tfEntries, odd: oddEntries }[config.kind];
+      const entry = build(bankId, loaded);
       errors.push(...validateQuestions(entry.map((e) => e.question)).map((e) => `${at}: ${e}`));
     }
     if (errors.length === before) {
@@ -255,7 +302,8 @@ export function importCsv(
   for (const { item } of added) {
     const dir = `content/${bankId}`;
     const fileName =
-      config.kind === 'mcq' ? `${slug((item as McqItem).category)}.json` : (config.defaultFile ?? 'items.json');
+      config.kind === 'mcq' || config.kind === 'odd'
+        ? `${slug((item as McqItem | OddItem).category)}.json` : (config.defaultFile ?? 'items.json');
     const path = `${dir}/${fileName}`;
     const target = next.get(path) ?? { schema: CONTENT_SCHEMA_VERSION, bank: bankId, items: [] };
     target.items.push(item);

@@ -81,6 +81,32 @@ describe('importCsv', () => {
   });
 });
 
+describe('importCsv for Odd One Out', () => {
+  const H = 'category,difficulty,item1,item2,item3,item4,odd,explanation';
+  it('imports a set as a draft and rejects bad rows with line numbers', () => {
+    const ok = importCsv(`${H}\nFood,easy,Pear,Plum,Peach,Pencil,pencil,A pencil is not food.`, 'odd-one-out', EXISTING, OPTS);
+    expect(ok.errors).toEqual([]);
+    expect(ok.changes[0]!.path).toBe('content/odd-one-out/food.json');
+    expect(ok.changes[0]!.data.items.find((i) => i.id === 'odd-easy-31')).toMatchObject({ odd: 'Pencil' });
+    const bad = importCsv(
+      [
+        H,
+        'Food,easy,Pear,Plum,Peach,Pencil,Banana,Not in the list.',
+        'Food,easy,Dog,Cat,Horse,Apple,Apple,An apple is a fruit. The others are animals.',
+        'Space,easy,A,B,C,D,D,Wrong category',
+      ].join('\n'),
+      'odd-one-out',
+      EXISTING,
+      OPTS,
+    );
+    expect(bad.changes).toEqual([]);
+    const text = bad.errors.join('\n');
+    expect(text).toMatch(/line 2: "odd" must match one of the items/);
+    expect(text).toMatch(/line 3: this set of items already exists/);
+    expect(text).toMatch(/line 4: category "Space"/);
+  });
+});
+
 describe('CSV templates', () => {
   it('each template header matches the documented columns for its bank', () => {
     const kinds: Record<string, keyof typeof CSV_LAYOUTS> = {
@@ -88,6 +114,7 @@ describe('CSV templates', () => {
       'true-or-false': 'tf',
       'flag-challenge': 'flag',
       'guess-the-country': 'guess',
+      'odd-one-out': 'odd',
     };
     for (const name of readdirSync('content/templates')) {
       const bank = name.replace('.csv', '');

@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "bank": "odd-one-out",
+  "items": [
+    {
+      "id": "odd-easy-21",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "items": ["Fork", "Spoon", "Knife", "Pillow"],
+      "odd": "Pillow",
+      "explanation": "A pillow is for sleeping. The others are used for eating.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-22",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "items": ["Chair", "Table", "Sofa", "Shoe"],
+      "odd": "Shoe",
+      "explanation": "A shoe is worn on a foot. The others are furniture.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-23",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "items": ["Hat", "Coat", "Scarf", "Plate"],
+      "odd": "Plate",
+      "explanation": "A plate is for food. The others are clothes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-24",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "items": ["Pen", "Pencil", "Crayon", "Cup"],
+      "odd": "Cup",
+      "explanation": "A cup is for drinking. The others are for drawing or writing.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-25",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "items": ["Toothbrush", "Soap", "Towel", "Football"],
+      "odd": "Football",
+      "explanation": "A football is for playing. The others are for getting clean.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-21",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "items": ["Saucepan", "Kettle", "Toaster", "Wardrobe"],
+      "odd": "Wardrobe",
+      "explanation": "A wardrobe is for clothes in a bedroom. The others are used in the kitchen.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-22",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "items": ["Hammer", "Saw", "Drill", "Notebook"],
+      "odd": "Notebook",
+      "explanation": "A notebook is for writing. The others are tools for building.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-23",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "items": ["Radio", "Television", "Telephone", "Umbrella"],
+      "odd": "Umbrella",
+      "explanation": "An umbrella keeps off rain. The others carry sound or pictures.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-24",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "items": ["Book", "Newspaper", "Magazine", "Radio"],
+      "odd": "Radio",
+      "explanation": "You listen to a radio. The others are for reading.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-25",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "items": ["Key", "Lock", "Bolt", "Cushion"],
+      "odd": "Cushion",
+      "explanation": "A cushion is soft. The others keep a door closed.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-21",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "items": ["Clock", "Watch", "Hourglass", "Thermometer"],
+      "odd": "Thermometer",
+      "explanation": "A thermometer measures temperature. The others measure time.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-22",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "items": ["Needle", "Thread", "Thimble", "Hammer"],
+      "odd": "Hammer",
+      "explanation": "A hammer is for building. The others are used for sewing.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-23",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "items": ["Magnet", "Iron nail", "Steel needle", "Plastic spoon"],
+      "odd": "Plastic spoon",
+      "explanation": "A magnet pulls on iron and steel, but not on plastic.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-24",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "items": ["Glass", "Window", "Lens", "Brick"],
+      "odd": "Brick",
+      "explanation": "You cannot see through a brick. You can see through the others.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-25",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "items": ["Candle", "Torch", "Lamp", "Mirror"],
+      "odd": "Mirror",
+      "explanation": "A mirror reflects light but does not make its own. The others make light.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}

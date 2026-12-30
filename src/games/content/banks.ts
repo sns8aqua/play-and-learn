@@ -13,6 +13,15 @@ export const TRIVIA_CATEGORIES = [
   'World landmarks',
 ] as const;
 
+export const ODD_CATEGORIES = [
+  'Animals',
+  'Food',
+  'Nature',
+  'Transport',
+  'Everyday things',
+  'Shapes and numbers',
+] as const;
+
 export interface BankConfig extends BankDef {
   /** Per-bank question rules, checked by the validator on top of the schema. */
   rules: ValidationOptions;
@@ -47,6 +56,13 @@ export const BANK_CONFIGS: BankConfig[] = [
     idPrefix: 'tf',
     defaultFile: 'statements.json',
     rules: { minPerDifficulty: 30, trueFalseBalance: true },
+  },
+  {
+    id: 'odd-one-out',
+    kind: 'odd',
+    order: 'id',
+    idPrefix: 'odd',
+    rules: { minPerDifficulty: 30, categories: ODD_CATEGORIES, minPerCategory: 5 },
   },
 ];
 

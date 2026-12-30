@@ -25,7 +25,7 @@ export interface ItemMeta {
   recheckBy?: string;
 }
 
-export type BankKind = 'flag' | 'guess' | 'mcq' | 'tf';
+export type BankKind = 'flag' | 'guess' | 'mcq' | 'tf' | 'odd';
 
 export type Continent =
   | 'Europe'
@@ -87,7 +87,21 @@ export interface TfItem extends ItemMeta {
   explanation: string;
 }
 
-export type ContentItem = FlagItem | GuessItem | McqItem | TfItem;
+/** Odd One Out: 4-6 words or short phrases; exactly one does not belong. The question is generated. */
+export interface OddItem extends ItemMeta {
+  id: string;
+  category: string;
+  difficulty: Difficulty;
+  items: string[];
+  /** The item that does not belong; must be one of `items`. */
+  odd: string;
+  explanation: string;
+}
+
+export const ODD_MIN_ITEMS = 4;
+export const ODD_MAX_ITEMS = 6;
+
+export type ContentItem = FlagItem | GuessItem | McqItem | TfItem | OddItem;
 
 export interface ContentFile<T extends ContentItem = ContentItem> {
   schema: number;
@@ -171,6 +185,19 @@ function checkFields(kind: BankKind, item: Rec, at: string, errors: string[]): v
     need('correct', isNonEmpty, 'an option id');
     need('explanation', isNonEmpty, 'a non-empty string');
     if (item.hints !== undefined) need('hints', isStrArray, 'an array of strings');
+  } else if (kind === 'odd') {
+    need('category', isNonEmpty, 'a non-empty string');
+    need(
+      'items',
+      (v) =>
+        isStrArray(v) &&
+        v.length >= ODD_MIN_ITEMS &&
+        v.length <= ODD_MAX_ITEMS &&
+        v.every(isNonEmpty),
+      `${ODD_MIN_ITEMS} to ${ODD_MAX_ITEMS} non-empty strings`,
+    );
+    need('odd', (v) => isNonEmpty(v) && isStrArray(item.items) && item.items.includes(v), 'one of the items');
+    need('explanation', isNonEmpty, 'a non-empty string');
   } else {
     need('category', isNonEmpty, 'a non-empty string');
     need('prompt', isNonEmpty, 'a non-empty string');

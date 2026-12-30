@@ -3,6 +3,7 @@ import type { ValidationOptions } from '@/core/questions/validate';
 import { bankConfig } from './banks';
 import { FLAG_QUESTIONS } from './flag';
 import { GUESS_QUESTIONS } from './guess';
+import { ODD_QUESTIONS } from './oddOneOut';
 import { TRIVIA_QUESTIONS } from './trivia';
 import { TF_QUESTIONS } from './trueFalse';
 
@@ -20,4 +21,5 @@ export const QUESTION_BANKS: QuestionBank[] = [
   { gameId: 'guess-the-country', rules: rulesOf('guess-the-country'), questions: GUESS_QUESTIONS },
   { gameId: 'trivia-battle', rules: rulesOf('trivia-battle'), questions: TRIVIA_QUESTIONS },
   { gameId: 'true-or-false', rules: rulesOf('true-or-false'), questions: TF_QUESTIONS },
+  { gameId: 'odd-one-out', rules: rulesOf('odd-one-out'), questions: ODD_QUESTIONS },
 ];

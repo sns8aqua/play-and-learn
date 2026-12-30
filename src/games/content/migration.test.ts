@@ -8,7 +8,8 @@ import snapshot from './migration.snapshot.json';
  */
 describe('content migration snapshot', () => {
   const expected = snapshot as unknown as Record<string, [string, string, string][]>;
-  for (const bank of QUESTION_BANKS) {
+  // Only the banks that were migrated from TS in Phase 3c; later banks are authored as JSON.
+  for (const bank of QUESTION_BANKS.filter((b) => expected[b.gameId])) {
     it(`${bank.gameId} matches the pre-migration bank`, () => {
       const actual = bank.questions.map((q) => {
         const correct = Array.isArray(q.correct) ? q.correct[0] : q.correct;
@@ -18,7 +19,8 @@ describe('content migration snapshot', () => {
     });
   }
   it('has the expected bank sizes', () => {
-    expect(Object.fromEntries(QUESTION_BANKS.map((b) => [b.gameId, b.questions.length]))).toEqual({
+    const migrated = QUESTION_BANKS.filter((b) => expected[b.gameId]);
+    expect(Object.fromEntries(migrated.map((b) => [b.gameId, b.questions.length]))).toEqual({
       'flag-challenge': 114,
       'guess-the-country': 36,
       'trivia-battle': 108,

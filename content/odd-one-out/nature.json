@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "bank": "odd-one-out",
+  "items": [
+    {
+      "id": "odd-easy-11",
+      "category": "Nature",
+      "difficulty": "easy",
+      "items": ["Sun", "Moon", "Star", "Tree"],
+      "odd": "Tree",
+      "explanation": "A tree grows on the ground. The others are in the sky.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-12",
+      "category": "Nature",
+      "difficulty": "easy",
+      "items": ["Rose", "Tulip", "Daisy", "Oak"],
+      "odd": "Oak",
+      "explanation": "An oak is a big tree. The others are flowers.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-13",
+      "category": "Nature",
+      "difficulty": "easy",
+      "items": ["River", "Lake", "Sea", "Mountain"],
+      "odd": "Mountain",
+      "explanation": "A mountain is land. The others are water.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-14",
+      "category": "Nature",
+      "difficulty": "easy",
+      "items": ["Rain", "Snow", "Hail", "Sunshine"],
+      "odd": "Sunshine",
+      "explanation": "Sunshine is light. Rain, snow and hail fall from the clouds.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-15",
+      "category": "Nature",
+      "difficulty": "easy",
+      "items": ["Leaf", "Branch", "Trunk", "Wave"],
+      "odd": "Wave",
+      "explanation": "A wave is part of the sea. The others are parts of a tree.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-11",
+      "category": "Nature",
+      "difficulty": "medium",
+      "items": ["Oak", "Pine", "Maple", "Rose"],
+      "odd": "Rose",
+      "explanation": "A rose is a flowering bush. The others are trees.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-12",
+      "category": "Nature",
+      "difficulty": "medium",
+      "items": ["Granite", "Marble", "Slate", "Wood"],
+      "odd": "Wood",
+      "explanation": "Wood comes from trees. The others are types of rock.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-13",
+      "category": "Nature",
+      "difficulty": "medium",
+      "items": ["Volcano", "Earthquake", "Tornado", "Rainbow"],
+      "odd": "Rainbow",
+      "explanation": "A rainbow is harmless. The others can cause great damage.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-14",
+      "category": "Nature",
+      "difficulty": "medium",
+      "items": ["Mars", "Venus", "Jupiter", "Moon"],
+      "odd": "Moon",
+      "explanation": "The Moon goes around Earth. The others are planets that go around the Sun.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-15",
+      "category": "Nature",
+      "difficulty": "medium",
+      "items": ["Desert", "Jungle", "Tundra", "Ocean"],
+      "odd": "Ocean",
+      "explanation": "The ocean is water. The others are kinds of land.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-11",
+      "category": "Nature",
+      "difficulty": "hard",
+      "items": ["Mercury", "Venus", "Mars", "Jupiter"],
+      "odd": "Jupiter",
+      "explanation": "Jupiter is a giant ball of gas. Mercury, Venus and Mars are rocky planets.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-12",
+      "category": "Nature",
+      "difficulty": "hard",
+      "items": ["Spring", "Summer", "Autumn", "December"],
+      "odd": "December",
+      "explanation": "December is a month. The others are seasons.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-13",
+      "category": "Nature",
+      "difficulty": "hard",
+      "items": ["Oxygen", "Nitrogen", "Carbon dioxide", "Iron"],
+      "odd": "Iron",
+      "explanation": "Iron is a solid metal. The others are gases in the air.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-14",
+      "category": "Nature",
+      "difficulty": "hard",
+      "items": ["Ice", "Snow", "Frost", "Steam"],
+      "odd": "Steam",
+      "explanation": "Steam is water as a gas. The others are frozen water.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-15",
+      "category": "Nature",
+      "difficulty": "hard",
+      "items": ["Fern", "Moss", "Grass", "Mushroom"],
+      "odd": "Mushroom",
+      "explanation": "A mushroom is a fungus, not a plant. The others are plants.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}

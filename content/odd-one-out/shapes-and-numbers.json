@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "bank": "odd-one-out",
+  "items": [
+    {
+      "id": "odd-easy-26",
+      "category": "Shapes and numbers",
+      "difficulty": "easy",
+      "items": ["2", "4", "6", "7"],
+      "odd": "7",
+      "explanation": "7 is an odd number. The others are even numbers.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-27",
+      "category": "Shapes and numbers",
+      "difficulty": "easy",
+      "items": ["Circle", "Square", "Triangle", "Cube"],
+      "odd": "Cube",
+      "explanation": "A cube is solid (3D). The others are flat shapes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-28",
+      "category": "Shapes and numbers",
+      "difficulty": "easy",
+      "items": ["1", "2", "3", "A"],
+      "odd": "A",
+      "explanation": "A is a letter. The others are numbers.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-29",
+      "category": "Shapes and numbers",
+      "difficulty": "easy",
+      "items": ["Red", "Blue", "Green", "Circle"],
+      "odd": "Circle",
+      "explanation": "A circle is a shape. The others are colours.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-30",
+      "category": "Shapes and numbers",
+      "difficulty": "easy",
+      "items": ["5", "10", "15", "22"],
+      "odd": "22",
+      "explanation": "You say 5, 10 and 15 when you count in fives. 22 does not fit.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-26",
+      "category": "Shapes and numbers",
+      "difficulty": "medium",
+      "items": ["3", "6", "9", "10"],
+      "odd": "10",
+      "explanation": "3, 6 and 9 are in the 3 times table. 10 is not.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-27",
+      "category": "Shapes and numbers",
+      "difficulty": "medium",
+      "items": ["Triangle", "Square", "Pentagon", "Circle"],
+      "odd": "Circle",
+      "explanation": "A circle has no straight sides or corners. The others do.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-28",
+      "category": "Shapes and numbers",
+      "difficulty": "medium",
+      "items": ["Cube", "Sphere", "Cone", "Hexagon"],
+      "odd": "Hexagon",
+      "explanation": "A hexagon is flat. The others are solid shapes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-29",
+      "category": "Shapes and numbers",
+      "difficulty": "medium",
+      "items": ["11", "22", "33", "45"],
+      "odd": "45",
+      "explanation": "11, 22 and 33 repeat the same digit. 45 does not.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-30",
+      "category": "Shapes and numbers",
+      "difficulty": "medium",
+      "items": ["Half", "Quarter", "Third", "Double"],
+      "odd": "Double",
+      "explanation": "Double makes something bigger. The others are parts of a whole.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-26",
+      "category": "Shapes and numbers",
+      "difficulty": "hard",
+      "items": ["2", "3", "5", "9"],
+      "odd": "9",
+      "explanation": "9 is not a prime number because 3 x 3 = 9. The others are prime.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-27",
+      "category": "Shapes and numbers",
+      "difficulty": "hard",
+      "items": ["4", "9", "16", "20"],
+      "odd": "20",
+      "explanation": "4, 9 and 16 are square numbers (2x2, 3x3, 4x4). 20 is not.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-28",
+      "category": "Shapes and numbers",
+      "difficulty": "hard",
+      "items": ["1", "3", "6", "10", "14"],
+      "odd": "14",
+      "explanation": "1, 3, 6 and 10 are triangular numbers (the next one is 15). 14 is not.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-29",
+      "category": "Shapes and numbers",
+      "difficulty": "hard",
+      "items": ["Metre", "Centimetre", "Kilometre", "Kilogram"],
+      "odd": "Kilogram",
+      "explanation": "A kilogram measures weight. The others measure length.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-30",
+      "category": "Shapes and numbers",
+      "difficulty": "hard",
+      "items": ["Pentagon", "Hexagon", "Octagon", "Square"],
+      "odd": "Square",
+      "explanation": "A square has four sides. The others have five, six and eight sides.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}

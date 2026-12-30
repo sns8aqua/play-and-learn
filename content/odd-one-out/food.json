@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "bank": "odd-one-out",
+  "items": [
+    {
+      "id": "odd-easy-06",
+      "category": "Food",
+      "difficulty": "easy",
+      "items": ["Apple", "Banana", "Orange", "Carrot"],
+      "odd": "Carrot",
+      "explanation": "A carrot is a vegetable. The others are fruits.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-07",
+      "category": "Food",
+      "difficulty": "easy",
+      "items": ["Milk", "Juice", "Water", "Bread"],
+      "odd": "Bread",
+      "explanation": "Bread is eaten. The others are drinks.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-08",
+      "category": "Food",
+      "difficulty": "easy",
+      "items": ["Carrot", "Potato", "Onion", "Strawberry"],
+      "odd": "Strawberry",
+      "explanation": "A strawberry is a fruit. The others are vegetables.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-09",
+      "category": "Food",
+      "difficulty": "easy",
+      "items": ["Cake", "Biscuit", "Ice cream", "Broccoli"],
+      "odd": "Broccoli",
+      "explanation": "Broccoli is a vegetable. The others are sweet treats.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-10",
+      "category": "Food",
+      "difficulty": "easy",
+      "items": ["Cheese", "Butter", "Yoghurt", "Bread"],
+      "odd": "Bread",
+      "explanation": "Bread is baked from flour. The others are made from milk.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-06",
+      "category": "Food",
+      "difficulty": "medium",
+      "items": ["Lemon", "Lime", "Orange", "Grape"],
+      "odd": "Grape",
+      "explanation": "A grape is not a citrus fruit. Lemons, limes and oranges are.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-07",
+      "category": "Food",
+      "difficulty": "medium",
+      "items": ["Almond", "Walnut", "Cashew", "Raisin"],
+      "odd": "Raisin",
+      "explanation": "A raisin is a dried grape. The others are nuts.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-08",
+      "category": "Food",
+      "difficulty": "medium",
+      "items": ["Chicken", "Beef", "Lamb", "Salmon"],
+      "odd": "Salmon",
+      "explanation": "Salmon is a fish. The others come from farm animals.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-09",
+      "category": "Food",
+      "difficulty": "medium",
+      "items": ["Basil", "Mint", "Parsley", "Cinnamon"],
+      "odd": "Cinnamon",
+      "explanation": "Cinnamon is a spice made from tree bark. The others are fresh leafy herbs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-10",
+      "category": "Food",
+      "difficulty": "medium",
+      "items": ["Honey", "Sugar", "Syrup", "Salt"],
+      "odd": "Salt",
+      "explanation": "Salt tastes salty. The others taste sweet.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-06",
+      "category": "Food",
+      "difficulty": "hard",
+      "items": ["Wheat", "Rice", "Oats", "Lentils"],
+      "odd": "Lentils",
+      "explanation": "Lentils are pulses (seeds of bean-family plants). The others are cereal grains.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-07",
+      "category": "Food",
+      "difficulty": "hard",
+      "items": ["Peas", "Beans", "Chickpeas", "Maize"],
+      "odd": "Maize",
+      "explanation": "Maize is a cereal grain. The others are pulses.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-08",
+      "category": "Food",
+      "difficulty": "hard",
+      "items": ["Yoghurt", "Cheese", "Butter", "Tofu"],
+      "odd": "Tofu",
+      "explanation": "Tofu is made from soya beans. The others are made from milk.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-09",
+      "category": "Food",
+      "difficulty": "hard",
+      "items": ["Cod", "Haddock", "Tuna", "Prawn"],
+      "odd": "Prawn",
+      "explanation": "A prawn is a shellfish. The others are fish with a backbone.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-10",
+      "category": "Food",
+      "difficulty": "hard",
+      "items": ["Oil", "Butter", "Lard", "Flour"],
+      "odd": "Flour",
+      "explanation": "Flour is ground grain. The others are fats.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}

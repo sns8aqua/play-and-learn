@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "bank": "odd-one-out",
+  "items": [
+    {
+      "id": "odd-easy-01",
+      "category": "Animals",
+      "difficulty": "easy",
+      "items": ["Dog", "Cat", "Horse", "Apple"],
+      "odd": "Apple",
+      "explanation": "An apple is a fruit. The others are animals.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-02",
+      "category": "Animals",
+      "difficulty": "easy",
+      "items": ["Cow", "Pig", "Sheep", "Chair"],
+      "odd": "Chair",
+      "explanation": "A chair is furniture. The others are farm animals.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-03",
+      "category": "Animals",
+      "difficulty": "easy",
+      "items": ["Duck", "Hen", "Goose", "Cat"],
+      "odd": "Cat",
+      "explanation": "A cat is a mammal with fur. The others are birds.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-04",
+      "category": "Animals",
+      "difficulty": "easy",
+      "items": ["Salmon", "Trout", "Goldfish", "Horse"],
+      "odd": "Horse",
+      "explanation": "A horse lives on land. The others are fish.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-05",
+      "category": "Animals",
+      "difficulty": "easy",
+      "items": ["Butterfly", "Bee", "Ant", "Elephant"],
+      "odd": "Elephant",
+      "explanation": "An elephant is a big mammal. The others are insects.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-01",
+      "category": "Animals",
+      "difficulty": "medium",
+      "items": ["Dolphin", "Whale", "Seal", "Shark"],
+      "odd": "Shark",
+      "explanation": "A shark is a fish. Dolphins, whales and seals are mammals.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-02",
+      "category": "Animals",
+      "difficulty": "medium",
+      "items": ["Eagle", "Owl", "Parrot", "Bat"],
+      "odd": "Bat",
+      "explanation": "A bat is a mammal with fur. The others are birds.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-03",
+      "category": "Animals",
+      "difficulty": "medium",
+      "items": ["Frog", "Toad", "Newt", "Lizard"],
+      "odd": "Lizard",
+      "explanation": "A lizard is a reptile with dry scaly skin. The others are amphibians.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-04",
+      "category": "Animals",
+      "difficulty": "medium",
+      "items": ["Spider", "Ant", "Beetle", "Fly"],
+      "odd": "Spider",
+      "explanation": "A spider has eight legs and is not an insect. Insects have six legs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-05",
+      "category": "Animals",
+      "difficulty": "medium",
+      "items": ["Cow", "Goat", "Horse", "Chicken"],
+      "odd": "Chicken",
+      "explanation": "A chicken is a bird. The others are mammals.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-01",
+      "category": "Animals",
+      "difficulty": "hard",
+      "items": ["Penguin", "Ostrich", "Emu", "Eagle"],
+      "odd": "Eagle",
+      "explanation": "An eagle can fly. Penguins, ostriches and emus are birds that cannot.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-02",
+      "category": "Animals",
+      "difficulty": "hard",
+      "items": ["Snake", "Crocodile", "Turtle", "Salamander"],
+      "odd": "Salamander",
+      "explanation": "A salamander is an amphibian. The others are reptiles.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-03",
+      "category": "Animals",
+      "difficulty": "hard",
+      "items": ["Octopus", "Squid", "Snail", "Crab"],
+      "odd": "Crab",
+      "explanation": "A crab is a crustacean with jointed legs. The others are molluscs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-04",
+      "category": "Animals",
+      "difficulty": "hard",
+      "items": ["Kangaroo", "Koala", "Wombat", "Platypus"],
+      "odd": "Platypus",
+      "explanation": "A platypus lays eggs. Kangaroos, koalas and wombats are marsupials that carry their young in a pouch.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-05",
+      "category": "Animals",
+      "difficulty": "hard",
+      "items": ["Starfish", "Jellyfish", "Sea urchin", "Seahorse"],
+      "odd": "Seahorse",
+      "explanation": "A seahorse is a fish with a backbone. The others have no backbone.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}

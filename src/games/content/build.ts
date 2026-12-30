@@ -11,6 +11,7 @@ import type {
   ItemMeta,
   LoadedFile,
   McqItem,
+  OddItem,
   ReviewMeta,
   TfItem,
 } from './schema';
@@ -146,6 +147,26 @@ export function tfEntries(bank: string, files: readonly LoadedFile<TfItem>[]): C
   });
 }
 
+export const ODD_PROMPT = 'Which one does not belong?';
+
+/** Option ids are positional (a, b, c, ...); the engine shuffles their order each time a question is asked. */
+export function oddEntries(bank: string, files: readonly LoadedFile<OddItem>[]): ContentEntry[] {
+  return itemsOf(files).map(({ path, item }) => {
+    const options = item.items.map((label, i) => ({ id: String.fromCharCode(97 + i), label }));
+    const question: Question = {
+      id: item.id,
+      category: item.category,
+      type: 'mcq',
+      difficulty: item.difficulty,
+      prompt: ODD_PROMPT,
+      options,
+      correct: options[item.items.indexOf(item.odd)]!.id,
+      explanation: item.explanation,
+    };
+    return entry(bank, path, item, question);
+  });
+}
+
 const naturalId = (a: ContentEntry, b: ContentEntry) =>
   DIFFICULTY_RANK[a.question.difficulty] - DIFFICULTY_RANK[b.question.difficulty] ||
   a.question.id.localeCompare(b.question.id, 'en', { numeric: true });
@@ -171,6 +192,9 @@ export function bankEntries(
       break;
     case 'tf':
       entries = tfEntries(def.id, as<TfItem>());
+      break;
+    case 'odd':
+      entries = oddEntries(def.id, as<OddItem>());
       break;
   }
   return def.order === 'id' ? entries.sort(naturalId) : entries;

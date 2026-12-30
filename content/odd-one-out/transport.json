@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "bank": "odd-one-out",
+  "items": [
+    {
+      "id": "odd-easy-16",
+      "category": "Transport",
+      "difficulty": "easy",
+      "items": ["Car", "Bus", "Bike", "House"],
+      "odd": "House",
+      "explanation": "A house does not travel. The others are vehicles.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-17",
+      "category": "Transport",
+      "difficulty": "easy",
+      "items": ["Plane", "Helicopter", "Balloon", "Boat"],
+      "odd": "Boat",
+      "explanation": "A boat travels on water. The others travel through the air.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-18",
+      "category": "Transport",
+      "difficulty": "easy",
+      "items": ["Ship", "Boat", "Canoe", "Bicycle"],
+      "odd": "Bicycle",
+      "explanation": "A bicycle goes on land. The others go on water.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-19",
+      "category": "Transport",
+      "difficulty": "easy",
+      "items": ["Bike", "Skateboard", "Scooter", "Submarine"],
+      "odd": "Submarine",
+      "explanation": "A submarine travels under water. The others roll along the ground.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-easy-20",
+      "category": "Transport",
+      "difficulty": "easy",
+      "items": ["Car", "Van", "Lorry", "Helicopter"],
+      "odd": "Helicopter",
+      "explanation": "A helicopter flies. The others drive on roads.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-16",
+      "category": "Transport",
+      "difficulty": "medium",
+      "items": ["Bicycle", "Skateboard", "Scooter", "Motorbike"],
+      "odd": "Motorbike",
+      "explanation": "A motorbike has an engine. The others are moved by your own legs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-17",
+      "category": "Transport",
+      "difficulty": "medium",
+      "items": ["Plane", "Helicopter", "Rocket", "Submarine"],
+      "odd": "Submarine",
+      "explanation": "A submarine goes under water. The others fly.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-18",
+      "category": "Transport",
+      "difficulty": "medium",
+      "items": ["Ferry", "Tug", "Yacht", "Tram"],
+      "odd": "Tram",
+      "explanation": "A tram runs on rails in a town. The others are boats.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-19",
+      "category": "Transport",
+      "difficulty": "medium",
+      "items": ["Station", "Airport", "Harbour", "Library"],
+      "odd": "Library",
+      "explanation": "A library is for books. The others are places where journeys begin and end.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-medium-20",
+      "category": "Transport",
+      "difficulty": "medium",
+      "items": ["Road", "Railway", "Runway", "Field"],
+      "odd": "Field",
+      "explanation": "A field is not built for vehicles. The others are tracks that vehicles travel on.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-16",
+      "category": "Transport",
+      "difficulty": "hard",
+      "items": ["Pilot", "Captain", "Driver", "Teacher"],
+      "odd": "Teacher",
+      "explanation": "A teacher does not steer a vehicle. The others do.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-17",
+      "category": "Transport",
+      "difficulty": "hard",
+      "items": ["Metro", "Subway", "Underground", "Tram"],
+      "odd": "Tram",
+      "explanation": "A tram runs along streets. Metro, subway and underground are different names for the same kind of train under a city.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-18",
+      "category": "Transport",
+      "difficulty": "hard",
+      "items": ["Tanker", "Container ship", "Freighter", "Cruise ship"],
+      "odd": "Cruise ship",
+      "explanation": "A cruise ship carries holiday passengers. The others carry cargo.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-19",
+      "category": "Transport",
+      "difficulty": "hard",
+      "items": ["Compass", "Map", "Satellite navigation", "Umbrella"],
+      "odd": "Umbrella",
+      "explanation": "An umbrella does not help you find your way. The others do.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "odd-hard-20",
+      "category": "Transport",
+      "difficulty": "hard",
+      "items": ["Hang glider", "Paraglider", "Parachute", "Kayak"],
+      "odd": "Kayak",
+      "explanation": "A kayak is a boat. The others use the air to carry a person.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}
