@@ -30,7 +30,9 @@ const KINDS = ['gods', 'festivals'];
 const EXTS = ['.webp', '.jpg', '.jpeg', '.png']; // must stay in step with src/learn/spirituality/images.ts
 const MAX_W = 1600;
 const MAX_H = 1200;
-const QUALITY = 80;
+// 72 keeps these busy temple illustrations near the ~150 KB budget below without giving up
+// resolution; 80 landed them at 200-440 KB, which would blow the precache budget at 52 files.
+const QUALITY = 72;
 // Images are precached by the service worker (webp is in vite.config.ts globPatterns), so each
 // file is offline bundle weight. Phase 8 budgets ~150 KB each (52 files ≈ 8 MB); warn past 220.
 const TARGET_KB = 150;
