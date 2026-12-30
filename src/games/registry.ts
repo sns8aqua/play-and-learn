@@ -394,19 +394,22 @@ export const GAMES: GameDefinition[] = [
     playMode: 'turn',
     usesEducationEngine: false,
   }),
-  spec({
-    id: 'whack-a-mole',
-    name: 'Whack-a-Mole',
-    category: 'arcade',
-    icon: 'Target',
-    description: 'Tap the moles as they pop up.',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 4,
-    difficulty: 1,
-    playMode: 'turn',
-    usesEducationEngine: false,
-  }),
+  playable(
+    {
+      id: 'whack-a-mole',
+      name: 'Whack-a-Mole',
+      category: 'arcade',
+      icon: 'Target',
+      description: 'Tap the moles as they pop up, not the flowers. 30 seconds a turn.',
+      minPlayers: 1,
+      maxPlayers: 4,
+      estMinutes: 4,
+      difficulty: 1,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./whack-a-mole')).whackAMoleModule,
+  ),
 ];
 
 export const gamesByCategory = (category: GameCategory) =>

@@ -113,3 +113,67 @@ test.describe('Reaction Time', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('Whack-a-Mole', () => {
+  const setSpeed = (page: Page, v: number) =>
+    page.evaluate((s) => {
+      (window as unknown as { __palArcadeSpeed: number }).__palArcadeSpeed = s;
+    }, v);
+  const timer = (page: Page) => page.getByRole('timer');
+
+  test('solo, keyboard only: number keys whack moles, then the turn ends', async ({ page }) => {
+    const errors = trackErrors(page);
+    await startGame(page, 'Whack-a-Mole', ['Ann']);
+    const startBtn = page.getByRole('button', { name: "Start Ann's turn" });
+    await expect(startBtn).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: 'Hole 5: empty' })).toBeFocused();
+    const mole = page.getByRole('button', { name: /mole, whack it!/ }).first();
+    await expect(mole).toBeVisible();
+    const label = (await mole.getAttribute('aria-label'))!;
+    await page.keyboard.press(label.match(/Hole (\d)/)![1]!);
+    await expect(page.getByText(/Hits [1-9]/)).toBeVisible();
+    await setSpeed(page, 40);
+    await expect(result(page).getByRole('heading', { level: 2 })).toHaveText('Great round, Ann!');
+    expect(errors).toEqual([]);
+  });
+
+  test('two players take 30-second turns to a result', async ({ page }) => {
+    const errors = trackErrors(page);
+    await speedUp(page, 40);
+    await startGame(page, 'Whack-a-Mole', ['Ann', 'Ben']);
+    await page.getByRole('button', { name: /^Start .*turn$/ }).click();
+    await expect(page.getByText(/Time's up! .* scored \d+/)).toBeVisible();
+    await page.getByRole('button', { name: /^Start .*turn$/ }).click();
+    await expect(result(page)).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('the countdown stops while the session Pause dialog is open', async ({ page }) => {
+    await startGame(page, 'Whack-a-Mole', ['Ann']);
+    await page.getByRole('button', { name: "Start Ann's turn" }).click();
+    await expect(timer(page)).toContainText('29 s left');
+    await page.getByRole('button', { name: 'Pause' }).click();
+    const frozen = await timer(page).textContent();
+    await page.waitForTimeout(2000);
+    await expect(timer(page)).toHaveText(frozen!);
+    await page.getByRole('button', { name: 'Resume' }).click();
+    await expect(timer(page)).not.toHaveText(frozen!);
+  });
+
+  test('375 px, reduced motion: big holes, no pop animation', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await startGame(page, 'Whack-a-Mole', ['Ann']);
+    await page.getByRole('button', { name: "Start Ann's turn" }).click();
+    await checkLayout(page, 'main');
+    const box = await page.getByRole('button', { name: /^Hole 1:/ }).boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(48);
+    expect(box!.height).toBeGreaterThanOrEqual(48);
+    const pop = page.locator('[data-pop="mole"], [data-pop="decoy"]').first();
+    await expect(pop).toBeVisible();
+    await expect(pop.locator('[data-motion]')).toHaveAttribute('data-motion', 'reduced');
+    expect(errors).toEqual([]);
+  });
+});

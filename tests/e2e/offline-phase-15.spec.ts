@@ -14,6 +14,14 @@ const GAMES: OfflineGame[] = [
     players: ['Una'],
     ready: (p) => expect(p.getByRole('button', { name: /Start try 1/ })).toBeVisible(),
   },
+  {
+    name: 'Whack-a-Mole',
+    players: ['Una'],
+    ready: async (p) => {
+      await p.getByRole('button', { name: "Start Una's turn" }).click();
+      await expect(p.getByRole('group', { name: 'Mole holes' })).toBeVisible();
+    },
+  },
 ];
 
 test('the arcade games load and start offline', async ({ page, context }) => {
