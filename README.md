@@ -62,7 +62,7 @@ Before committing: `npm run lint && npm run typecheck && npm test`, and before a
 
 ## Testing
 
-- **Unit and component (Vitest, 280 tests):** `src/core` and every `engine.ts` with seeded RNGs, stores, setup flow, session shell, content validators, deploy config.
+- **Unit and component (Vitest, 287 tests):** `src/core` and every `engine.ts` with seeded RNGs, stores, setup flow, session shell, content validators, deploy config.
 - **End to end (Playwright, 89 tests):** a journey for every launch game (each asserts a clean console), leaderboard persistence, backup/restore, reset with confirmation, corrupted-storage recovery, offline use, accessibility and a width x orientation layout matrix. Playwright builds with `vite build --mode e2e` and serves it on port 4173. Stop any other `vite preview` on 4173 first, because Playwright reuses it.
 - **Devices (30 tests):** the main journeys on five emulated devices, including WebKit.
 - The QA log, coverage map and every defect found are in [docs/qa-log.md](docs/qa-log.md).
@@ -138,13 +138,13 @@ Each item was checked by running the command or test shown on the build at the c
 - [x] **Snakes and Ladders and Memory Match rules.** 18 and 14 engine tests, seeded e2e journeys for 2, 3 and 4 players.
 - [x] **Leaderboard persists across reloads and excludes guests.** `platform.spec.ts`, `phase3.spec.ts`.
 - [x] **Backup, restore, reset and corrupted storage.** `phase7.spec.ts`: export, reset, import and reload; invalid file rejected; reset cancel and confirm; corrupted storage is quarantined with a notice and the app keeps working. Hostile files (`__proto__`, HTML in names, empty, array, 3 MB) were probed and rejected.
-- [x] **Works offline from the production build.** `npm run build && npm run offline:check` (load once, go offline, reload, play Flag Challenge, clean console); `offline.spec.ts` plays all eight games offline; `npm run pwa:audit`: 169 precached files, 3 icons, SPA fallback.
+- [x] **Works offline from the production build.** `npm run build && npm run offline:check` (load once, go offline, reload, play Flag Challenge, clean console); `offline.spec.ts` plays all eight games offline; `npm run pwa:audit`: 177 precached files, 3 icons, SPA fallback.
 - [x] **Responsive and accessible.** `responsive-matrix.spec.ts` (four widths x two orientations: no overflow, tap targets at least 44 px), `a11y.spec.ts` (names, focus, keyboard-only play), `npm run test:devices` (30 passed on iPhone, iPad, Pixel, desktop Chrome and Safari). Lighthouse 13.9 on the production preview: performance, accessibility, best practices and SEO all 100 on mobile and desktop (CLS 0 and 0.058).
 - [x] **Reduced motion honoured; sound off by default and gesture-gated.** `motion.test.tsx`, `sound.test.tsx` (nothing plays before a user gesture or when off).
 - [x] **Security gate.** `npm run build && npm run security`: no secrets, no env vars, no network APIs, no injection sinks, CSP present, no source maps, `npm audit` clean. The e2e-only dice hook and dummy game are absent from `dist` (grep finds neither).
 - [x] **Content valid.** `npm run validate:questions`: 444 items, 0 errors.
 - [x] **Static deployment config** for Vercel and Netlify matches `SECURITY.md` (`scripts/deploy-config.test.ts`: 15 checks on headers, SPA rewrite, immutable assets, uncached `sw.js`).
-- [x] **Build, lint and types.** `npm run build` succeeds; `npm run lint` 0 errors (one `max-lines` warning in `PlayerSetup.tsx`); `npm run typecheck` clean; `npm test` 280 passed.
+- [x] **Build, lint and types.** `npm run build` succeeds; `npm run lint` 0 errors (one `max-lines` warning in `PlayerSetup.tsx`); `npm run typecheck` clean; `npm test` 287 passed.
 - [ ] **Human content review.** Not done: all 444 questions are `draft`, so `validate:questions -- --release` fails by design. A person must review and mark them `reviewed`.
 - [ ] **Real devices.** Not done: emulation only (WebKit, Chromium). The iOS install flow, speech voices and a screen-reader pass still need a real device.
 - [ ] **Live deployment.** Not done: the Vercel and Netlify files are consistency-tested but have not been run on those hosts (no accounts or deploys were made).
