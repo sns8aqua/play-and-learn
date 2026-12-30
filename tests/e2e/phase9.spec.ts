@@ -75,3 +75,25 @@ for (const levels of LINEUPS) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const levels of LINEUPS) {
+  const n = levels.length;
+  test(`Continents Quiz: ${n} player(s) pick continents, country questions show a flag`, async ({
+    page,
+  }) => {
+    const errors = trackErrors(page);
+    const total = await startGame(page, 'Continents Quiz', levels);
+    await playThrough(page, total, n === 1, async (p) => {
+      await expect(p.getByRole('heading', { level: 2 })).toContainText(/continent/i);
+      await expect(p.getByRole('group', { name: 'Answers' }).getByRole('button')).toHaveCount(4);
+      const flag = p.getByRole('img', { name: 'Flag of the country in the question' });
+      if (await flag.count()) {
+        await expect
+          .poll(() => flag.evaluate((el) => getComputedStyle(el).backgroundImage))
+          .toMatch(/svg/);
+      }
+      await firstOption(p);
+    });
+    expect(errors).toEqual([]);
+  });
+}

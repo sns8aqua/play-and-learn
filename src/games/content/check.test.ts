@@ -23,6 +23,7 @@ describe('content check', () => {
     // Phase 9 banks
     const total = (bank: string) => r.stats.find((s) => s.bank === bank)?.total;
     expect(total('capital-cities')).toBe(108);
+    expect(total('continents-quiz')).toBe(96);
   });
 
   it('release mode fails on drafts, and passes once everything is reviewed', () => {

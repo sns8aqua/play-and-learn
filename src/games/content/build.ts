@@ -4,10 +4,12 @@ import type { Difficulty } from '@/core/types';
 import { buildOptionsFrom, toCountry, type Country } from './countries';
 // Phase 9 builders
 import { capitalEntries } from './capitalBuild';
+import { continentEntries } from './continentBuild';
 import type {
   BankKind,
   CapitalItem,
   ContentFile,
+  ContinentItem,
   ContentItem,
   FlagItem,
   GuessItem,
@@ -202,6 +204,9 @@ export function bankEntries(
     // Phase 9 kinds
     case 'capital':
       entries = capitalEntries(def.id, as<CapitalItem>(), countries);
+      break;
+    case 'continent':
+      entries = continentEntries(def.id, as<ContinentItem>(), countries);
       break;
   }
   return def.order === 'id' ? entries.sort(naturalId) : entries;

@@ -1,0 +1,456 @@
+{
+  "schema": 1,
+  "bank": "continents-quiz",
+  "items": [
+    {
+      "id": "continents-easy-13",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent is the Eiffel Tower in?",
+      "continent": "Europe",
+      "explanation": "The Eiffel Tower is in Paris, France, in Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-14",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent is the Great Wall of China in?",
+      "continent": "Asia",
+      "explanation": "The Great Wall stretches across northern China, in Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-15",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent is the Statue of Liberty in?",
+      "continent": "North America",
+      "explanation": "The Statue of Liberty stands in New York, in the United States.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-16",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent are the Pyramids of Giza in?",
+      "continent": "Africa",
+      "explanation": "The Pyramids of Giza are next to Cairo, in Egypt, in north-east Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-17",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent is the Sydney Opera House in?",
+      "continent": "Oceania",
+      "explanation": "The Sydney Opera House is in Australia. Oceania is the continent made up of Australia, New Zealand and the Pacific islands.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-18",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent is Big Ben in?",
+      "continent": "Europe",
+      "explanation": "Big Ben is the great bell in the clock tower of the Houses of Parliament in London, in Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-19",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent is the Taj Mahal in?",
+      "continent": "Asia",
+      "explanation": "The Taj Mahal is in Agra, India, in Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-20",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent is the Christ the Redeemer statue in?",
+      "continent": "South America",
+      "explanation": "Christ the Redeemer looks over Rio de Janeiro, in Brazil.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-21",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent is the Colosseum in?",
+      "continent": "Europe",
+      "explanation": "The Colosseum is in Rome, Italy, in Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-22",
+      "category": "Landmarks",
+      "difficulty": "easy",
+      "prompt": "Which continent is the Golden Gate Bridge in?",
+      "continent": "North America",
+      "explanation": "The Golden Gate Bridge is in San Francisco, in the United States.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-13",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is Machu Picchu in?",
+      "continent": "South America",
+      "explanation": "Machu Picchu is an Inca city high in the Andes of Peru.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-14",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is the ancient city of Petra in?",
+      "continent": "Asia",
+      "explanation": "Petra is carved into rock in Jordan, in Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-15",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is Stonehenge in?",
+      "continent": "Europe",
+      "explanation": "Stonehenge is a ring of ancient standing stones in England, in Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-16",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is the temple of Angkor Wat in?",
+      "continent": "Asia",
+      "explanation": "Angkor Wat is in Cambodia, in South-East Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-17",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is the Maya pyramid of Chichen Itza in?",
+      "continent": "North America",
+      "explanation": "Chichen Itza is in Mexico, which is part of North America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-18",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is the Leaning Tower of Pisa in?",
+      "continent": "Europe",
+      "explanation": "The Leaning Tower is in Pisa, Italy, in Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-19",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is the giant rock Uluru in?",
+      "continent": "Oceania",
+      "explanation": "Uluru is in the middle of Australia. Oceania is the continent made up of Australia, New Zealand and the Pacific islands.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-20",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is the Great Sphinx of Giza in?",
+      "continent": "Africa",
+      "explanation": "The Great Sphinx guards the pyramids near Cairo, in Egypt, in Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-21",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is the Burj Khalifa skyscraper in?",
+      "continent": "Asia",
+      "explanation": "The Burj Khalifa is in Dubai, in the United Arab Emirates, in Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-22",
+      "category": "Landmarks",
+      "difficulty": "medium",
+      "prompt": "Which continent is the Kremlin in?",
+      "continent": "Europe",
+      "explanation": "The Kremlin is in Moscow, in the European part of Russia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-13",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent are the stone ruins of Great Zimbabwe in?",
+      "continent": "Africa",
+      "explanation": "Great Zimbabwe is a ruined stone city in Zimbabwe, in southern Africa. The country is named after it.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-14",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent is the Buddhist temple of Borobudur in?",
+      "continent": "Asia",
+      "explanation": "Borobudur is on the island of Java, in Indonesia, in Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-15",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent is the Alhambra palace in?",
+      "continent": "Europe",
+      "explanation": "The Alhambra is in Granada, Spain, in Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-16",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent is the Maya city of Tikal in?",
+      "continent": "North America",
+      "explanation": "Tikal is in the rainforest of Guatemala, in Central America, which is part of North America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-17",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent are the rock-cut churches of Lalibela in?",
+      "continent": "Africa",
+      "explanation": "The churches of Lalibela were carved out of solid rock in Ethiopia, in Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-18",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent are the Nazca Lines in?",
+      "continent": "South America",
+      "explanation": "The Nazca Lines are giant drawings in the desert of Peru, in South America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-19",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent is the Terracotta Army in?",
+      "continent": "Asia",
+      "explanation": "The Terracotta Army is thousands of clay soldiers buried near Xi'an, in China, in Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-20",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent is Neuschwanstein Castle in?",
+      "continent": "Europe",
+      "explanation": "Neuschwanstein Castle is in Bavaria, Germany, in Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-21",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent is Auckland's Sky Tower in?",
+      "continent": "Oceania",
+      "explanation": "The Sky Tower is in Auckland, New Zealand. Oceania is the continent made up of Australia, New Zealand and the Pacific islands.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-22",
+      "category": "Landmarks",
+      "difficulty": "hard",
+      "prompt": "Which continent is the ancient city of Teotihuacan in?",
+      "continent": "North America",
+      "explanation": "Teotihuacan, with its Pyramid of the Sun, is near Mexico City, in North America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import type { QuizAction, QuizState } from '@/core/questions/quizGame';
 import type { Difficulty, GameModule, GameSettings, Player } from '@/core/types';
 import { capitalCitiesModule } from './capital-cities';
 import { isTypedQuestion } from './capital-cities/engine';
+import { continentsQuizModule } from './continents-quiz';
 
 // Phase 9 quiz games: session rules shared by every game (no repeats, solo has no winner).
 type Mod = GameModule<QuizState, QuizAction>;
@@ -24,7 +25,10 @@ const anyAnswer = (s: QuizState): QuizAction =>
     ? { type: 'text', text: 'Atlantis' }
     : { type: 'answer', optionId: s.current!.question.options[0]!.id };
 
-const GAMES: [string, Mod][] = [['Capital Cities', capitalCitiesModule as Mod]];
+const GAMES: [string, Mod][] = [
+  ['Capital Cities', capitalCitiesModule as Mod],
+  ['Continents Quiz', continentsQuizModule as Mod],
+];
 const tiers: Difficulty[] = ['easy', 'medium', 'hard'];
 
 describe.each(GAMES)('%s session', (_name, mod) => {

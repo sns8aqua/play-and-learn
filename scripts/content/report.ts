@@ -47,6 +47,7 @@ const GAME_TITLES: Record<string, string> = {
   'odd-one-out': 'Odd One Out',
   // Phase 9
   'capital-cities': 'Capital Cities',
+  'continents-quiz': 'Continents Quiz',
 };
 const titleOf = (bank: string) => GAME_TITLES[bank] ?? bank;
 

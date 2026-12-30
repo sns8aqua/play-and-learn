@@ -8,6 +8,7 @@ import { TRIVIA_QUESTIONS } from './trivia';
 import { TF_QUESTIONS } from './trueFalse';
 // Phase 9 banks
 import { CAPITAL_QUESTIONS } from './capitalCities';
+import { CONTINENT_QUESTIONS } from './continentsQuiz';
 
 export interface QuestionBank {
   gameId: string;
@@ -26,4 +27,5 @@ export const QUESTION_BANKS: QuestionBank[] = [
   { gameId: 'odd-one-out', rules: rulesOf('odd-one-out'), questions: ODD_QUESTIONS },
   // Phase 9 banks
   { gameId: 'capital-cities', rules: rulesOf('capital-cities'), questions: CAPITAL_QUESTIONS },
+  { gameId: 'continents-quiz', rules: rulesOf('continents-quiz'), questions: CONTINENT_QUESTIONS },
 ];

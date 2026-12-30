@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "bank": "continents-quiz",
+  "items": [
+    {
+      "id": "continents-easy-01",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is the United States in?",
+      "continent": "North America",
+      "code": "us",
+      "explanation": "The United States is in North America, between Canada and Mexico.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-02",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is Brazil in?",
+      "continent": "South America",
+      "code": "br",
+      "explanation": "Brazil is the largest country in South America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-03",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is France in?",
+      "continent": "Europe",
+      "code": "fr",
+      "explanation": "France is in western Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-04",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is Japan in?",
+      "continent": "Asia",
+      "code": "jp",
+      "explanation": "Japan is a group of islands off the east coast of Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-05",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is Australia in?",
+      "continent": "Oceania",
+      "code": "au",
+      "explanation": "Australia is in Oceania. Oceania is the continent made up of Australia, New Zealand and the Pacific islands.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-06",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is China in?",
+      "continent": "Asia",
+      "code": "cn",
+      "explanation": "China is in East Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-07",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is Mexico in?",
+      "continent": "North America",
+      "code": "mx",
+      "explanation": "Mexico is in North America, just south of the United States.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-08",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is Italy in?",
+      "continent": "Europe",
+      "code": "it",
+      "explanation": "Italy is in southern Europe and is shaped like a boot.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-09",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is Kenya in?",
+      "continent": "Africa",
+      "code": "ke",
+      "explanation": "Kenya is in East Africa; the Equator runs through it.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-10",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is Canada in?",
+      "continent": "North America",
+      "code": "ca",
+      "explanation": "Canada is in North America, north of the United States.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-11",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is Argentina in?",
+      "continent": "South America",
+      "code": "ar",
+      "explanation": "Argentina is in the south of South America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-easy-12",
+      "category": "Countries",
+      "difficulty": "easy",
+      "prompt": "Which continent is Nigeria in?",
+      "continent": "Africa",
+      "code": "ng",
+      "explanation": "Nigeria is in West Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-01",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Peru in?",
+      "continent": "South America",
+      "code": "pe",
+      "explanation": "Peru is on the west coast of South America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-02",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is New Zealand in?",
+      "continent": "Oceania",
+      "code": "nz",
+      "explanation": "New Zealand is in Oceania. Oceania is the continent made up of Australia, New Zealand and the Pacific islands.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-03",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Morocco in?",
+      "continent": "Africa",
+      "code": "ma",
+      "explanation": "Morocco is in the north-west corner of Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-04",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Thailand in?",
+      "continent": "Asia",
+      "code": "th",
+      "explanation": "Thailand is in South-East Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-05",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Poland in?",
+      "continent": "Europe",
+      "code": "pl",
+      "explanation": "Poland is in central Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-06",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Ghana in?",
+      "continent": "Africa",
+      "code": "gh",
+      "explanation": "Ghana is in West Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-07",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Colombia in?",
+      "continent": "South America",
+      "code": "co",
+      "explanation": "Colombia is in the north-west of South America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-08",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Saudi Arabia in?",
+      "continent": "Asia",
+      "code": "sa",
+      "explanation": "Saudi Arabia covers most of the Arabian Peninsula, in Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-09",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Norway in?",
+      "continent": "Europe",
+      "code": "no",
+      "explanation": "Norway is in northern Europe, in Scandinavia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-10",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Cuba in?",
+      "continent": "North America",
+      "code": "cu",
+      "explanation": "Cuba is an island in the Caribbean Sea, which counts as part of North America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-11",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Ethiopia in?",
+      "continent": "Africa",
+      "code": "et",
+      "explanation": "Ethiopia is in East Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-medium-12",
+      "category": "Countries",
+      "difficulty": "medium",
+      "prompt": "Which continent is Vietnam in?",
+      "continent": "Asia",
+      "code": "vn",
+      "explanation": "Vietnam is in South-East Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-01",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Mongolia in?",
+      "continent": "Asia",
+      "code": "mn",
+      "explanation": "Mongolia is in East Asia, between Russia and China.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-02",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Namibia in?",
+      "continent": "Africa",
+      "code": "na",
+      "explanation": "Namibia is in south-west Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-03",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Uruguay in?",
+      "continent": "South America",
+      "code": "uy",
+      "explanation": "Uruguay is in South America, between Brazil and Argentina.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-04",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Fiji in?",
+      "continent": "Oceania",
+      "code": "fj",
+      "explanation": "Fiji is a group of islands in the Pacific, part of Oceania. Oceania is the continent made up of Australia, New Zealand and the Pacific islands.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-05",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Jamaica in?",
+      "continent": "North America",
+      "code": "jm",
+      "explanation": "Jamaica is an island in the Caribbean Sea, which counts as part of North America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-06",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Iceland in?",
+      "continent": "Europe",
+      "code": "is",
+      "explanation": "Iceland is an island in the North Atlantic and counts as part of Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-07",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Madagascar in?",
+      "continent": "Africa",
+      "code": "mg",
+      "explanation": "Madagascar is a large island off the south-east coast of Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-08",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Paraguay in?",
+      "continent": "South America",
+      "code": "py",
+      "explanation": "Paraguay is a landlocked country in the middle of South America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-09",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Bhutan in?",
+      "continent": "Asia",
+      "code": "bt",
+      "explanation": "Bhutan is a small country in the Himalayas, in South Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-10",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Guatemala in?",
+      "continent": "North America",
+      "code": "gt",
+      "explanation": "Guatemala is in Central America, which is part of North America.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-11",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Luxembourg in?",
+      "continent": "Europe",
+      "code": "lu",
+      "explanation": "Luxembourg is a small country in western Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "continents-hard-12",
+      "category": "Countries",
+      "difficulty": "hard",
+      "prompt": "Which continent is Oman in?",
+      "continent": "Asia",
+      "code": "om",
+      "explanation": "Oman is on the south-east of the Arabian Peninsula, in Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against an atlas (for example National Geographic Kids World Atlas)"
+      },
+      "volatile": false
+    }
+  ]
+}

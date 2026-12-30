@@ -32,7 +32,8 @@ export type BankKind =
   | 'tf'
   | 'odd'
   // Phase 9 kinds
-  | 'capital';
+  | 'capital'
+  | 'continent';
 
 export type Continent =
   | 'Europe'
@@ -125,6 +126,22 @@ export interface CapitalItem extends ItemMeta {
   fact: string;
 }
 
+/** Continents Quiz answers: the six flag-bank continents plus Antarctica. */
+export type WorldContinent = Continent | 'Antarctica';
+export const WORLD_CONTINENTS: readonly WorldContinent[] = [...CONTINENTS, 'Antarctica'];
+
+/** Continents Quiz: "Which continent ...?"; four continent options are generated. */
+export interface ContinentItem extends ItemMeta {
+  id: string;
+  category: string;
+  difficulty: Difficulty;
+  prompt: string;
+  continent: WorldContinent;
+  /** Country items: ISO alpha-2 in the flag bank; shows the flag and must match its continent. */
+  code?: string;
+  explanation: string;
+}
+
 // ---------------------------------------------------------------- end of Phase 9 kinds
 
 export type ContentItem =
@@ -134,7 +151,8 @@ export type ContentItem =
   | TfItem
   | OddItem
   // Phase 9
-  | CapitalItem;
+  | CapitalItem
+  | ContinentItem;
 
 export interface ContentFile<T extends ContentItem = ContentItem> {
   schema: number;
@@ -224,6 +242,18 @@ function checkFields(kind: BankKind, item: Rec, at: string, errors: string[]): v
     need('acceptedAnswers', (v) => isStrArray(v) && v.every(isNonEmpty), 'an array of non-empty strings');
     if (item.withThe !== undefined) need('withThe', (v) => typeof v === 'boolean', 'true or false');
     need('fact', isNonEmpty, 'a non-empty string');
+  } else if (kind === 'continent') {
+    need('category', isNonEmpty, 'a non-empty string');
+    need('prompt', isNonEmpty, 'a non-empty string');
+    need(
+      'continent',
+      (v) => WORLD_CONTINENTS.includes(v as WorldContinent),
+      `one of ${WORLD_CONTINENTS.join(', ')}`,
+    );
+    if (item.code !== undefined) {
+      need('code', (v) => isStr(v) && /^[a-z]{2}$/.test(v), 'a lowercase ISO alpha-2 code');
+    }
+    need('explanation', isNonEmpty, 'a non-empty string');
   } else if (kind === 'odd') {
     need('category', isNonEmpty, 'a non-empty string');
     need(

@@ -14,6 +14,10 @@ const GAMES: OfflineGame[] = [
     ready: (p) =>
       expect(p.getByRole('heading', { level: 2 })).toContainText('What is the capital of'),
   },
+  {
+    name: 'Continents Quiz',
+    ready: (p) => expect(p.getByRole('heading', { level: 2 })).toContainText(/continent/i),
+  },
 ];
 
 test('the Phase 9 quiz games work offline after the first load', async ({ page, context }) => {

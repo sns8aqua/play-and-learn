@@ -22,6 +22,9 @@ export const ODD_CATEGORIES = [
   'Shapes and numbers',
 ] as const;
 
+// Phase 9
+export const CONTINENT_CATEGORIES = ['Countries', 'Landmarks', 'Nature'] as const;
+
 export interface BankConfig extends BankDef {
   /** Per-bank question rules, checked by the validator on top of the schema. */
   rules: ValidationOptions;
@@ -73,6 +76,13 @@ export const BANK_CONFIGS: BankConfig[] = [
     defaultFile: 'capitals.json',
     // One country per item (from the flag bank); hard is answered by typing.
     rules: { minPerDifficulty: 30, minHints: 1 },
+  },
+  {
+    id: 'continents-quiz',
+    kind: 'continent',
+    order: 'id',
+    idPrefix: 'continents',
+    rules: { minPerDifficulty: 30, categories: CONTINENT_CATEGORIES, minPerCategory: 8 },
   },
   // ---------------------------------------------------------------- end of Phase 9 banks
 ];
