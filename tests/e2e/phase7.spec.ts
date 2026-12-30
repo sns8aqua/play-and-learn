@@ -138,3 +138,26 @@ test('QA-1: the result screen fits a 375px phone with the longest player names',
   expect(overflow).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
+
+test('QA-2: the turn banner wraps long names inside a 375px screen', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto('/play/dummy-game');
+  for (const name of ['WWWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWV']) {
+    await page.getByRole('button', { name: /Add new player/ }).click();
+    await page.getByLabel('Name').fill(name);
+    await page.getByRole('button', { name: 'Play as guest' }).click();
+  }
+  await page.getByRole('button', { name: 'Start game' }).click();
+  const banner = page
+    .getByRole('status')
+    .filter({ hasText: /'s turn$/ })
+    .locator('span')
+    .last();
+  await expect(banner).toBeVisible();
+  // Wait out the slide-in so the box is measured at rest.
+  await expect
+    .poll(async () => (await banner.boundingBox())!.x + (await banner.boundingBox())!.width)
+    .toBeLessThanOrEqual(375);
+  expect(errors).toEqual([]);
+});

@@ -18,11 +18,13 @@ export function TurnIndicator({ player }: { player: Player | null }) {
       className="flex items-center justify-center gap-3 rounded-card px-4 py-3 text-xl font-bold shadow-card"
       style={{ backgroundColor: player.colour }}
     >
-      <span className="text-3xl" aria-hidden>
+      <span className="shrink-0 text-3xl" aria-hidden>
         {player.avatar}
       </span>
       {/* Dark pill: white text on the player colour fails WCAG AA for several palette colours. */}
-      <span className="rounded-xl bg-slate-900 px-3 py-1 text-white">{player.name}'s turn</span>
+      <span className="min-w-0 rounded-xl bg-slate-900 px-3 py-1 text-white [overflow-wrap:anywhere]">
+        {player.name}'s turn
+      </span>
     </motion.div>
   );
 }
