@@ -4,11 +4,13 @@ import { useSettingsStore } from '@/platform/stores/settingsStore';
 import { THEMES } from './themes';
 
 /** Native select keeps the quick picker keyboard- and touch-friendly without a custom popover. */
-export function ThemeQuickSwitch() {
+export function ThemeQuickSwitch({ className = 'mb-4 ml-auto' }: { className?: string }) {
   const theme = useSettingsStore((s) => s.settings.theme ?? 'classic');
   const update = useSettingsStore((s) => s.update);
   return (
-    <label className="mb-4 ml-auto flex w-fit max-w-full items-center gap-2 rounded-2xl border border-brand-200 bg-surface pl-3 text-sm font-bold text-brand-700 shadow-sm">
+    <label
+      className={`${className} flex w-fit max-w-full items-center gap-2 rounded-2xl border border-brand-200 bg-surface pl-3 text-sm font-bold text-brand-700 shadow-sm`}
+    >
       <Palette size={20} aria-hidden />
       <span>Theme</span>
       <select

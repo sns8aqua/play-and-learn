@@ -39,7 +39,7 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
   return (
     <div className="flex flex-col gap-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold">{game.name}</h1>
+        <h1 className="text-2xl font-bold sm:text-3xl">{game.name}</h1>
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" aria-label="Pause" onClick={() => setDialog('pause')}>
             <Pause aria-hidden /> Pause

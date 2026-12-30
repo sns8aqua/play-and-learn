@@ -167,10 +167,10 @@ html[data-theme='unicorn'] .pal-unicorn-sidebar-art {
   border: 3px solid transparent;
 }
 
-html[data-theme='unicorn'] .pal-mobile-nav {
+html[data-theme='unicorn'] .pal-mobile-bar {
   background: linear-gradient(100deg, #fff0fa, #f0e9ff 55%, #e8f9f4);
-  border-top: 3px solid #ddbaed;
-  box-shadow: 0 -4px 20px -8px rgb(126 34 168 / 0.2);
+  border-bottom: 3px solid #ddbaed;
+  box-shadow: 0 4px 20px -8px rgb(126 34 168 / 0.2);
 }
 
 html[data-theme='unicorn'] .pal-home-hero {

@@ -30,7 +30,7 @@ export function SpiritualityHome() {
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h1 className="text-4xl font-bold text-spirit-700">Spirituality</h1>
+        <h1 className="text-3xl font-bold sm:text-4xl text-spirit-700">Spirituality</h1>
         <p className="text-lg text-muted">
           Stories, mantras and festivals from Tamil and wider Indian traditions. Read and learn
           together.

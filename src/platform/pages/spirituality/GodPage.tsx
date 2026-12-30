@@ -10,7 +10,7 @@ export function GodPage() {
     <article className="flex max-w-3xl flex-col gap-5">
       <BackLink to="/spirituality/gods" label="All gods" />
       <header>
-        <h1 className="text-4xl font-bold text-spirit-700">{god.name}</h1>
+        <h1 className="text-3xl font-bold sm:text-4xl text-spirit-700">{god.name}</h1>
         <p lang="ta" className="text-xl text-muted">
           {god.tamilName}
         </p>

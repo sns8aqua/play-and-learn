@@ -63,7 +63,7 @@ export function LeaderboardPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-4xl font-bold">Leaderboard</h1>
+      <h1 className="text-3xl font-bold sm:text-4xl">Leaderboard</h1>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <select
           aria-label="Game"

@@ -20,7 +20,7 @@ export function HomePage() {
     <div className="flex flex-col gap-6">
       <header className="pal-home-hero flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-4xl font-bold">Play &amp; Learn</h1>
+          <h1 className="text-3xl font-bold sm:text-4xl">Play &amp; Learn</h1>
           <p className="text-lg text-muted">Family games to play together on one device.</p>
         </div>
         <span

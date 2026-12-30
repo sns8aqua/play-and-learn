@@ -35,12 +35,26 @@ for (const width of [375, 1280]) {
   });
 }
 
-test('mobile bottom nav navigates', async ({ page }) => {
+test('mobile menu opens, navigates and closes', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/');
-  await page
+  const button = page.getByRole('button', { name: 'Open menu' });
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await button.click();
+  const menu = page.getByRole('dialog', { name: 'Menu' });
+  await expect(menu.getByRole('button', { name: 'Close menu' })).toBeFocused();
+  // The page behind the menu does not scroll while it is open.
+  expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
+  await menu
     .getByRole('navigation', { name: 'Main mobile' })
     .getByRole('link', { name: 'Arcade' })
     .click();
   await expect(page).toHaveURL(/\/arcade$/);
+  await expect(menu).toBeHidden();
+  expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+
+  await button.click();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(button).toBeFocused();
 });

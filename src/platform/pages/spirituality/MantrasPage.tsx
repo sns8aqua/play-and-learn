@@ -6,7 +6,7 @@ export function MantrasPage() {
   return (
     <div className="flex max-w-3xl flex-col gap-5">
       <BackLink to="/spirituality" label="Spirituality" />
-      <h1 className="text-4xl font-bold text-spirit-700">Mantras</h1>
+      <h1 className="text-3xl font-bold sm:text-4xl text-spirit-700">Mantras</h1>
       <p className="text-lg text-muted">
         A mantra is a short prayer that is repeated slowly with a calm mind. Say them softly, and
         learn the meaning along with the sound.

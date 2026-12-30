@@ -15,7 +15,7 @@ export function FestivalsPage() {
   return (
     <div className="flex flex-col gap-5">
       <BackLink to="/spirituality" label="Spirituality" />
-      <h1 className="text-4xl font-bold text-spirit-700">Festivals of India</h1>
+      <h1 className="text-3xl font-bold sm:text-4xl text-spirit-700">Festivals of India</h1>
       <div role="group" aria-label="Filter by faith" className="flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <button

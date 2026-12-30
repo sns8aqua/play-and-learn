@@ -18,7 +18,7 @@ export function SettingsPage() {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5">
-      <h1 className="text-4xl font-bold">Settings</h1>
+      <h1 className="text-3xl font-bold sm:text-4xl">Settings</h1>
 
       <SettingsCard title="Sound & reading">
         <ToggleRow

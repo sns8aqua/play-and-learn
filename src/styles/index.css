@@ -56,8 +56,33 @@
 /* Landscape on a short, wide screen (phone sideways, small tablet): boards sit beside their controls. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 760px) and (min-width: 600px));
 
+/* Phones use the browser's own text size (100%, normally 16px, and it follows the user's
+   setting); tablets and desktops step up to 18px. Everything sized in rem scales with it. */
 html {
-  font-size: 18px;
+  font-size: 100%;
+}
+@media (min-width: 640px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+/* The mobile menu is open: the page behind it does not scroll. */
+@media (max-width: 767.98px) {
+  body.pal-menu-open {
+    overflow: hidden;
+  }
+}
+@keyframes pal-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.pal-drawer-in {
+  animation: pal-drawer-in 200ms ease-out;
 }
 
 body {
