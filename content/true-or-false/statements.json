@@ -1,0 +1,966 @@
+{
+  "schema": 1,
+  "bank": "true-or-false",
+  "items": [
+    {
+      "id": "tf-easy-01",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "The Sun is a star.",
+      "answer": true,
+      "explanation": "The Sun is a star, the closest one to Earth.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-02",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Fish use gills to breathe underwater.",
+      "answer": true,
+      "explanation": "Gills take oxygen out of the water.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-03",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "A triangle has three sides.",
+      "answer": true,
+      "explanation": "The name \"tri-angle\" tells you: three angles and three sides.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-04",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Penguins are birds.",
+      "answer": true,
+      "explanation": "Penguins have feathers and lay eggs, but they swim instead of flying.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-05",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Water freezes into ice at 0 degrees Celsius.",
+      "answer": true,
+      "explanation": "Pure water turns solid at 0 degrees Celsius (32 degrees Fahrenheit).",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-06",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Bats are mammals.",
+      "answer": true,
+      "explanation": "Bats have fur and feed their babies milk.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-07",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "There are seven days in a week.",
+      "answer": true,
+      "explanation": "Monday to Sunday makes seven days.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-08",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "The Moon travels around the Earth.",
+      "answer": true,
+      "explanation": "The Moon orbits the Earth about once a month.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-09",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Honey is made by bees.",
+      "answer": true,
+      "explanation": "Bees turn flower nectar into honey.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-10",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Spiders have eight legs.",
+      "answer": true,
+      "explanation": "Spiders are arachnids, and arachnids have eight legs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-11",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "The Earth is shaped like a ball (a sphere).",
+      "answer": true,
+      "explanation": "The Earth is a slightly squashed sphere.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-12",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Frogs begin life as tadpoles.",
+      "answer": true,
+      "explanation": "Tadpoles grow legs and lose their tails as they become frogs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-13",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Plants need light to grow well.",
+      "answer": true,
+      "explanation": "Plants use light to make their own food.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-14",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Cows give us milk.",
+      "answer": true,
+      "explanation": "Cows are kept on farms for their milk.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-15",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Mars is known as the Red Planet.",
+      "answer": true,
+      "explanation": "Rusty dust gives Mars its red colour.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-16",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "An octopus has eight arms.",
+      "answer": true,
+      "explanation": "The name \"octopus\" comes from words meaning \"eight feet\".",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-17",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Whales are fish.",
+      "answer": false,
+      "explanation": "Whales are mammals. They breathe air and feed their babies milk.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-18",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "The Sun goes around the Earth.",
+      "answer": false,
+      "explanation": "The Earth goes around the Sun. The Sun only looks like it moves across the sky.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-19",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Penguins can fly through the air.",
+      "answer": false,
+      "explanation": "Penguins cannot fly, but they are excellent swimmers.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-20",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Spiders are insects.",
+      "answer": false,
+      "explanation": "Spiders have eight legs and are arachnids. Insects have six legs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-21",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Snakes use their legs to walk.",
+      "answer": false,
+      "explanation": "Snakes have no legs and slither along the ground.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-22",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "The Earth is flat.",
+      "answer": false,
+      "explanation": "The Earth is round. Ships, photos from space and time zones all show this.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-23",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Sharks are mammals.",
+      "answer": false,
+      "explanation": "Sharks are fish and breathe with gills.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-24",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "The Moon makes its own light.",
+      "answer": false,
+      "explanation": "The Moon shines because it reflects light from the Sun.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-25",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "A square has five sides.",
+      "answer": false,
+      "explanation": "A square has four equal sides.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-26",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Butterflies hatch from their eggs looking like butterflies.",
+      "answer": false,
+      "explanation": "They hatch as caterpillars and change into butterflies later.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-27",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "A day has 48 hours.",
+      "answer": false,
+      "explanation": "A day has 24 hours.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-28",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Venus is known as the Red Planet.",
+      "answer": false,
+      "explanation": "Mars is the Red Planet. Venus is covered in thick, bright clouds.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-29",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Humans have two hearts.",
+      "answer": false,
+      "explanation": "People have one heart. Octopuses have three.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-30",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Ice is hotter than steam.",
+      "answer": false,
+      "explanation": "Steam is very hot water vapour. Ice is frozen and cold.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-31",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Dogs are reptiles.",
+      "answer": false,
+      "explanation": "Dogs are mammals with fur. Reptiles include snakes and lizards.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-easy-32",
+      "category": "true-or-false",
+      "difficulty": "easy",
+      "prompt": "Lions live at the North Pole.",
+      "answer": false,
+      "explanation": "Lions live mainly in Africa. Polar bears live in the Arctic.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-01",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "The Pacific is the largest ocean on Earth.",
+      "answer": true,
+      "explanation": "The Pacific Ocean covers about a third of the planet.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-02",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Sound cannot travel through the empty vacuum of space.",
+      "answer": true,
+      "explanation": "Sound needs air, water or something else to travel through.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-03",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "An adult human has 206 bones.",
+      "answer": true,
+      "explanation": "Babies have more, but many bones fuse together as they grow.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-04",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Mount Everest is the highest mountain above sea level.",
+      "answer": true,
+      "explanation": "Everest rises about 8.8 kilometres above sea level.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-05",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Sharks have skeletons made of cartilage, not bone.",
+      "answer": true,
+      "explanation": "Cartilage is the same bendy material that is in your ears and nose.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-06",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Venus is hotter than Mercury.",
+      "answer": true,
+      "explanation": "Thick clouds trap heat on Venus, making it the hottest planet.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-07",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Honeybees can tell each other where flowers are by dancing.",
+      "answer": true,
+      "explanation": "The \"waggle dance\" shows the direction and distance of food.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-08",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Antarctica is classed as a desert.",
+      "answer": true,
+      "explanation": "Very little rain or snow falls there, so it counts as a polar desert.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-09",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Australia is both a country and a continent.",
+      "answer": true,
+      "explanation": "Australia is the only country that covers a whole continent.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-10",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Diamonds are made of carbon.",
+      "answer": true,
+      "explanation": "Carbon atoms squeezed under great heat and pressure form diamonds.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-11",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "A group of fish is called a school.",
+      "answer": true,
+      "explanation": "Fish that swim together are a school or a shoal.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-12",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Light travels faster than sound.",
+      "answer": true,
+      "explanation": "That is why you see lightning before you hear thunder.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-13",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Ancient Egyptians wrote using hieroglyphs.",
+      "answer": true,
+      "explanation": "Hieroglyphs were picture symbols carved and painted on walls and papyrus.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-14",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Canada is larger than the United States in total area.",
+      "answer": true,
+      "explanation": "Canada is the second-largest country in the world, and is slightly bigger than the United States in total area.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-15",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Tomatoes are fruits, as scientists use the word.",
+      "answer": true,
+      "explanation": "A fruit holds seeds and grows from a flower, so tomatoes are fruits.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-16",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "The heart pumps blood around the body.",
+      "answer": true,
+      "explanation": "Your heart beats about 100,000 times a day.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-17",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Lightning never strikes the same place twice.",
+      "answer": false,
+      "explanation": "Lightning often strikes the same place, such as tall towers, many times.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-18",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "The Great Wall of China can be seen from space with the naked eye.",
+      "answer": false,
+      "explanation": "It is long but very narrow, so astronauts cannot easily see it.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-19",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Goldfish only remember things for three seconds.",
+      "answer": false,
+      "explanation": "Goldfish can remember things for months.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-20",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Humans use only 10 percent of their brains.",
+      "answer": false,
+      "explanation": "Brain scans show that we use all parts of our brain.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-21",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "The Sahara desert is in Asia.",
+      "answer": false,
+      "explanation": "The Sahara is in northern Africa.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-22",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Mount Everest is in Africa.",
+      "answer": false,
+      "explanation": "Everest is in the Himalayas, on the border of Nepal and China.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-23",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Bats are blind.",
+      "answer": false,
+      "explanation": "Bats can see, and many also find their way with echoes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-24",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Thomas Edison invented the telephone.",
+      "answer": false,
+      "explanation": "Alexander Graham Bell was awarded the first telephone patent.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-25",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Sound travels faster than light.",
+      "answer": false,
+      "explanation": "Light is far faster, so you see a flash before you hear the bang.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-26",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Camels store water in their humps.",
+      "answer": false,
+      "explanation": "The humps store fat, which gives the camel energy.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-27",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Mercury is the hottest planet in our solar system.",
+      "answer": false,
+      "explanation": "Venus is hotter, even though Mercury is closer to the Sun.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-28",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Jupiter is a rocky planet like Earth.",
+      "answer": false,
+      "explanation": "Jupiter is a gas giant made mostly of hydrogen and helium.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-29",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "The Pacific is the smallest ocean.",
+      "answer": false,
+      "explanation": "The Arctic Ocean is the smallest; the Pacific is the largest.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-30",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Dinosaurs and humans lived at the same time.",
+      "answer": false,
+      "explanation": "Dinosaurs died out about 66 million years before humans appeared.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-31",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Sydney is the capital of Australia.",
+      "answer": false,
+      "explanation": "The capital is Canberra. Sydney is the largest city.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-medium-32",
+      "category": "true-or-false",
+      "difficulty": "medium",
+      "prompt": "Bulls charge at red because they hate the colour.",
+      "answer": false,
+      "explanation": "Bulls are colour-blind to red. They react to the movement of the cape.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-01",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "A day on Venus is longer than a year on Venus.",
+      "answer": true,
+      "explanation": "Venus spins so slowly that one turn takes about 243 Earth days, but its year is about 225.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-02",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Octopuses have blue blood.",
+      "answer": true,
+      "explanation": "Their blood contains copper, which makes it blue.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-03",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Bananas are berries, as botanists define them.",
+      "answer": true,
+      "explanation": "Botanically, a berry grows from one flower and has soft flesh with seeds inside.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-04",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Measured from base to peak, Mauna Kea is taller than Mount Everest.",
+      "answer": true,
+      "explanation": "Most of Mauna Kea is under the sea, but from the ocean floor it is taller.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-05",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Dead Sea is much saltier than the ocean.",
+      "answer": true,
+      "explanation": "It is so salty that people float easily on it.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-06",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "A group of crows is called a murder.",
+      "answer": true,
+      "explanation": "It is an old name, and is still used today.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-07",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Nile River flows northwards.",
+      "answer": true,
+      "explanation": "It flows from Africa's interior north to the Mediterranean Sea.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-08",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Jupiter's Great Red Spot is a giant storm.",
+      "answer": true,
+      "explanation": "It is a huge storm that has been seen for hundreds of years.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-09",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Statue of Liberty was a gift from France.",
+      "answer": true,
+      "explanation": "France gave the statue to the United States in 1886.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-10",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The platypus is a mammal that lays eggs.",
+      "answer": true,
+      "explanation": "Platypuses and echidnas are the egg-laying mammals.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-11",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Sound travels faster in water than in air.",
+      "answer": true,
+      "explanation": "Sound moves about four times faster in water.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-12",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Most of the world's fresh water ice is in Antarctica.",
+      "answer": true,
+      "explanation": "The Antarctic ice sheet holds most of the fresh water on the planet.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-13",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Greenland is the largest island in the world.",
+      "answer": true,
+      "explanation": "Greenland is bigger than any other island that is not a continent.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-14",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Pluto was reclassified as a dwarf planet in 2006.",
+      "answer": true,
+      "explanation": "The International Astronomical Union decided this in 2006.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-15",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Vincent van Gogh was a Dutch painter.",
+      "answer": true,
+      "explanation": "He was born in the Netherlands in 1853.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-16",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Moon's gravity helps cause the ocean tides.",
+      "answer": true,
+      "explanation": "The Moon's pull makes sea levels rise and fall.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-17",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Strawberries are true berries, as botanists define them.",
+      "answer": false,
+      "explanation": "A true berry grows from one ovary; a strawberry is an \"aggregate accessory fruit\".",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-18",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Great Barrier Reef is off the coast of South Africa.",
+      "answer": false,
+      "explanation": "It lies off the northeast coast of Australia.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-19",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Atlantic is the largest ocean.",
+      "answer": false,
+      "explanation": "The Pacific Ocean is the largest.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-20",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Mount Kilimanjaro is in South America.",
+      "answer": false,
+      "explanation": "Kilimanjaro is in Tanzania, in Africa.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-21",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Penguins live at the North Pole.",
+      "answer": false,
+      "explanation": "Penguins live in the southern half of the world. Polar bears live at the North Pole.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-22",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Glass in old windows is thicker at the bottom because glass is a flowing liquid.",
+      "answer": false,
+      "explanation": "Old glass was made unevenly. Glass does not flow in that way.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-23",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "All camels have two humps.",
+      "answer": false,
+      "explanation": "Bactrian camels have two humps, but dromedaries have only one.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-24",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "William Shakespeare was American.",
+      "answer": false,
+      "explanation": "Shakespeare was an English writer who lived about 400 years ago.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-25",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Moon is bigger than the Earth.",
+      "answer": false,
+      "explanation": "The Moon is about a quarter of the Earth's width.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-26",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Blood in your veins is blue.",
+      "answer": false,
+      "explanation": "Blood is always red. Veins only look blue through skin.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-27",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Insects have eight legs.",
+      "answer": false,
+      "explanation": "Insects have six legs. Spiders have eight.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-28",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Amazon River flows into the Pacific Ocean.",
+      "answer": false,
+      "explanation": "It flows eastwards into the Atlantic Ocean.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-29",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Titanic sank in the Pacific Ocean.",
+      "answer": false,
+      "explanation": "It sank in the North Atlantic Ocean in 1912.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-30",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "Venus is the planet closest to the Sun.",
+      "answer": false,
+      "explanation": "Mercury is the closest planet to the Sun.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-31",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The light bulb was invented by Alexander Graham Bell.",
+      "answer": false,
+      "explanation": "Bell is known for the telephone. Edison and others developed the light bulb.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "tf-hard-32",
+      "category": "true-or-false",
+      "difficulty": "hard",
+      "prompt": "The Egyptian pyramids were built by the Romans.",
+      "answer": false,
+      "explanation": "Ancient Egyptians built the pyramids, over 2,000 years before the Roman Empire.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}
