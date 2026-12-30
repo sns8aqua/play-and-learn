@@ -1,14 +1,17 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import {
+  goOffline,
+  realErrors,
+  startGamesOffline,
+  trackErrors,
+  type OfflineGame,
+} from './helpers/offline';
 
-function trackErrors(page: Page) {
-  const errors: string[] = [];
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  page.on('pageerror', (e) => errors.push(e.message));
-  return errors;
-}
+// The launch games. Release 2 phases add their own `offline-<phase>.spec.ts` with the same
+// helpers instead of editing this list, so parallel branches do not conflict.
 
 /** What proves each game rendered after its lazy chunk loaded from the precache. */
-const GAMES: { name: string; ready: (p: Page) => Promise<void> }[] = [
+const GAMES: OfflineGame[] = [
   {
     name: 'Flag Challenge',
     ready: async (p) => {
@@ -58,29 +61,8 @@ test('all eight games and the sound chunk work offline after the first load', as
 }) => {
   test.setTimeout(120_000);
   const errors = trackErrors(page);
-  await page.goto('/');
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-  });
-  await page.reload(); // lets the non-claiming service worker take control
-  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-
-  await context.setOffline(true);
-  for (const game of GAMES) {
-    await page.goto('/');
-    await expect(page.getByText(/You are offline/)).toBeVisible();
-    await page
-      .getByRole('article', { name: game.name })
-      .getByRole('button', { name: 'Play' })
-      .click();
-    for (const n of ['Una', 'Dos']) {
-      await page.getByRole('button', { name: /Add new player/ }).click();
-      await page.getByLabel('Name').fill(n);
-      await page.getByRole('button', { name: 'Play as guest' }).click();
-    }
-    await page.getByRole('button', { name: 'Start game' }).click();
-    await game.ready(page);
-  }
+  await goOffline(page, context);
+  await startGamesOffline(page, GAMES);
 
   // Sound is synthesised in a lazily loaded chunk that must also be precached.
   await page.goto('/settings');
@@ -95,5 +77,5 @@ test('all eight games and the sound chunk work offline after the first load', as
     .toBe(true);
 
   await context.setOffline(false);
-  expect(errors.filter((e) => !/net::ERR_INTERNET_DISCONNECTED/.test(e))).toEqual([]);
+  expect(realErrors(errors)).toEqual([]);
 });
