@@ -103,8 +103,13 @@ export function reducer(state: TttState, action: TttAction): TttState {
   };
 }
 
+/**
+ * Null between rounds as well as at the end: nobody is "on turn" while the round result shows,
+ * so anyone (also the human facing the computer) may start the next round, and the computer
+ * never skips the result screen.
+ */
 export const selectCurrentPlayerId = (s: TttState): string | null =>
-  s.finished ? null : s.order[s.turn];
+  s.finished || s.roundResult ? null : s.order[s.turn];
 
 export const selectScores = (s: TttState): Record<string, number> => s.wins;
 
