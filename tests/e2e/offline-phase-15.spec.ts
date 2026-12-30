@@ -22,6 +22,14 @@ const GAMES: OfflineGame[] = [
       await expect(p.getByRole('group', { name: 'Mole holes' })).toBeVisible();
     },
   },
+  {
+    name: 'Space Dodger',
+    players: ['Una'],
+    ready: async (p) => {
+      await p.getByRole('button', { name: /Calm/ }).click();
+      await expect(p.getByRole('img', { name: /Space field/ })).toBeVisible();
+    },
+  },
 ];
 
 test('the arcade games load and start offline', async ({ page, context }) => {

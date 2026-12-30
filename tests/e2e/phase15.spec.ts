@@ -177,3 +177,81 @@ test.describe('Whack-a-Mole', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('Space Dodger', () => {
+  const time = (page: Page) => page.getByText(/^Time \d+\.\d s$/);
+  const setSpeed = (page: Page, v: number) =>
+    page.evaluate((s) => {
+      (window as unknown as { __palArcadeSpeed: number }).__palArcadeSpeed = s;
+    }, v);
+
+  test('solo, keyboard only: pick a mode, steer, pause with P, crash, result', async ({ page }) => {
+    const errors = trackErrors(page);
+    await startGame(page, 'Space Dodger', ['Ann']);
+    await expect(page.getByRole('button', { name: /Normal/ })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: "Start Ann's run" })).toBeFocused();
+    await page.keyboard.press('Enter');
+    const field = page.getByRole('img', { name: /Space field/ });
+    await page.keyboard.down('ArrowLeft');
+    await expect
+      .poll(async () => Number(await field.getAttribute('data-ship-x')))
+      .toBeLessThan(0.4);
+    await page.keyboard.up('ArrowLeft');
+    await page.keyboard.press('p');
+    await expect(page.getByText('Paused. Press P or Resume to carry on.')).toBeVisible();
+    const frozen = await time(page).textContent();
+    await page.waitForTimeout(800);
+    await expect(time(page)).toHaveText(frozen!);
+    await page.keyboard.press('p');
+    await setSpeed(page, 40);
+    await expect(page.getByText(/^Bang! Ann survived/)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('button', { name: 'See results' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(result(page).getByRole('heading', { level: 2 })).toHaveText('Great round, Ann!');
+    expect(errors).toEqual([]);
+  });
+
+  test('two players fly the same field in turns to a result', async ({ page }) => {
+    const errors = trackErrors(page);
+    await speedUp(page, 40);
+    await startGame(page, 'Space Dodger', ['Ann', 'Ben']);
+    await page.getByRole('button', { name: /Calm/ }).click();
+    for (const next of ['Next player', 'See results']) {
+      await page.getByRole('button', { name: /^Start .*run$/ }).click();
+      await page.getByRole('button', { name: next }).click({ timeout: 30_000 });
+    }
+    await expect(result(page)).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('the session Pause dialog freezes the run', async ({ page }) => {
+    await startGame(page, 'Space Dodger', ['Ann']);
+    await page.getByRole('button', { name: /Calm/ }).click();
+    await page.getByRole('button', { name: "Start Ann's run" }).click();
+    await expect(time(page)).not.toHaveText('Time 0.0 s');
+    await page.getByRole('button', { name: 'Pause', exact: true }).click();
+    const frozen = await time(page).textContent();
+    await page.waitForTimeout(800);
+    await expect(time(page)).toHaveText(frozen!);
+    await page.getByRole('button', { name: 'Resume', exact: true }).click();
+    await expect(time(page)).not.toHaveText(frozen!);
+  });
+
+  test('375 px, reduced motion: calm mode is automatic and the field fits', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await startGame(page, 'Space Dodger', ['Ann']);
+    await expect(page.getByText('Calm mode is on because reduced motion is on.')).toBeVisible();
+    await page.getByRole('button', { name: "Start Ann's run" }).click();
+    await checkLayout(page, 'main');
+    const box = await page.getByRole('img', { name: /Space field/ }).boundingBox();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(375);
+    // While running, the field and the steering buttons are on screen together.
+    await expect(page.getByRole('img', { name: /Space field/ })).toBeInViewport();
+    await expect(page.getByRole('button', { name: 'Steer left' })).toBeInViewport();
+    expect(errors).toEqual([]);
+  });
+});
