@@ -44,6 +44,25 @@ export const WORD_RULES: WordRules = {
 };
 // -------------------------------------------------------------------------
 
+// ---- Phase 14: party words (Charades and Pictionary share one bank) ----
+export const PARTY_CATEGORIES = [
+  'Animals',
+  'Actions',
+  'Movies for kids',
+  'Jobs',
+  'Everyday things',
+] as const;
+/** Easy words are for ages 4-6: simple concrete nouns and actions only (no film titles). */
+export const PARTY_EASY_CATEGORIES: readonly string[] = ['Animals', 'Actions', 'Jobs', 'Everyday things'];
+/** Per-game category filter over the shared bank. Actions are for acting, not drawing. */
+export const PARTY_GAME_CATEGORIES: Record<'charades' | 'pictionary', readonly string[]> = {
+  charades: PARTY_CATEGORIES,
+  pictionary: ['Animals', 'Movies for kids', 'Jobs', 'Everyday things'],
+};
+/** Each game needs at least this many words per difficulty after its category filter. */
+export const PARTY_MIN_PER_GAME_DIFFICULTY = 20;
+// ---- end Phase 14 ----
+
 export interface BankConfig extends BankDef {
   /** Per-bank question rules, checked by the validator on top of the schema. */
   rules: ValidationOptions;
@@ -130,6 +149,9 @@ export const BANK_CONFIGS: BankConfig[] = [
       words: WORD_RULES,
     },
   },
+
+  // Phase 14: party words for Charades and Pictionary (kind `prompt`, rules in partyRules.ts).
+  { id: 'party-words', kind: 'prompt', order: 'id', idPrefix: 'party', rules: { minPerDifficulty: 30 } },
 ];
 
 export const bankConfig = (id: string): BankConfig | undefined =>

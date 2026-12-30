@@ -51,6 +51,8 @@ const GAME_TITLES: Record<string, string> = {
   'science-quiz': 'Science Quiz',
   // Phase 11
   'word-scramble': 'Word Scramble',
+  // Phase 14
+  'party-words': 'Party words (Charades and Pictionary)',
 };
 const titleOf = (bank: string) => GAME_TITLES[bank] ?? bank;
 

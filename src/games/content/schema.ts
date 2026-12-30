@@ -36,7 +36,9 @@ export type BankKind =
   | 'continent'
   | 'mixed'
   // Phase 11 kinds
-  | 'word';
+  | 'word'
+  // Phase 14 kinds
+  | 'prompt';
 
 export type Continent =
   | 'Europe'
@@ -168,6 +170,19 @@ export interface WordItem extends ItemMeta {
   acceptedAnswers?: string[];
 }
 
+// ---- Phase 14: prompt banks (party words) ----
+
+/**
+ * A word or short phrase to act out or draw (Charades, Pictionary). `difficulty` follows the
+ * player's age: easy words must suit a 4-6 year old (simple concrete nouns and actions).
+ */
+export interface PromptItem extends ItemMeta {
+  id: string;
+  category: string;
+  difficulty: Difficulty;
+  text: string;
+}
+
 export type ContentItem =
   | FlagItem
   | GuessItem
@@ -179,7 +194,9 @@ export type ContentItem =
   | ContinentItem
   | MixedTfItem
   // Phase 11
-  | WordItem;
+  | WordItem
+  // Phase 14
+  | PromptItem;
 
 export interface ContentFile<T extends ContentItem = ContentItem> {
   schema: number;
@@ -305,6 +322,10 @@ function checkFields(kind: BankKind, item: Rec, at: string, errors: string[]): v
     need('word', (v) => isStr(v) && /^[a-z]+$/.test(v), 'one word in lower-case letters a-z');
     if (item.clue !== undefined) need('clue', isNonEmpty, 'a non-empty string');
     if (item.acceptedAnswers !== undefined) need('acceptedAnswers', isStrArray, 'an array of strings');
+  } else if (kind === 'prompt') {
+    // Phase 14 party words; word rules (banned words, duplicates, coverage) are in partyRules.ts.
+    need('category', isNonEmpty, 'a non-empty string');
+    need('text', isNonEmpty, 'a non-empty string');
   } else {
     need('category', isNonEmpty, 'a non-empty string');
     need('prompt', isNonEmpty, 'a non-empty string');

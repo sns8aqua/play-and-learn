@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "bank": "party-words",
+  "items": [
+    {
+      "id": "party-easy-21",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Doctor",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-22",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Teacher",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-23",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Firefighter",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-24",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Police officer",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-25",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Farmer",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-26",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Chef",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-27",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Builder",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-28",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Pilot",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-29",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Nurse",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-30",
+      "category": "Jobs",
+      "difficulty": "easy",
+      "text": "Bus driver",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-25",
+      "category": "Jobs",
+      "difficulty": "medium",
+      "text": "Astronaut",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-26",
+      "category": "Jobs",
+      "difficulty": "medium",
+      "text": "Hairdresser",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-27",
+      "category": "Jobs",
+      "difficulty": "medium",
+      "text": "Vet",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-28",
+      "category": "Jobs",
+      "difficulty": "medium",
+      "text": "Mechanic",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-29",
+      "category": "Jobs",
+      "difficulty": "medium",
+      "text": "Painter",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-30",
+      "category": "Jobs",
+      "difficulty": "medium",
+      "text": "Gardener",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-31",
+      "category": "Jobs",
+      "difficulty": "medium",
+      "text": "Baker",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-32",
+      "category": "Jobs",
+      "difficulty": "medium",
+      "text": "Lifeguard",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-19",
+      "category": "Jobs",
+      "difficulty": "hard",
+      "text": "Beekeeper",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-20",
+      "category": "Jobs",
+      "difficulty": "hard",
+      "text": "Magician",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-21",
+      "category": "Jobs",
+      "difficulty": "hard",
+      "text": "Photographer",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-22",
+      "category": "Jobs",
+      "difficulty": "hard",
+      "text": "Scientist",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-23",
+      "category": "Jobs",
+      "difficulty": "hard",
+      "text": "Librarian",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-24",
+      "category": "Jobs",
+      "difficulty": "hard",
+      "text": "Zookeeper",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}

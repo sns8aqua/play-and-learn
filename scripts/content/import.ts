@@ -11,13 +11,14 @@ import {
   type ContentItem,
   type McqItem,
   type OddItem,
+  type PromptItem,
   type TfItem,
   type WordItem,
 } from '../../src/games/content/schema.ts';
 import { parseCsv } from './csv.ts';
 
 /** Bank kinds that can be imported from a CSV (the Phase 9 kinds are edited as JSON only). */
-type ImportableKind = Extract<BankKind, 'mcq' | 'tf' | 'flag' | 'odd' | 'guess' | 'word'>;
+type ImportableKind = Extract<BankKind, 'mcq' | 'tf' | 'flag' | 'odd' | 'guess' | 'word' | 'prompt'>;
 const isImportable = (kind: BankKind): kind is ImportableKind => kind in CSV_LAYOUTS;
 
 /** Column layout per bank kind. `required` columns must be present and non-empty. */
@@ -41,6 +42,11 @@ export const CSV_LAYOUTS: Record<ImportableKind, { required: string[]; optional:
   guess: {
     required: ['code', 'difficulty', 'clue1', 'clue2', 'clue3', 'clue4'],
     optional: ['aliases', 'source', 'volatile', 'recheck_by'],
+  },
+  // Phase 14: party words (Charades and Pictionary).
+  prompt: {
+    required: ['category', 'difficulty', 'text'],
+    optional: ['source', 'volatile', 'recheck_by'],
   },
   // Word Scramble (Phase 11): `accepted` lists other words with the same letters, separated by |.
   word: {
@@ -123,6 +129,10 @@ export function importCsv(
   const setKey = (items: readonly string[]) => items.map(norm).sort().join('|');
   const usedSets = new Set(
     existingItems.flatMap((i) => ((i as OddItem).items ? [setKey((i as OddItem).items)] : [])),
+  );
+  // Phase 14: party words are unique by their (normalised) text.
+  const usedTexts = new Set(
+    existingItems.map((i) => norm((i as PromptItem).text ?? '')).filter(Boolean),
   );
   const usedWords = new Set(
     existingItems.flatMap((i) => ((i as WordItem).word ? [(i as WordItem).word] : [])),
@@ -275,6 +285,26 @@ export function importCsv(
         ...(accepted.length ? { acceptedAnswers: accepted } : {}),
         ...meta,
       };
+    } else if (config.kind === 'prompt') {
+      // Phase 14: party words. Banned words and per-game coverage are checked after the import.
+      const text = cell('text');
+      const category = cell('category');
+      if (!['easy', 'medium', 'hard'].includes(difficulty)) {
+        errors.push(`${at}: difficulty must be easy, medium or hard`);
+        continue;
+      }
+      if (usedTexts.has(norm(text))) {
+        errors.push(`${at}: duplicate word "${text}"`);
+        continue;
+      }
+      usedTexts.add(norm(text));
+      item = {
+        id: nextId?.(difficulty) ?? '',
+        category,
+        difficulty: difficulty as PromptItem['difficulty'],
+        text,
+        ...meta,
+      };
     } else if (config.kind === 'flag') {
       const code = cell('code').toLowerCase();
       if (flagCodes.has(code)) {
@@ -346,8 +376,11 @@ export function importCsv(
   for (const { item } of added) {
     const dir = `content/${bankId}`;
     const fileName =
-      config.kind === 'mcq' || config.kind === 'odd' || config.kind === 'word'
-        ? `${slug((item as McqItem | OddItem | WordItem).category)}.json` : (config.defaultFile ?? 'items.json');
+      config.kind === 'mcq' ||
+      config.kind === 'odd' ||
+      config.kind === 'word' ||
+      config.kind === 'prompt'
+        ? `${slug((item as McqItem | OddItem | WordItem | PromptItem).category)}.json` : (config.defaultFile ?? 'items.json');
     const path = `${dir}/${fileName}`;
     const target = next.get(path) ?? { schema: CONTENT_SCHEMA_VERSION, bank: bankId, items: [] };
     target.items.push(item);

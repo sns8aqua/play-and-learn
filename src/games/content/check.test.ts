@@ -27,6 +27,8 @@ describe('content check', () => {
     expect(total('science-quiz')).toBe(90);
     // Phase 11
     expect(total('word-scramble')).toBe(90);
+    // Phase 14
+    expect(total('party-words')).toBe(110);
   });
 
   it('release mode fails on drafts, and passes once everything is reviewed', () => {

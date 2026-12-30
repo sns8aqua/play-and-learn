@@ -105,7 +105,7 @@ export interface GameViewProps<S, A> {
   currentPlayerId: string | null;
   /** Dispatch an action on behalf of a player. Returns false when rejected (e.g. out of turn). */
   dispatch: (playerId: string, action: A) => boolean;
-  /** True while a platform dialog (pause, restart, exit) is open: timers must stop (Phase 11). */
+  /** True while a platform dialog (pause, restart, exit) is open: timed views stop their clocks (Phases 11, 14). */
   paused?: boolean;
 }
 

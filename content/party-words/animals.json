@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "bank": "party-words",
+  "items": [
+    {
+      "id": "party-easy-01",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Dog",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-02",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Cat",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-03",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Fish",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-04",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Bird",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-05",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Cow",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-06",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Duck",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-07",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Frog",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-08",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Rabbit",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-09",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Elephant",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-10",
+      "category": "Animals",
+      "difficulty": "easy",
+      "text": "Monkey",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-01",
+      "category": "Animals",
+      "difficulty": "medium",
+      "text": "Giraffe",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-02",
+      "category": "Animals",
+      "difficulty": "medium",
+      "text": "Kangaroo",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-03",
+      "category": "Animals",
+      "difficulty": "medium",
+      "text": "Penguin",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-04",
+      "category": "Animals",
+      "difficulty": "medium",
+      "text": "Octopus",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-05",
+      "category": "Animals",
+      "difficulty": "medium",
+      "text": "Crocodile",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-06",
+      "category": "Animals",
+      "difficulty": "medium",
+      "text": "Butterfly",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-07",
+      "category": "Animals",
+      "difficulty": "medium",
+      "text": "Snail",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-08",
+      "category": "Animals",
+      "difficulty": "medium",
+      "text": "Owl",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-01",
+      "category": "Animals",
+      "difficulty": "hard",
+      "text": "Chameleon",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-02",
+      "category": "Animals",
+      "difficulty": "hard",
+      "text": "Peacock",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-03",
+      "category": "Animals",
+      "difficulty": "hard",
+      "text": "Jellyfish",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-04",
+      "category": "Animals",
+      "difficulty": "hard",
+      "text": "Hedgehog",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-05",
+      "category": "Animals",
+      "difficulty": "hard",
+      "text": "Flamingo",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-06",
+      "category": "Animals",
+      "difficulty": "hard",
+      "text": "Platypus",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}

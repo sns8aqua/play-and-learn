@@ -4,6 +4,7 @@ import { bankConfig } from './banks';
 import { FLAG_QUESTIONS } from './flag';
 import { GUESS_QUESTIONS } from './guess';
 import { ODD_QUESTIONS } from './oddOneOut';
+import { PARTY_QUESTIONS } from './partyWords';
 import { TRIVIA_QUESTIONS } from './trivia';
 import { TF_QUESTIONS } from './trueFalse';
 // Phase 9 banks
@@ -34,4 +35,6 @@ export const QUESTION_BANKS: QuestionBank[] = [
   { gameId: 'science-quiz', rules: rulesOf('science-quiz'), questions: SCIENCE_QUESTIONS },
   // Phase 11
   { gameId: 'word-scramble', rules: rulesOf('word-scramble'), questions: WORD_QUESTIONS },
+  // Phase 14: party words (Charades and Pictionary); word rules are checked in partyRules.ts.
+  { gameId: 'party-words', rules: rulesOf('party-words'), questions: PARTY_QUESTIONS },
 ];
