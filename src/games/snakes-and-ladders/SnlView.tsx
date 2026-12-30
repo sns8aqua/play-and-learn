@@ -1,5 +1,6 @@
 import { useReduceMotion } from '@/platform/motion/useMotion';
-import { Dice } from '@/components/Dice';
+import { Dice, ROLL_MS } from '@/components/Dice';
+import { useState } from 'react';
 import type { GameViewProps } from '@/core/types';
 import { Board } from './Board';
 import type { Move, SnlAction, SnlState } from './engine';
@@ -28,9 +29,15 @@ export function SnlView({
   const reduce = useReduceMotion();
   const mover = players.find((p) => p.id === currentPlayerId);
   const moving = state.moving;
-  const shownSquare = useMoveAnimation(moving, reduce, () => {
-    if (mover) dispatch(mover.id, { type: 'settle' });
-  });
+  const [rolling, setRolling] = useState(false);
+  const shownSquare = useMoveAnimation(
+    moving,
+    reduce,
+    () => {
+      if (mover) dispatch(mover.id, { type: 'settle' });
+    },
+    reduce ? 0 : ROLL_MS,
+  );
   const squares = { ...state.positions };
   if (moving && shownSquare !== null) squares[moving.playerId] = shownSquare;
   const who = players.find((p) => p.id === state.last?.playerId);
@@ -48,12 +55,15 @@ export function SnlView({
           value={state.last?.roll ?? null}
           disabled={!mover || moving !== null}
           label={mover ? `Roll dice (${mover.name})` : 'Roll dice'}
+          onRollingChange={setRolling}
           onRoll={() => mover && dispatch(mover.id, { type: 'roll' })}
         />
         <p aria-live="polite" className="min-h-12 flex-1 basis-48 font-bold text-slate-700">
-          {state.last && who
-            ? describe(who.name, state.last)
-            : 'Roll the dice to start. Ladders help you up, snakes slide you down.'}
+          {rolling
+            ? 'Rolling...'
+            : state.last && who
+              ? describe(who.name, state.last)
+              : 'Roll the dice to start. Ladders help you up, snakes slide you down.'}
         </p>
       </div>
       {state.exactRoll && (

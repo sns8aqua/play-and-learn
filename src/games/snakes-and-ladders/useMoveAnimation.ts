@@ -13,6 +13,8 @@ export function useMoveAnimation(
   moving: Move | null,
   reduceMotion: boolean,
   onDone: () => void,
+  /** Wait this long before the token starts moving (the die is still tumbling). */
+  startDelay = 0,
 ): number | null {
   const [anim, setAnim] = useState<{ move: Move | null; index: number }>({ move: null, index: 0 });
   const done = useRef(onDone);
@@ -25,7 +27,7 @@ export function useMoveAnimation(
     const timers: ReturnType<typeof setTimeout>[] = [];
     const total = moving.steps.length;
     if (reduceMotion || total === 0) {
-      timers.push(setTimeout(() => done.current(), reduceMotion ? 0 : PAUSE_MS));
+      timers.push(setTimeout(() => done.current(), reduceMotion ? 0 : startDelay + PAUSE_MS));
     } else {
       const play = (index: number) => {
         setAnim({ move: moving, index });
@@ -36,10 +38,10 @@ export function useMoveAnimation(
         const wait = moving.steps[index]!.kind === 'walk' ? STEP_MS : JUMP_MS;
         timers.push(setTimeout(() => play(index + 1), wait));
       };
-      timers.push(setTimeout(() => play(1), STEP_MS));
+      timers.push(setTimeout(() => play(1), startDelay + STEP_MS));
     }
     return () => timers.forEach(clearTimeout);
-  }, [moving, reduceMotion]);
+  }, [moving, reduceMotion, startDelay]);
 
   if (!moving) return null;
   if (reduceMotion) return moving.to;

@@ -76,6 +76,36 @@ article.pal-lift:hover {
 a.pal-lift:active {
   transform: scale(0.97);
 }
+/* Tic-tac-toe winning line: the three cells pulse. */
+@keyframes pal-win-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    background-color: #fff;
+  }
+  50% {
+    transform: scale(1.08);
+    background-color: #dcfce7;
+  }
+}
+.pal-win-cell {
+  animation: pal-win-pulse 700ms ease-in-out 3;
+}
+
+/* Memory card: the face turns over when it is revealed. */
+@keyframes pal-flip-in {
+  from {
+    transform: rotateY(90deg) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.pal-flip-in {
+  animation: pal-flip-in 280ms ease-out;
+}
 html[data-reduce-motion='true'] *,
 html[data-reduce-motion='true'] *::before,
 html[data-reduce-motion='true'] *::after {

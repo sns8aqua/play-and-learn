@@ -1,12 +1,29 @@
+import { motion } from 'framer-motion';
 import { Circle, X } from 'lucide-react';
 import { Button } from '@/components/Button';
 import type { GameViewProps, Player } from '@/core/types';
+import { useMotionProps } from '@/platform/motion/useMotion';
 import { useSound } from '@/platform/sound/useSound';
 import { ROUNDS, type TttAction, type TttState } from './engine';
 
 function Mark({ symbol, colour, size }: { symbol: 'X' | 'O'; colour: string; size: number }) {
   const Icon = symbol === 'X' ? X : Circle;
   return <Icon aria-hidden size={size} strokeWidth={4} style={{ color: colour }} />;
+}
+
+/** A mark that stamps onto the board: it spins in from small and settles with a bounce. */
+function PlacedMark(props: { symbol: 'X' | 'O'; colour: string; size: number }) {
+  const motionProps = useMotionProps();
+  return (
+    <motion.span
+      className="flex"
+      initial={{ scale: 0, rotate: -90, opacity: 0 }}
+      animate={{ scale: 1, rotate: 0, opacity: 1 }}
+      {...motionProps}
+    >
+      <Mark {...props} />
+    </motion.span>
+  );
 }
 
 function Cell({
@@ -32,10 +49,10 @@ function Cell({
       disabled={disabled}
       onClick={onClick}
       className={`flex aspect-square min-h-20 items-center justify-center rounded-2xl bg-white shadow-card ring-2 pal-lift transition-colors enabled:hover:bg-brand-50 disabled:cursor-default ${
-        highlight ? 'ring-4 ring-green-600' : 'ring-slate-300'
+        highlight ? 'pal-win-cell ring-4 ring-green-600' : 'ring-slate-300'
       }`}
     >
-      {owner && symbol && <Mark symbol={symbol} colour={owner.colour} size={48} />}
+      {owner && symbol && <PlacedMark symbol={symbol} colour={owner.colour} size={48} />}
     </button>
   );
 }

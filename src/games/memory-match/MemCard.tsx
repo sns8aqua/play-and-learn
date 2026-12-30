@@ -45,12 +45,12 @@ export function MemCard({
       }
     >
       {faceUp || matchedBy ? (
-        <>
+        <span className="pal-flip-in flex size-full flex-col items-center justify-center gap-0.5">
           <Icon aria-hidden className="size-3/5" style={{ color: art.colour }} strokeWidth={2.2} />
           <span className="text-[10px] font-bold leading-none text-slate-700 sm:text-sm">
             {art.name}
           </span>
-        </>
+        </span>
       ) : (
         <HelpCircle aria-hidden className="size-3/5 text-white/80" />
       )}
