@@ -137,3 +137,36 @@ test('installed app shell works offline after the service worker is ready', asyn
   await context.setOffline(false);
   expect(errors.filter((e) => !/net::ERR_INTERNET_DISCONNECTED/.test(e))).toEqual([]);
 });
+
+test('Flag Challenge solo: points on the leaderboard, no win, persists on reload', async ({
+  page,
+}) => {
+  const errors = trackErrors(page);
+  await openGame(page, 'Flag Challenge');
+  await addSavedProfile(page, 'Sol');
+  await page.getByRole('button', { name: 'Start game' }).click();
+
+  const result = page.getByRole('region', { name: 'Result' });
+  for (let i = 0; i < 12 && !(await result.isVisible()); i++) {
+    await page.getByRole('group', { name: 'Answers' }).getByRole('button').first().click();
+    const feedback = page.getByLabel('Answer feedback');
+    await expect(feedback).toBeVisible();
+    await feedback.getByRole('button').click();
+  }
+  await expect(result).toBeVisible();
+  await expect(result.getByRole('heading', { level: 2 })).toHaveText('Great round, Sol!');
+  await expect(result).not.toContainText(/wins!|tie|draw/i);
+
+  await page.getByRole('link', { name: 'Leaderboard' }).first().click();
+  const row = page.getByRole('table').getByRole('row', { name: /Sol/ });
+  await expect(row).toBeVisible();
+  const check = async () => {
+    const cells = await row.getByRole('cell').allTextContents();
+    expect(cells.some((c) => c.trim() === '0')).toBe(true); // 0 wins
+  };
+  await check();
+  await page.reload();
+  await expect(row).toBeVisible();
+  await check();
+  expect(errors).toEqual([]);
+});

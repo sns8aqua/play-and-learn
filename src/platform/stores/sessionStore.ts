@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { buildRecord } from '@/core/history';
+import { buildRecord, isPersonalBest } from '@/core/history';
 import { createRng } from '@/core/rng';
 import { randomOrder } from '@/core/turns';
 import type {
@@ -19,6 +19,8 @@ export interface Session {
   settings: GameSettings;
   state: unknown;
   outcome: GameOutcome | null;
+  /** Ids of saved players who beat their previous best in this game (set when it finishes). */
+  personalBests: string[];
   seed: number;
   rng: Rng;
 }
@@ -58,6 +60,7 @@ function init(
     settings,
     state,
     outcome: module.selectResult(state),
+    personalBests: [],
     seed,
     rng,
   };
@@ -82,7 +85,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     }
     const next = module.reducer(state, action, { rng });
     const outcome = module.selectResult(next);
-    set({ session: { ...session, state: next, outcome }, rejection: null });
+    let personalBests: string[] = [];
     if (outcome) {
       const record = buildRecord(
         session.game.id,
@@ -91,8 +94,28 @@ export const useSessionStore = create<SessionState>((set, get) => ({
         crypto.randomUUID(),
         Date.now(),
       );
-      if (record) useHistoryStore.getState().record(record);
+      if (record) {
+        const history = useHistoryStore.getState();
+        // Checked before recording, while the stored best is still the previous one.
+        personalBests = session.players
+          .filter((p) => {
+            const part = record.participants.find((r) => r.profileId === p.profileId);
+            return (
+              part !== undefined &&
+              isPersonalBest(
+                history.aggregates,
+                record.gameId,
+                part.profileId,
+                part.metric ?? part.score,
+                record.lowerIsBetter,
+              )
+            );
+          })
+          .map((p) => p.id);
+        history.record(record);
+      }
     }
+    set({ session: { ...session, state: next, outcome, personalBests }, rejection: null });
     return true;
   },
   restart: () => {

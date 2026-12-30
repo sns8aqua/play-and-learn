@@ -16,14 +16,22 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
   const restart = useSessionStore((s) => s.restart);
   const rejection = useSessionStore((s) => s.rejection);
   const [dialog, setDialog] = useState<Dialog>(null);
-  const { module, state, players, settings, outcome, game } = session;
+  const { module, state, players, settings, outcome, game, personalBests } = session;
 
   const currentId = module.selectCurrentPlayerId(state);
   const current = players.find((p) => p.id === currentId) ?? null;
   const View = module.Component;
 
   if (outcome) {
-    return <GameResult players={players} outcome={outcome} onRestart={restart} onExit={onExit} />;
+    return (
+      <GameResult
+        players={players}
+        outcome={outcome}
+        personalBests={personalBests}
+        onRestart={restart}
+        onExit={onExit}
+      />
+    );
   }
 
   return (

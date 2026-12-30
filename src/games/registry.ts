@@ -45,7 +45,7 @@ export const GAMES: GameDefinition[] = [
       category: 'geography',
       icon: 'Flag',
       description: 'Spot the flag and name the country.',
-      minPlayers: 2,
+      minPlayers: 1,
       maxPlayers: 4,
       estMinutes: 10,
       difficulty: 1,
@@ -108,7 +108,8 @@ export const GAMES: GameDefinition[] = [
       name: 'Tic-Tac-Toe',
       category: 'board',
       icon: 'Grid3x3',
-      description: 'Get three in a row before your opponent.',
+      description:
+        'Get three in a row before your opponent. Needs two players (no computer opponent yet).',
       minPlayers: 2,
       maxPlayers: 2,
       estMinutes: 3,

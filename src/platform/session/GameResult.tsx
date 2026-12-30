@@ -6,17 +6,21 @@ import type { GameOutcome, Player } from '@/core/types';
 interface Props {
   players: Player[];
   outcome: GameOutcome;
+  /** Ids of players who beat their previous best. */
+  personalBests?: string[];
   onRestart: () => void;
   onExit: () => void;
 }
 
-export function GameResult({ players, outcome, onRestart, onExit }: Props) {
+export function GameResult({ players, outcome, personalBests = [], onRestart, onExit }: Props) {
   const winners = players.filter((p) => outcome.winnerIds.includes(p.id));
   const ranked = [...players].sort(
     (a, b) => (outcome.scores[b.id] ?? 0) - (outcome.scores[a.id] ?? 0),
   );
-  const headline =
-    winners.length === 1
+  const solo = players.length === 1;
+  const headline = solo
+    ? `Great round, ${players[0]!.name}!`
+    : winners.length === 1
       ? `${winners[0]!.name} wins!`
       : winners.length > 1
         ? `It's a tie: ${winners.map((w) => w.name).join(' & ')}!`
@@ -26,8 +30,15 @@ export function GameResult({ players, outcome, onRestart, onExit }: Props) {
       <Trophy size={56} className="mx-auto text-amber-500" aria-hidden />
       <h2 className="text-4xl font-bold">{headline}</h2>
       <p className="text-lg text-slate-600">
-        Great playing, everyone! Every game helps you learn something new.
+        {solo
+          ? 'Every game helps you learn something new. Can you beat your score next time?'
+          : 'Great playing, everyone! Every game helps you learn something new.'}
       </p>
+      {solo && personalBests.includes(players[0]!.id) && (
+        <p role="status" className="text-lg font-bold text-emerald-700">
+          New personal best!
+        </p>
+      )}
       <ol aria-label="Final scoreboard" className="flex flex-col gap-2 text-left">
         {ranked.map((p) => {
           const c = outcome.correct?.[p.id];

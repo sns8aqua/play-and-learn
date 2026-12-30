@@ -87,3 +87,37 @@ describe('scoring', () => {
     expect(scoreAnswer('easy', -3)).toBe(10);
   });
 });
+
+describe('solo history rule', () => {
+  const mk = (n: number) =>
+    Array.from({ length: n }, (_, i) => ({
+      id: `p${i}`,
+      name: `P${i}`,
+      avatar: 'a',
+      colour: 'c',
+      ageGroup: '10-12' as const,
+      score: 0,
+      profileId: `prof${i}`,
+    }));
+  it('records solo as not won but keeps points and best', async () => {
+    const { buildRecord, applyRecord, isPersonalBest } = await import('./history');
+    const rec = buildRecord('g', mk(1), { winnerIds: ['p0'], scores: { p0: 40 } }, 'r', 1)!;
+    expect(rec.participants[0]!.won).toBe(false);
+    const agg = applyRecord({}, rec);
+    expect(agg.prof0).toMatchObject({ wins: 0, games: 1, points: 40, bestByGame: { g: 40 } });
+    expect(isPersonalBest(agg, 'g', 'prof0', 50)).toBe(true);
+    expect(isPersonalBest(agg, 'g', 'prof0', 30)).toBe(false);
+    expect(isPersonalBest({}, 'g', 'prof0', 30)).toBe(false);
+  });
+  it('still records wins with two players', async () => {
+    const { buildRecord } = await import('./history');
+    const rec = buildRecord('g', mk(2), { winnerIds: ['p0'], scores: { p0: 1, p1: 0 } }, 'r', 1)!;
+    expect(rec.participants.map((p) => p.won)).toEqual([true, false]);
+  });
+  it('validates 1 player at min 1 but not min 2; turns wrap', async () => {
+    const { advanceTurn } = await import('./turns');
+    expect(validatePlayers(mk(1), { min: 1, max: 4 })).toEqual([]);
+    expect(validatePlayers(mk(1), { min: 2, max: 4 }).map((i) => i.code)).toEqual(['too-few']);
+    expect(advanceTurn(0, 1)).toBe(0);
+  });
+});

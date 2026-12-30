@@ -25,13 +25,15 @@ export function buildRecord(
   id: string,
   finishedAt: number,
 ): GameRecord | null {
+  // Solo play has nobody to beat: never a win (ARCHITECTURE 9b). Single source of this rule.
+  const solo = players.length === 1;
   const participants = players
     .filter((p) => p.profileId !== undefined)
     .map((p) => ({
       profileId: p.profileId!,
       name: p.name,
       score: outcome.scores[p.id] ?? 0,
-      won: outcome.winnerIds.includes(p.id),
+      won: !solo && outcome.winnerIds.includes(p.id),
       ...(outcome.metrics?.[p.id] !== undefined ? { metric: outcome.metrics[p.id]! } : {}),
     }));
   if (participants.length === 0) return null;
@@ -43,6 +45,18 @@ export function buildRecord(
     ...(outcome.metricLabel ? { metricLabel: outcome.metricLabel } : {}),
     ...(outcome.lowerIsBetter ? { lowerIsBetter: true } : {}),
   };
+}
+
+/** True when this record's value for a profile beats their stored best for the game. */
+export function isPersonalBest(
+  aggregates: Aggregates,
+  gameId: string,
+  profileId: string,
+  value: number,
+  lowerIsBetter?: boolean,
+): boolean {
+  const best = aggregates[profileId]?.bestByGame[gameId];
+  return best !== undefined && better(lowerIsBetter, value, best);
 }
 
 /** Applies a record to aggregates (pure). Aggregates are never trimmed by the history cap. */

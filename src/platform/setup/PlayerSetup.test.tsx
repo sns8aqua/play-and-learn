@@ -116,3 +116,21 @@ describe('PlayerSetup', () => {
     });
   });
 });
+
+describe('PlayerSetup solo', () => {
+  it('allows Start with 1 player when the game has minPlayers 1', async () => {
+    const onStart = setup({ ...testGame, minPlayers: 1 });
+    expect(start()).toBeDisabled();
+    await addGuest('Sol');
+    expect(start()).toBeEnabled();
+    await userEvent.click(start());
+    expect(onStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('blocks 1 player with a clear reason for a two-player game', async () => {
+    setup({ ...testGame, minPlayers: 2, maxPlayers: 2 });
+    await addGuest('Sol');
+    expect(start()).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent(/Add 1 more player/);
+  });
+});

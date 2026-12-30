@@ -40,7 +40,7 @@ export function PlayerSetup({ game, starting = false, error, onStart, onCancel }
           {game.minPlayers === game.maxPlayers
             ? game.minPlayers
             : `${game.minPlayers}–${game.maxPlayers}`}{' '}
-          players.
+          {game.maxPlayers === 1 ? 'player' : 'players'}.
         </p>
       </header>
 
