@@ -107,7 +107,11 @@ async function playMemoryToEnd(page: Page, totalCards: number) {
   const card = (i: number) => page.getByRole('button', { name: new RegExp(`^Card ${i + 1}[:,]`) });
   const flip = async (i: number) => {
     await card(i).click();
-    const label = (await card(i).getAttribute('aria-label'))!;
+    // The last match swaps the board for the result screen, so the card may be gone already.
+    const label = await card(i)
+      .getAttribute('aria-label', { timeout: 1500 })
+      .catch(() => null);
+    if (!label) return '';
     const name = label.split(': ')[1]!.split(',')[0]!;
     const list = seen.get(name) ?? [];
     if (!list.includes(i)) seen.set(name, [...list, i]);
