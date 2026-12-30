@@ -66,7 +66,9 @@ export function TttView({
   const { play } = useSound();
   const byId = new Map(players.map((p) => [p.id, p]));
   const symbolOf = (id: string): 'X' | 'O' => (id === state.order[0] ? 'X' : 'O');
-  const mover = currentPlayerId ? byId.get(currentPlayerId) : undefined;
+  const current = currentPlayerId ? byId.get(currentPlayerId) : undefined;
+  // The computer plays through the platform; people never place a mark for it.
+  const mover = current && !current.bot ? current : undefined;
   const rr = state.roundResult;
   const roundWinner = rr?.winnerId ? byId.get(rr.winnerId) : undefined;
   const lastRound =
@@ -116,11 +118,10 @@ export function TttView({
           <h3 className="text-2xl font-bold">
             {roundWinner ? `${roundWinner.name} wins the round!` : 'This round is a draw.'}
           </h3>
-          {mover && (
-            <Button onClick={() => dispatch(mover.id, { type: 'nextRound' })}>
-              {lastRound ? 'See results' : 'Next round'}
-            </Button>
-          )}
+          {/* Between rounds nobody is on turn, so whoever holds the device continues. */}
+          <Button onClick={() => dispatch(state.order[state.turn], { type: 'nextRound' })}>
+            {lastRound ? 'See results' : 'Next round'}
+          </Button>
         </section>
       )}
     </div>
