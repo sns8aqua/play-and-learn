@@ -17,7 +17,8 @@
     "content:report": "node scripts/content-cli.ts report",
     "content:export": "node scripts/content-cli.ts export",
     "content:import": "node scripts/content-cli.ts import",
-    "shots": "node scripts/responsive-shots.mjs"
+    "shots": "node scripts/responsive-shots.mjs",
+    "pwa:audit": "node scripts/pwa-audit.mjs"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^6.0.1",

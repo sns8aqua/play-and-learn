@@ -21,7 +21,7 @@ export function GameCard({ game, onPlay }: Props) {
   return (
     <article
       aria-label={game.name}
-      className={`flex flex-col gap-3 rounded-card bg-white p-4 shadow-card ${playable ? 'pal-lift' : 'opacity-80'}`}
+      className={`flex flex-col gap-3 rounded-card bg-white p-4 shadow-card ${playable ? 'pal-lift' : 'outline-2 -outline-offset-2 outline-dashed outline-slate-300'}`}
     >
       <div className="flex items-center gap-3">
         <span

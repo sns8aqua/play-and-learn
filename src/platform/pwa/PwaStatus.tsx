@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, RefreshCw, WifiOff, X } from 'lucide-react';
+import { CheckCircle2, Download, RefreshCw, WifiOff, X } from 'lucide-react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Button } from '@/components/Button';
 
@@ -67,6 +67,9 @@ function useInstallHint() {
   return { show: !!event && !dismissed, install, dismiss };
 }
 
+/** How long the "ready to play offline" toast stays up. */
+const OFFLINE_TOAST_MS = 8000;
+
 const BAR = 'mb-4 flex items-center gap-3 rounded-2xl px-4 py-3 font-bold';
 
 /** Offline indicator, "update available" prompt and a dismissible install hint. */
@@ -74,15 +77,40 @@ export function PwaStatus() {
   const online = useOnline();
   const {
     needRefresh: [needRefresh],
+    offlineReady: [offlineReady, setOfflineReady],
     updateServiceWorker,
   } = useRegisterSW();
   const hint = useInstallHint();
+  // The toast clears itself so it never lingers over a game.
+  useEffect(() => {
+    if (!offlineReady) return;
+    const timer = setTimeout(() => setOfflineReady(false), OFFLINE_TOAST_MS);
+    return () => clearTimeout(timer);
+  }, [offlineReady, setOfflineReady]);
   return (
     <>
       {!online && (
         <div role="status" className={`${BAR} bg-slate-200 text-slate-900`}>
           <WifiOff aria-hidden /> You are offline. Games still work, and your scores are saved on
           this device.
+        </div>
+      )}
+      {offlineReady && !needRefresh && (
+        // A fixed toast, not an inline bar: it appears after load and must not push the page down.
+        <div
+          role="status"
+          className="fixed inset-x-4 top-2 z-50 mx-auto flex max-w-lg items-center gap-3 rounded-2xl bg-emerald-100 px-4 py-3 font-bold text-emerald-900 shadow-pop"
+        >
+          <CheckCircle2 aria-hidden />
+          <span className="flex-1">Ready to play offline. Everything is saved on this device.</span>
+          <button
+            type="button"
+            aria-label="Dismiss offline notice"
+            onClick={() => setOfflineReady(false)}
+            className="flex min-h-touch min-w-touch items-center justify-center rounded-2xl hover:bg-emerald-200"
+          >
+            <X aria-hidden />
+          </button>
         </div>
       )}
       {needRefresh && (

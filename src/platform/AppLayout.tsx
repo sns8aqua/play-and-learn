@@ -76,7 +76,8 @@ export function AppLayout() {
       >
         <NoticeBanner />
         <PwaStatus />
-        <ErrorBoundary>
+        {/* Keyed by route so a crashed page recovers as soon as the family navigates away. */}
+        <ErrorBoundary key={pathname}>
           <PageTransition routeKey={pathname}>
             <Outlet />
           </PageTransition>
