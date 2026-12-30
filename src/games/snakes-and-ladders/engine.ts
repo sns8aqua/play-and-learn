@@ -33,8 +33,6 @@ export interface SnlState {
   exactRoll: boolean;
   /** Set between `roll` and `settle`: the move being animated. Nobody may roll meanwhile. */
   moving: Move | null;
-  /** The most recent move, kept after it settles so the UI can announce it. */
-  last: Move | null;
   winnerId: string | null;
   finished: boolean;
 }
@@ -55,14 +53,18 @@ export function createInitialState(ctx: {
     turns: Object.fromEntries(ids.map((id) => [id, 0])),
     exactRoll: ctx.settings.snakesExactRoll === true,
     moving: null,
-    last: null,
     winnerId: null,
     finished: false,
   };
 }
 
 /** Pure move calculation for a token on `from` that rolled `roll`. */
-export function planMove(playerId: string, from: number, roll: number, exactRoll: boolean): Move {
+export function planMove(
+  playerId: string,
+  from: number,
+  roll: number,
+  exactRoll: boolean,
+): Move {
   const target = from + roll;
   if (exactRoll && target > BOARD_SIZE) {
     return { playerId, roll, from, to: from, steps: [], bounced: true };
@@ -91,7 +93,6 @@ export function reducer(state: SnlState, action: SnlAction, ctx: { rng: Rng }): 
       positions: { ...state.positions, [playerId]: move.to },
       turns: { ...state.turns, [playerId]: state.turns[playerId]! + 1 },
       moving: move,
-      last: move,
     };
   }
   if (action.type === 'settle') {

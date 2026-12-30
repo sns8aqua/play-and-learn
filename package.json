@@ -16,7 +16,8 @@
     "validate:questions": "node scripts/validate-questions.ts",
     "content:report": "node scripts/content-cli.ts report",
     "content:export": "node scripts/content-cli.ts export",
-    "content:import": "node scripts/content-cli.ts import"
+    "content:import": "node scripts/content-cli.ts import",
+    "shots": "node scripts/responsive-shots.mjs"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^6.0.1",

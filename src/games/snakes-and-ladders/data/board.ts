@@ -42,10 +42,3 @@ export function squareCell(square: number): { row: number; col: number } {
   const offset = index % BOARD_COLUMNS;
   return { row, col: row % 2 === 0 ? offset : BOARD_COLUMNS - 1 - offset };
 }
-
-/** Centre of a square in a 100x100 viewBox (row 0 is drawn at the bottom). Square 0 is the start strip under the board. */
-export function squareCentre(square: number): { x: number; y: number } {
-  if (square < 1) return { x: 6, y: 103 }; // the start strip below square 1
-  const { row, col } = squareCell(square);
-  return { x: col * 10 + 5, y: (9 - row) * 10 + 5 };
-}
