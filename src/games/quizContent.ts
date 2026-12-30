@@ -3,6 +3,7 @@ import type { ValidationOptions } from '@/core/questions/validate';
 import { FLAG_QUESTIONS } from './flag-challenge/data/questions';
 import { GUESS_QUESTIONS } from './guess-the-country/data/questions';
 import { TRIVIA_CATEGORIES, TRIVIA_QUESTIONS } from './trivia-battle/data/questions';
+import { TF_QUESTIONS } from './true-or-false/data/questions';
 
 export interface QuestionBank {
   gameId: string;
@@ -23,5 +24,10 @@ export const QUESTION_BANKS: QuestionBank[] = [
     gameId: 'trivia-battle',
     rules: { minPerDifficulty: 30, categories: TRIVIA_CATEGORIES, minPerCategory: 4 },
     questions: TRIVIA_QUESTIONS,
+  },
+  {
+    gameId: 'true-or-false',
+    rules: { minPerDifficulty: 30, trueFalseBalance: true },
+    questions: TF_QUESTIONS,
   },
 ];
