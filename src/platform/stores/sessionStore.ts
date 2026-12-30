@@ -1,0 +1,108 @@
+import { create } from 'zustand';
+import { buildRecord } from '@/core/history';
+import { createRng } from '@/core/rng';
+import { randomOrder } from '@/core/turns';
+import type {
+  AnyGameModule,
+  GameDefinition,
+  GameOutcome,
+  GameSettings,
+  Player,
+  Rng,
+} from '@/core/types';
+import { useHistoryStore } from './historyStore';
+
+export interface Session {
+  game: GameDefinition;
+  module: AnyGameModule;
+  players: Player[];
+  settings: GameSettings;
+  state: unknown;
+  outcome: GameOutcome | null;
+  seed: number;
+  rng: Rng;
+}
+
+interface SessionState {
+  session: Session | null;
+  /** Last rejected-action message (e.g. out of turn); cleared on the next accepted action. */
+  rejection: string | null;
+  start: (
+    game: GameDefinition,
+    module: AnyGameModule,
+    players: Player[],
+    settings: GameSettings,
+    seed?: number,
+  ) => void;
+  dispatch: (playerId: string, action: unknown) => boolean;
+  restart: () => void;
+  exit: () => void;
+}
+
+const freshSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
+
+function init(
+  game: GameDefinition,
+  module: AnyGameModule,
+  players: Player[],
+  settings: GameSettings,
+  seed: number,
+): Session {
+  const rng = createRng(seed);
+  const ordered = randomOrder(players, rng).map((p) => ({ ...p, score: 0 }));
+  const state = module.createInitialState({ players: ordered, settings, rng });
+  return {
+    game,
+    module,
+    players: ordered,
+    settings,
+    state,
+    outcome: module.selectResult(state),
+    seed,
+    rng,
+  };
+}
+
+/** Session state is never persisted; only the finished result is recorded to history. */
+export const useSessionStore = create<SessionState>((set, get) => ({
+  session: null,
+  rejection: null,
+  start: (game, module, players, settings, seed = freshSeed()) =>
+    set({ session: init(game, module, players, settings, seed), rejection: null }),
+  dispatch: (playerId, action) => {
+    const { session } = get();
+    if (!session || session.outcome) return false;
+    const { module, state, rng } = session;
+    if (!session.players.some((p) => p.id === playerId)) return false;
+    const current = module.selectCurrentPlayerId(state);
+    if (current !== null && current !== playerId) {
+      const who = session.players.find((p) => p.id === current)?.name ?? 'another player';
+      set({ rejection: `It is ${who}'s turn.` });
+      return false;
+    }
+    const next = module.reducer(state, action, { rng });
+    const outcome = module.selectResult(next);
+    set({ session: { ...session, state: next, outcome }, rejection: null });
+    if (outcome) {
+      const record = buildRecord(
+        session.game.id,
+        session.players,
+        outcome,
+        crypto.randomUUID(),
+        Date.now(),
+      );
+      if (record) useHistoryStore.getState().record(record);
+    }
+    return true;
+  },
+  restart: () => {
+    const { session } = get();
+    if (!session) return;
+    // New seed so a restart is a genuinely new game, with the same lineup.
+    set({
+      session: init(session.game, session.module, session.players, session.settings, freshSeed()),
+      rejection: null,
+    });
+  },
+  exit: () => set({ session: null, rejection: null }),
+}));

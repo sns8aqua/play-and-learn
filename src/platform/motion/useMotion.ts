@@ -1,11 +1,14 @@
 import { useReducedMotion } from 'framer-motion';
+import { useSettingsStore } from '@/platform/stores/settingsStore';
 
 /**
- * Motion helper: returns true when animation should be reduced.
- * Phase 2 adds the in-app settings override; for now it follows the OS preference.
+ * Motion helper: true when animation should be reduced.
+ * The in-app setting ('on'/'off') overrides the OS preference ('system').
  */
 export function useReduceMotion(): boolean {
-  return useReducedMotion() ?? false;
+  const os = useReducedMotion() ?? false;
+  const pref = useSettingsStore((s) => s.settings.reducedMotion);
+  return pref === 'system' ? os : pref === 'on';
 }
 
 /** Spread onto a motion element: collapses transitions when motion is reduced. */

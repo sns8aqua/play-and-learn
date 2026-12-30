@@ -5,7 +5,33 @@ type Spec = Omit<GameDefinition, 'status' | 'load'>;
 // Launch games stay 'planned' until their phase flips them to 'playable' and adds `load`.
 const spec = (s: Spec): GameDefinition => ({ ...s, status: 'planned' });
 
+/**
+ * Test-only game that drives the session shell in Playwright. It is registered only when the
+ * build mode is 'e2e' (`vite build --mode e2e`), so it never ships in the real app.
+ */
+const e2eGames: GameDefinition[] =
+  import.meta.env.MODE === 'e2e'
+    ? [
+        {
+          id: 'dummy-game',
+          name: 'Dummy Game',
+          category: 'party',
+          status: 'playable',
+          icon: 'Target',
+          description: 'Test-only game: draw points, highest total wins.',
+          minPlayers: 2,
+          maxPlayers: 4,
+          estMinutes: 1,
+          difficulty: 1,
+          playMode: 'turn',
+          usesEducationEngine: false,
+          load: async () => (await import('./dummy')).dummyModule,
+        },
+      ]
+    : [];
+
 export const GAMES: GameDefinition[] = [
+  ...e2eGames,
   // Launch games (Phases 3-5)
   spec({
     id: 'flag-challenge',
