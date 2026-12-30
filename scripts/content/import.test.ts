@@ -115,6 +115,7 @@ describe('CSV templates', () => {
       'flag-challenge': 'flag',
       'guess-the-country': 'guess',
       'odd-one-out': 'odd',
+      'word-scramble': 'word',
     };
     for (const name of readdirSync('content/templates')) {
       const bank = name.replace('.csv', '');
@@ -122,5 +123,41 @@ describe('CSV templates', () => {
       const layout = CSV_LAYOUTS[kinds[bank]!];
       expect(header.slice().sort()).toEqual([...layout.required, ...layout.optional].sort());
     }
+  });
+});
+
+// Word Scramble (Phase 11)
+describe('importCsv: word-scramble', () => {
+  const WORD_HEADER = 'category,difficulty,word,clue,accepted';
+  it('imports words as drafts into the category file and runs the word rules on the result', () => {
+    const r = importCsv(
+      `${WORD_HEADER}\nAnimals,easy,owl,A bird that hunts at night.,low\nFood,medium,muffin,A small round cake.,`,
+      'word-scramble',
+      EXISTING,
+      OPTS,
+    );
+    expect(r.errors).toEqual([]);
+    expect(r.changes.map((c) => c.path)).toEqual([
+      'content/word-scramble/animals.json',
+      'content/word-scramble/food.json',
+    ]);
+    const owl = r.changes[0]!.data.items.find((i) => i.id === 'word-easy-31');
+    expect(owl).toMatchObject({ word: 'owl', acceptedAnswers: ['low'], review: { status: 'draft' } });
+  });
+
+  it('rejects existing words, anagram collisions and wrong lengths', () => {
+    const csv = [
+      WORD_HEADER,
+      'Animals,easy,duck,Already there.,',
+      'Animals,easy,owl,A bird that hunts at night.,',
+      'Food,easy,blueberry,Too long for easy.,',
+    ].join('\n');
+    const r = importCsv(csv, 'word-scramble', EXISTING, OPTS);
+    expect(r.changes).toEqual([]);
+    expect(r.errors.join('\n')).toMatch(/line 2: the word "duck" already exists/);
+    const after = importCsv(csv.split('\n').filter((_, i) => i !== 1).join('\n'), 'word-scramble', EXISTING, OPTS);
+    const text = after.errors.join('\n');
+    expect(text).toMatch(/"owl" can also be unscrambled to "low"/);
+    expect(text).toMatch(/"blueberry" has 9 letters \(easy needs 3-5\)/);
   });
 });

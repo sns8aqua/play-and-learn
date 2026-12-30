@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "bank": "word-scramble",
+  "items": [
+    {
+      "id": "word-easy-07",
+      "category": "Food",
+      "difficulty": "easy",
+      "word": "cake",
+      "clue": "A sweet treat for birthdays, often with candles on top.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-08",
+      "category": "Food",
+      "difficulty": "easy",
+      "word": "milk",
+      "clue": "A white drink that comes from cows.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-09",
+      "category": "Food",
+      "difficulty": "easy",
+      "word": "jam",
+      "clue": "Sweet fruit spread that you put on toast.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-10",
+      "category": "Food",
+      "difficulty": "easy",
+      "word": "apple",
+      "clue": "A round fruit that can be red or green.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-11",
+      "category": "Food",
+      "difficulty": "easy",
+      "word": "pizza",
+      "clue": "Flat bread baked with tomato and cheese on top.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-12",
+      "category": "Food",
+      "difficulty": "easy",
+      "word": "honey",
+      "clue": "A sweet, sticky food made by bees.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-07",
+      "category": "Food",
+      "difficulty": "medium",
+      "word": "carrot",
+      "clue": "An orange vegetable that grows under the ground.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-08",
+      "category": "Food",
+      "difficulty": "medium",
+      "word": "banana",
+      "clue": "A long yellow fruit that you peel.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-09",
+      "category": "Food",
+      "difficulty": "medium",
+      "word": "cheese",
+      "clue": "A food made from milk. Cheddar is one kind.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-10",
+      "category": "Food",
+      "difficulty": "medium",
+      "word": "butter",
+      "clue": "A yellow spread made from cream.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-11",
+      "category": "Food",
+      "difficulty": "medium",
+      "word": "potato",
+      "clue": "A vegetable you can mash, bake or make into chips.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-12",
+      "category": "Food",
+      "difficulty": "medium",
+      "word": "tomato",
+      "clue": "A red fruit used in salads and pasta sauce.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-07",
+      "category": "Food",
+      "difficulty": "hard",
+      "word": "broccoli",
+      "clue": "A green vegetable that looks like a little tree.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-08",
+      "category": "Food",
+      "difficulty": "hard",
+      "word": "pancake",
+      "clue": "A thin, flat cake cooked in a frying pan.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-09",
+      "category": "Food",
+      "difficulty": "hard",
+      "word": "sandwich",
+      "clue": "Two slices of bread with a filling in between.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-10",
+      "category": "Food",
+      "difficulty": "hard",
+      "word": "pineapple",
+      "clue": "A tropical fruit with spiky skin and a leafy top.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-11",
+      "category": "Food",
+      "difficulty": "hard",
+      "word": "spaghetti",
+      "clue": "Long, thin strings of pasta.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-12",
+      "category": "Food",
+      "difficulty": "hard",
+      "word": "cucumber",
+      "clue": "A long green vegetable, cool and crunchy in salads.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    }
+  ]
+}

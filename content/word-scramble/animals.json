@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "bank": "word-scramble",
+  "items": [
+    {
+      "id": "word-easy-01",
+      "category": "Animals",
+      "difficulty": "easy",
+      "word": "duck",
+      "clue": "A bird that swims on ponds and says \"quack\".",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-02",
+      "category": "Animals",
+      "difficulty": "easy",
+      "word": "frog",
+      "clue": "A small green animal that hops and says \"ribbit\".",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-03",
+      "category": "Animals",
+      "difficulty": "easy",
+      "word": "sheep",
+      "clue": "A farm animal with a thick woolly coat.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-04",
+      "category": "Animals",
+      "difficulty": "easy",
+      "word": "zebra",
+      "clue": "A wild animal like a horse, with black and white stripes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-05",
+      "category": "Animals",
+      "difficulty": "easy",
+      "word": "panda",
+      "clue": "A black and white bear that eats bamboo.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-06",
+      "category": "Animals",
+      "difficulty": "easy",
+      "word": "mouse",
+      "clue": "A tiny animal with round ears and a long tail.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-01",
+      "category": "Animals",
+      "difficulty": "medium",
+      "word": "rabbit",
+      "clue": "A furry animal with long ears that hops.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-02",
+      "category": "Animals",
+      "difficulty": "medium",
+      "word": "monkey",
+      "clue": "An animal that climbs trees and swings from branch to branch.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-03",
+      "category": "Animals",
+      "difficulty": "medium",
+      "word": "turtle",
+      "clue": "A reptile with a hard shell. Some kinds live in the sea.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-04",
+      "category": "Animals",
+      "difficulty": "medium",
+      "word": "donkey",
+      "clue": "An animal like a small horse, with long ears.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-05",
+      "category": "Animals",
+      "difficulty": "medium",
+      "word": "giraffe",
+      "clue": "The tallest animal, with a very long neck.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-06",
+      "category": "Animals",
+      "difficulty": "medium",
+      "word": "dolphin",
+      "clue": "A clever sea mammal that breathes through a blowhole.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-01",
+      "category": "Animals",
+      "difficulty": "hard",
+      "word": "elephant",
+      "clue": "The biggest animal that lives on land. It has a trunk.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-02",
+      "category": "Animals",
+      "difficulty": "hard",
+      "word": "kangaroo",
+      "clue": "An Australian animal that hops and carries its baby in a pouch.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-03",
+      "category": "Animals",
+      "difficulty": "hard",
+      "word": "crocodile",
+      "clue": "A large reptile with strong jaws that lives in rivers.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-04",
+      "category": "Animals",
+      "difficulty": "hard",
+      "word": "butterfly",
+      "clue": "An insect with colourful wings that starts life as a caterpillar.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-05",
+      "category": "Animals",
+      "difficulty": "hard",
+      "word": "squirrel",
+      "clue": "A small animal with a bushy tail that collects nuts.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-06",
+      "category": "Animals",
+      "difficulty": "hard",
+      "word": "hedgehog",
+      "clue": "A small animal covered in spines that curls into a ball.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    }
+  ]
+}

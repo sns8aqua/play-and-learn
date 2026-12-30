@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "bank": "word-scramble",
+  "items": [
+    {
+      "id": "word-easy-13",
+      "category": "Nature",
+      "difficulty": "easy",
+      "word": "tree",
+      "clue": "A tall plant with a trunk, branches and leaves.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-14",
+      "category": "Nature",
+      "difficulty": "easy",
+      "word": "rain",
+      "clue": "Drops of water that fall from the clouds.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-15",
+      "category": "Nature",
+      "difficulty": "easy",
+      "word": "sun",
+      "clue": "The star that gives us light and warmth in the day.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-16",
+      "category": "Nature",
+      "difficulty": "easy",
+      "word": "hill",
+      "clue": "Land that rises up, smaller than a mountain.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-17",
+      "category": "Nature",
+      "difficulty": "easy",
+      "word": "river",
+      "clue": "Water that flows across the land to the sea.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-18",
+      "category": "Nature",
+      "difficulty": "easy",
+      "word": "grass",
+      "clue": "Green plants that cover lawns and fields.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-13",
+      "category": "Nature",
+      "difficulty": "medium",
+      "word": "island",
+      "clue": "Land with water all around it.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-14",
+      "category": "Nature",
+      "difficulty": "medium",
+      "word": "meadow",
+      "clue": "A field full of grass and wild flowers.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-15",
+      "category": "Nature",
+      "difficulty": "medium",
+      "word": "valley",
+      "clue": "Low land between hills or mountains.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-16",
+      "category": "Nature",
+      "difficulty": "medium",
+      "word": "rainbow",
+      "clue": "An arc of colours in the sky when the sun shines through rain.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-17",
+      "category": "Nature",
+      "difficulty": "medium",
+      "word": "thunder",
+      "clue": "The loud rumble you hear in a storm.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-18",
+      "category": "Nature",
+      "difficulty": "medium",
+      "word": "volcano",
+      "clue": "A mountain that can erupt with hot lava.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-13",
+      "category": "Nature",
+      "difficulty": "hard",
+      "word": "mountain",
+      "clue": "A very high hill with steep sides.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-14",
+      "category": "Nature",
+      "difficulty": "hard",
+      "word": "waterfall",
+      "clue": "A river pouring over the edge of a cliff.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-15",
+      "category": "Nature",
+      "difficulty": "hard",
+      "word": "lightning",
+      "clue": "A bright flash in the sky during a storm.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-16",
+      "category": "Nature",
+      "difficulty": "hard",
+      "word": "snowflake",
+      "clue": "A tiny ice crystal that falls from the sky in winter.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-17",
+      "category": "Nature",
+      "difficulty": "hard",
+      "word": "sunflower",
+      "clue": "A tall plant with a big yellow flower.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-18",
+      "category": "Nature",
+      "difficulty": "hard",
+      "word": "blizzard",
+      "clue": "A snowstorm with strong winds.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    }
+  ]
+}

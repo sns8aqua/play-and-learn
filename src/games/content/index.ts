@@ -6,6 +6,7 @@ import { GUESS_QUESTIONS } from './guess';
 import { ODD_QUESTIONS } from './oddOneOut';
 import { TRIVIA_QUESTIONS } from './trivia';
 import { TF_QUESTIONS } from './trueFalse';
+import { WORD_QUESTIONS } from './wordScramble';
 
 export interface QuestionBank {
   gameId: string;
@@ -22,4 +23,6 @@ export const QUESTION_BANKS: QuestionBank[] = [
   { gameId: 'trivia-battle', rules: rulesOf('trivia-battle'), questions: TRIVIA_QUESTIONS },
   { gameId: 'true-or-false', rules: rulesOf('true-or-false'), questions: TF_QUESTIONS },
   { gameId: 'odd-one-out', rules: rulesOf('odd-one-out'), questions: ODD_QUESTIONS },
+  // Phase 11
+  { gameId: 'word-scramble', rules: rulesOf('word-scramble'), questions: WORD_QUESTIONS },
 ];

@@ -2,7 +2,14 @@ import { useState } from 'react';
 import { Button } from '@/components/Button';
 
 /** "Or type your answer" box. Submits on Enter or the button; ignores empty input. */
-export function TypedAnswer({ onSubmit }: { onSubmit: (text: string) => void }) {
+export function TypedAnswer({
+  onSubmit,
+  label = 'Or type the country',
+}: {
+  onSubmit: (text: string) => void;
+  /** Visible label of the text box (Word Scramble: "Type the word"). */
+  label?: string;
+}) {
   const [text, setText] = useState('');
   return (
     <form
@@ -14,7 +21,7 @@ export function TypedAnswer({ onSubmit }: { onSubmit: (text: string) => void }) 
       }}
     >
       <label className="flex min-w-48 flex-1 flex-col gap-1 font-bold">
-        Or type the country
+        {label}
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
