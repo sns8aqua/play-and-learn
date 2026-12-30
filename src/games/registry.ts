@@ -239,19 +239,22 @@ export const GAMES: GameDefinition[] = [
     },
     async () => (await import('./capital-cities')).capitalCitiesModule,
   ),
-  spec({
-    id: 'map-explorer',
-    name: 'Map Explorer',
-    category: 'geography',
-    icon: 'Map',
-    description: 'Find places on the world map.',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 10,
-    difficulty: 2,
-    playMode: 'turn',
-    usesEducationEngine: true,
-  }),
+  playable(
+    {
+      id: 'map-explorer',
+      name: 'Map Explorer',
+      category: 'geography',
+      icon: 'Map',
+      description: 'Find places on the world map.',
+      minPlayers: 1,
+      maxPlayers: 4,
+      estMinutes: 10,
+      difficulty: 2,
+      playMode: 'turn',
+      usesEducationEngine: true,
+    },
+    async () => (await import('./map-explorer')).mapExplorerModule,
+  ),
   // Phase 9: playable
   playable(
     {
