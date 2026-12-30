@@ -4,12 +4,15 @@ interface Props {
   label: string;
   hint?: string;
   checked: boolean;
+  disabled?: boolean;
   onChange: (v: boolean) => void;
 }
 
-export function ToggleRow({ label, hint, checked, onChange }: Props) {
+export function ToggleRow({ label, hint, checked, disabled = false, onChange }: Props) {
   return (
-    <label className="flex min-h-touch cursor-pointer items-center justify-between gap-4">
+    <label
+      className={`flex min-h-touch items-center justify-between gap-4 ${disabled ? 'opacity-60' : 'cursor-pointer'}`}
+    >
       <span>
         <span className="block font-bold">{label}</span>
         {hint && <span className="block text-sm text-slate-600">{hint}</span>}
@@ -18,6 +21,7 @@ export function ToggleRow({ label, hint, checked, onChange }: Props) {
         type="checkbox"
         role="switch"
         checked={checked}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
         className="h-8 w-8 shrink-0 accent-brand-600"
       />

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Dice } from '@/components/Dice';
@@ -88,10 +88,9 @@ describe('sound', () => {
     expect(onRoll).toHaveBeenCalledOnce();
     expect(created).toHaveLength(0);
 
-    on(true);
+    act(() => on(true));
     await userEvent.click(screen.getByRole('button', { name: /Roll dice/ }));
-    await settle();
-    expect(created[0]!.oscillators).toBeGreaterThanOrEqual(6);
+    await waitFor(() => expect(created[0]?.oscillators).toBeGreaterThanOrEqual(6));
   });
 
   it('the settings toggle persists the sound choice to storage', async () => {

@@ -4,6 +4,7 @@ import type { AppSettings } from '@/core/types';
 import { BackupSection } from '@/platform/settings/BackupSection';
 import { ProfilesManager } from '@/platform/settings/ProfilesManager';
 import { SettingsCard, ToggleRow } from '@/platform/settings/ToggleRow';
+import { speechSupported } from '@/platform/speech/speech';
 import { useSound } from '@/platform/sound/useSound';
 import { useSettingsStore } from '@/platform/stores/settingsStore';
 
@@ -49,8 +50,13 @@ export function SettingsPage() {
         </Button>
         <ToggleRow
           label="Read aloud"
-          hint="Reads questions out loud, where your device supports it."
-          checked={settings.readAloud}
+          hint={
+            speechSupported()
+              ? 'Reads questions out loud and adds a Listen button.'
+              : 'Not available on this device or browser.'
+          }
+          disabled={!speechSupported()}
+          checked={settings.readAloud && speechSupported()}
           onChange={(v) => update({ readAloud: v })}
         />
       </SettingsCard>
