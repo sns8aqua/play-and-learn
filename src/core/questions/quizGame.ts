@@ -139,9 +139,13 @@ export function createQuizEngine(config: QuizConfig) {
     if (!s.finished) return null;
     const top = Math.max(...Object.values(s.scores));
     return {
-      winnerIds: Object.entries(s.scores)
-        .filter(([, v]) => v === top)
-        .map(([id]) => id),
+      // Solo play has nobody to beat, so there is no winner (ARCHITECTURE 9b).
+      winnerIds:
+        s.order.length === 1
+          ? []
+          : Object.entries(s.scores)
+              .filter(([, v]) => v === top)
+              .map(([id]) => id),
       scores: s.scores,
       correct: s.tally,
     };

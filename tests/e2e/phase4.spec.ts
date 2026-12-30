@@ -82,3 +82,21 @@ for (const n of [2, 4]) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const [game, perPlayer] of [
+  ['Trivia Battle', 5],
+  ['True or False', 5],
+  ['Guess the Country', 4],
+] as const) {
+  test(`${game}: solo play reaches a result without a winner`, async ({ page }) => {
+    const errors = trackErrors(page);
+    const total = await startGame(page, game, 1, perPlayer);
+    await playThrough(page, total, async (p) => {
+      await p.getByRole('group', { name: 'Answers' }).getByRole('button').first().click();
+    });
+    const result = page.getByRole('region', { name: 'Result' });
+    await expect(result.getByRole('heading', { level: 2 })).toContainText('Great round, Ann!');
+    await expect(result).not.toContainText(/wins!|tie|draw/i);
+    expect(errors).toEqual([]);
+  });
+}

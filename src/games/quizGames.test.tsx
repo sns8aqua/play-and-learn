@@ -6,6 +6,7 @@ import { createRng } from '@/core/rng';
 import { TYPED_WRONG } from '@/core/questions/text';
 import type { QuizAction, QuizState } from '@/core/questions/quizGame';
 import type { Difficulty, GameModule, GameSettings, Player } from '@/core/types';
+import { GameResult } from '@/platform/session/GameResult';
 import { guessTheCountryModule } from './guess-the-country';
 import { GUESS_QUESTIONS } from './guess-the-country/data/questions';
 import { triviaBattleModule } from './trivia-battle';
@@ -203,5 +204,52 @@ describe('True or False view', () => {
     expect(group.querySelectorAll('button')).toHaveLength(2);
     await user.click(screen.getByRole('button', { name: /^True|True$/ }));
     expect(screen.getByLabelText('Answer feedback')).toBeInTheDocument();
+  });
+});
+
+describe.each(GAMES)('%s solo play', (_name, mod) => {
+  it('runs one player to the end with no winner', () => {
+    const rng = createRng(9);
+    let s = mod.createInitialState({ players: [player('solo', 'medium')], settings, rng });
+    let turns = 0;
+    while (!s.finished) {
+      expect(mod.selectCurrentPlayerId(s)).toBe('solo');
+      s = mod.reducer(s, { type: 'answer', optionId: s.current!.question.options[0]!.id }, { rng });
+      s = mod.reducer(s, { type: 'next' }, { rng });
+      turns++;
+    }
+    expect(turns).toBe(s.totalQuestions);
+    const result = mod.selectResult(s)!;
+    expect(result.winnerIds).toEqual([]);
+    expect(result.correct!.solo!.total).toBe(s.totalQuestions);
+  });
+});
+
+describe('solo result screen', () => {
+  it('shows no winner banner', () => {
+    render(
+      <GameResult
+        players={[player('Sol')]}
+        outcome={{ winnerIds: [], scores: { Sol: 30 }, correct: { Sol: { correct: 3, total: 5 } } }}
+        onRestart={() => {}}
+        onExit={() => {}}
+      />,
+    );
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Great round, Sol!');
+    expect(screen.queryByText(/wins!|draw|tie/i)).toBeNull();
+    expect(screen.getByText('3 of 5 correct')).toBeInTheDocument();
+    expect(screen.queryByText(/personal best/i)).toBeNull();
+  });
+  it('shows the personal-best note', () => {
+    render(
+      <GameResult
+        players={[player('Sol')]}
+        outcome={{ winnerIds: [], scores: { Sol: 30 } }}
+        personalBests={['Sol']}
+        onRestart={() => {}}
+        onExit={() => {}}
+      />,
+    );
+    expect(screen.getByText(/new personal best/i)).toBeInTheDocument();
   });
 });
