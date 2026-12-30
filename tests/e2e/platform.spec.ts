@@ -75,6 +75,7 @@ test('guests are not recorded; settings reset clears saved data', async ({ page 
 });
 
 test('unavailable game route shows a friendly message', async ({ page }) => {
-  await page.goto('/play/ludo');
+  // A planned game that no Release 2 phase builds (Ludo became playable in Phase 12).
+  await page.goto('/play/capital-cities');
   await expect(page.getByText("This game isn't available")).toBeVisible();
 });

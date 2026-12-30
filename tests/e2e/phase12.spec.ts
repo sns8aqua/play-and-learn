@@ -9,6 +9,13 @@ function trackErrors(page: Page) {
   return errors;
 }
 
+/** Test hook (e2e build only): scripted dice values, consumed one per roll. */
+async function scriptDice(page: Page, values: number[]) {
+  await page.addInitScript((v) => {
+    (window as unknown as { __palDice: number[] }).__palDice = v;
+  }, values);
+}
+
 async function addGuests(page: Page, names: string[]) {
   for (const name of names) {
     await page.getByRole('button', { name: /Add new player/ }).click();
@@ -150,5 +157,105 @@ test.describe('Connect Four', () => {
     await expect(board.locator('[data-owner]:not([data-owner=""])')).toHaveCount(1);
     await page.waitForTimeout(600);
     await page.screenshot({ path: 'test-results/connect-four-375.png', fullPage: true });
+  });
+});
+
+/**
+ * Ludo dice for a quick, scripted game. The first player brings each token home in four turns
+ * (6 out, 6, 5 / 6, 6, 5 / 6, 6, 5 / 6, 5 = 56 steps) while everyone else rolls a 1 with nothing
+ * out, which passes the turn. Picking the first offered token always moves the leading token.
+ */
+function ludoDice(players: number): number[] {
+  const turns = [
+    [6, 6, 5],
+    [6, 6, 5],
+    [6, 6, 5],
+    [6, 5],
+  ];
+  const out: number[] = [];
+  for (let token = 0; token < 4; token++)
+    turns.forEach((t, i) => {
+      out.push(...t);
+      if (!(token === 3 && i === turns.length - 1)) out.push(...Array<number>(players - 1).fill(1));
+    });
+  return out;
+}
+
+async function playLudo(page: Page) {
+  const choose = page.getByRole('group', { name: 'Choose a token' }).getByRole('button');
+  const roll = page.getByRole('button', { name: /Roll dice/ });
+  for (let i = 0; i < 400 && !(await result(page).isVisible()); i++) {
+    if (await choose.first().isVisible()) await choose.first().click();
+    else if (await roll.isEnabled()) await roll.click({ timeout: 2000 }).catch(() => undefined);
+    else await page.waitForTimeout(50);
+  }
+}
+
+test.describe('Ludo', () => {
+  for (const n of [2, 3, 4]) {
+    test(`${n} players play a scripted game to a winner`, async ({ page }) => {
+      const errors = trackErrors(page);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await scriptDice(page, ludoDice(n));
+      await startGame(page, 'Ludo', ['Ann', 'Ben', 'Cy', 'Di'].slice(0, n));
+      await expect(page.getByRole('group', { name: 'Ludo board' })).toBeVisible();
+      await expect(page.getByRole('img', { name: /token 1, in the yard/ })).toHaveCount(n);
+      await playLudo(page);
+      await expect(result(page)).toBeVisible();
+      await expect(result(page).getByRole('heading', { level: 2 })).toHaveText(/ wins!$/);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('a six brings a token out and rolls again; the die waits while a token moves', async ({
+    page,
+  }) => {
+    const errors = trackErrors(page);
+    await scriptDice(page, [6, 6, 3, 2]);
+    await startGame(page, 'Ludo', ['Ann', 'Ben']);
+    const roll = page.getByRole('button', { name: /Roll dice/ });
+    const first = (await roll.textContent())!;
+    await roll.click();
+    const choose = page.getByRole('group', { name: 'Choose a token' });
+    await choose.getByRole('button', { name: 'Token 1: bring it out' }).click();
+    await expect(page.getByText(/brought a token out\. Roll again!/)).toBeVisible();
+    await expect(roll).toHaveText(first); // same player again
+    await roll.click();
+    await choose.getByRole('button', { name: /^Token 1: move 6/ }).click();
+    await expect(roll).toBeDisabled(); // the token is walking
+    await expect(roll).toBeEnabled();
+    await roll.click(); // 3: only token 1 can move, so it goes by itself
+    await expect(page.getByText(/moved token 1 3 squares\./)).toBeVisible();
+    await expect(page.getByRole('img', { name: /token 1, 9 of 56 steps/ })).toBeVisible();
+    await expect(roll).not.toHaveText(first); // the turn passed
+    expect(errors).toEqual([]);
+  });
+
+  test('the board is legible at 375px with four players', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await scriptDice(page, [6]);
+    await startGame(page, 'Ludo', ['Ann', 'Ben', 'Cy', 'Di']);
+    const board = page.getByRole('group', { name: 'Ludo board' });
+    const box = (await board.boundingBox())!;
+    expect(box.width).toBeGreaterThan(300);
+    expect(box.x + box.width).toBeLessThanOrEqual(375);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      375,
+    );
+    const tokens = page.locator('[data-testid^="ludo-token-"]');
+    await expect(tokens).toHaveCount(16);
+    for (let i = 0; i < 16; i++) {
+      const t = (await tokens.nth(i).boundingBox())!;
+      expect(t.width).toBeGreaterThan(12); // about two-thirds of a 22 px square
+      expect(t.x).toBeGreaterThanOrEqual(box.x);
+      expect(t.x + t.width).toBeLessThanOrEqual(box.x + box.width);
+    }
+    await page.getByRole('button', { name: /Roll dice/ }).click();
+    const choices = page.getByRole('group', { name: 'Choose a token' }).getByRole('button');
+    await expect(choices).toHaveCount(4);
+    for (let i = 0; i < 4; i++)
+      expect((await choices.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(48);
+    await page.screenshot({ path: 'test-results/ludo-375.png', fullPage: true });
   });
 });

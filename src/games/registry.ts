@@ -187,6 +187,23 @@ export const GAMES: GameDefinition[] = [
     async () => (await import('./connect-four')).connectFourModule,
   ),
 
+  playable(
+    {
+      id: 'ludo',
+      name: 'Ludo',
+      category: 'board',
+      icon: 'Dices',
+      description: 'Race your four tokens home. Roll a 6 to start.',
+      minPlayers: 2,
+      maxPlayers: 4,
+      estMinutes: 25,
+      difficulty: 2,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./ludo')).ludoModule,
+  ),
+
   // Planned games (registry data only)
   spec({
     id: 'capital-cities',
@@ -265,19 +282,6 @@ export const GAMES: GameDefinition[] = [
     difficulty: 2,
     playMode: 'turn',
     usesEducationEngine: true,
-  }),
-  spec({
-    id: 'ludo',
-    name: 'Ludo',
-    category: 'board',
-    icon: 'Dices',
-    description: 'Race your tokens home.',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 25,
-    difficulty: 2,
-    playMode: 'turn',
-    usesEducationEngine: false,
   }),
   spec({
     id: 'battleship',

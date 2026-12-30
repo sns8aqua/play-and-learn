@@ -13,6 +13,10 @@ const GAMES: OfflineGame[] = [
     name: 'Connect Four',
     ready: (p) => expect(p.getByRole('group', { name: 'Board' })).toBeVisible(),
   },
+  {
+    name: 'Ludo',
+    ready: (p) => expect(p.getByRole('group', { name: 'Ludo board' })).toBeVisible(),
+  },
 ];
 
 test('the Phase 12 games work offline after the first load', async ({ page, context }) => {

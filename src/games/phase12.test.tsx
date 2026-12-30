@@ -8,6 +8,9 @@ import { resetStores } from '@/test/fixtures';
 import { GAMES } from './registry';
 import { connectFourModule } from './connect-four';
 import { COLUMNS, isColumnFull, type C4State } from './connect-four/engine';
+import { ludoModule } from './ludo';
+import { selectChoices, type LudoState } from './ludo/engine';
+import { withTestDice } from './ludo/testDice';
 import { ticTacToeModule } from './tic-tac-toe';
 import type { TttState } from './tic-tac-toe/engine';
 
@@ -32,6 +35,7 @@ describe('Phase 12 registry entries', () => {
   it('Connect Four, Ludo and Battleship are playable with their player counts', () => {
     const expected: Record<string, [number, number]> = {
       'connect-four': [2, 2],
+      ludo: [2, 4],
     };
     for (const [id, [min, max]] of Object.entries(expected)) {
       const g = def(id);
@@ -117,5 +121,46 @@ describe('Connect Four (session)', () => {
     const { records, aggregates } = useHistoryStore.getState();
     expect(records[0]!.participants.map((p) => p.profileId)).toEqual(['p-ann']);
     expect(aggregates['p-ann']!.wins).toBe(0);
+  });
+});
+
+describe('Ludo (session)', () => {
+  const ben: Player = { ...ann, id: 'ben', name: 'Ben', profileId: 'p-ben' };
+
+  it('rejects a roll from the player who is not on turn', () => {
+    store().start(def('ludo'), ludoModule, [ann, ben], settings, 6);
+    const s = store().session!.state as LudoState;
+    expect(store().dispatch(s.order[1]!, { type: 'roll' })).toBe(false);
+    expect(store().rejection).toMatch(/turn/);
+    expect(store().dispatch(s.order[0]!, { type: 'roll' })).toBe(true);
+  });
+
+  it('a whole game between two people records one win', () => {
+    store().start(def('ludo'), ludoModule, [ann, ben], settings, 7);
+    const rng = createRng(1);
+    for (let i = 0; i < 5000 && !store().session!.outcome; i++) {
+      const { module, state } = store().session!;
+      const id = module.selectCurrentPlayerId(state)!;
+      const s = state as LudoState;
+      if (s.moving) store().dispatch(id, { type: 'settle' });
+      else if (s.rolled !== null) {
+        store().dispatch(id, { type: 'move', token: rng.pick(selectChoices(s)) });
+      } else store().dispatch(id, { type: 'roll' });
+    }
+    const { records, aggregates } = useHistoryStore.getState();
+    expect(records).toHaveLength(1);
+    expect(aggregates['p-ann']!.wins + aggregates['p-ben']!.wins).toBe(1);
+  });
+
+  it('the dice hook is inert outside the e2e build', () => {
+    (window as unknown as { __palDice?: number[] }).__palDice = Array<number>(20).fill(6);
+    const rng = createRng(77);
+    const state = ludoModule.createInitialState({ players: [ann, ben], settings, rng });
+    const next = ludoModule.reducer(state, { type: 'roll' }, { rng }) as LudoState;
+    const expected = createRng(77).int(6) + 1;
+    expect(next.last?.roll ?? next.rolled).toBe(expected);
+    // The hook itself does take the queue when it is used (e2e build only).
+    expect(withTestDice(createRng(1)).int(6)).toBe(5);
+    delete (window as unknown as { __palDice?: number[] }).__palDice;
   });
 });
