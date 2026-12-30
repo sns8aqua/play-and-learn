@@ -1,0 +1,23 @@
+import type { Question } from '@/core/questions/types';
+import type { ValidationOptions } from '@/core/questions/validate';
+import { bankConfig } from './banks';
+import { FLAG_QUESTIONS } from './flag';
+import { GUESS_QUESTIONS } from './guess';
+import { TRIVIA_QUESTIONS } from './trivia';
+import { TF_QUESTIONS } from './trueFalse';
+
+export interface QuestionBank {
+  gameId: string;
+  questions: Question[];
+  rules: ValidationOptions;
+}
+
+const rulesOf = (id: string): ValidationOptions => bankConfig(id)?.rules ?? {};
+
+/** Every shipped question bank. The validator script and its Vitest wrapper iterate this list. */
+export const QUESTION_BANKS: QuestionBank[] = [
+  { gameId: 'flag-challenge', rules: rulesOf('flag-challenge'), questions: FLAG_QUESTIONS },
+  { gameId: 'guess-the-country', rules: rulesOf('guess-the-country'), questions: GUESS_QUESTIONS },
+  { gameId: 'trivia-battle', rules: rulesOf('trivia-battle'), questions: TRIVIA_QUESTIONS },
+  { gameId: 'true-or-false', rules: rulesOf('true-or-false'), questions: TF_QUESTIONS },
+];

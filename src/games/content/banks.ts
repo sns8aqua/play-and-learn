@@ -1,0 +1,54 @@
+import type { ValidationOptions } from '@/core/questions/validate';
+import type { BankDef } from './build';
+
+export const TRIVIA_CATEGORIES = [
+  'Animals',
+  'Science',
+  'Space',
+  'Nature',
+  'History',
+  'Sports',
+  'Inventions',
+  'Food',
+  'World landmarks',
+] as const;
+
+export interface BankConfig extends BankDef {
+  /** Per-bank question rules, checked by the validator on top of the schema. */
+  rules: ValidationOptions;
+  /** Id prefix for new items of mcq/tf banks (`<prefix>-<tier>-NN`). */
+  idPrefix?: string;
+  /** File new items are appended to (mcq banks use one file per category instead). */
+  defaultFile?: string;
+}
+
+/** Every content bank, in display order. A new quiz game adds one entry here. */
+export const BANK_CONFIGS: BankConfig[] = [
+  { id: 'flag-challenge', kind: 'flag', order: 'file', defaultFile: 'countries.json', rules: { minPerDifficulty: 30 } },
+  {
+    id: 'guess-the-country',
+    kind: 'guess',
+    order: 'file',
+    defaultFile: 'clues.json',
+    // 36 countries (12 per tier), each with 3 hints on top of the free first clue.
+    rules: { minPerDifficulty: 10, minHints: 3 },
+  },
+  {
+    id: 'trivia-battle',
+    kind: 'mcq',
+    order: 'id',
+    idPrefix: 'trivia',
+    rules: { minPerDifficulty: 30, categories: TRIVIA_CATEGORIES, minPerCategory: 4 },
+  },
+  {
+    id: 'true-or-false',
+    kind: 'tf',
+    order: 'file',
+    idPrefix: 'tf',
+    defaultFile: 'statements.json',
+    rules: { minPerDifficulty: 30, trueFalseBalance: true },
+  },
+];
+
+export const bankConfig = (id: string): BankConfig | undefined =>
+  BANK_CONFIGS.find((b) => b.id === id);
