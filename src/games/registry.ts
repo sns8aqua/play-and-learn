@@ -4,6 +4,11 @@ type Spec = Omit<GameDefinition, 'status' | 'load'>;
 
 // Launch games stay 'planned' until their phase flips them to 'playable' and adds `load`.
 const spec = (s: Spec): GameDefinition => ({ ...s, status: 'planned' });
+const playable = (s: Spec, load: NonNullable<GameDefinition['load']>): GameDefinition => ({
+  ...s,
+  status: 'playable',
+  load,
+});
 
 /**
  * Test-only game that drives the session shell in Playwright. It is registered only when the
@@ -33,19 +38,22 @@ const e2eGames: GameDefinition[] =
 export const GAMES: GameDefinition[] = [
   ...e2eGames,
   // Launch games (Phases 3-5)
-  spec({
-    id: 'flag-challenge',
-    name: 'Flag Challenge',
-    category: 'geography',
-    icon: 'Flag',
-    description: 'Spot the flag and name the country.',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 10,
-    difficulty: 1,
-    playMode: 'turn',
-    usesEducationEngine: true,
-  }),
+  playable(
+    {
+      id: 'flag-challenge',
+      name: 'Flag Challenge',
+      category: 'geography',
+      icon: 'Flag',
+      description: 'Spot the flag and name the country.',
+      minPlayers: 2,
+      maxPlayers: 4,
+      estMinutes: 10,
+      difficulty: 1,
+      playMode: 'turn',
+      usesEducationEngine: true,
+    },
+    async () => (await import('./flag-challenge')).flagChallengeModule,
+  ),
   spec({
     id: 'guess-the-country',
     name: 'Guess the Country',

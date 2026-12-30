@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { HomePage } from './HomePage';
@@ -11,12 +11,13 @@ const renderHome = () =>
   );
 
 describe('HomePage', () => {
-  it('lists planned games under Coming soon with no Play buttons', () => {
+  it('shows playable games with Play and planned games under Coming soon without it', () => {
     renderHome();
     expect(screen.getByRole('heading', { name: 'Coming soon' })).toBeInTheDocument();
-    expect(screen.getByText(/No games are playable yet/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
-    expect(screen.getByRole('article', { name: 'Flag Challenge' })).toBeInTheDocument();
+    const flag = screen.getByRole('article', { name: 'Flag Challenge' });
+    expect(within(flag).getByRole('button', { name: 'Play' })).toBeInTheDocument();
+    const planned = screen.getByRole('article', { name: 'Ludo' });
+    expect(within(planned).queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
   });
 
   it('search filters games and shows empty state', async () => {
