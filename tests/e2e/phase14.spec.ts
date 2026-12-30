@@ -72,3 +72,49 @@ test.describe('Rock Paper Scissors', () => {
     expect(errors).toEqual([]);
   });
 });
+
+/** Test hook (e2e build only): speeds up party-game clocks (fuse, turn timers). */
+async function fastClock(page: Page, scale = 0.02) {
+  await page.addInitScript((s) => {
+    (window as unknown as { __palTimeScale: number }).__palTimeScale = s;
+  }, scale);
+}
+
+test.describe('Hot Potato', () => {
+  for (const n of [2, 3, 4]) {
+    test(`${n} players: the potato pops until one player is left`, async ({ page }) => {
+      const errors = trackErrors(page);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await fastClock(page);
+      await startGame(page, 'Hot Potato', ['Ann', 'Ben', 'Cy', 'Di'].slice(0, n));
+      const result = page.getByRole('region', { name: 'Result' });
+      for (let i = 0; i < 3 * n && !(await result.isVisible()); i++) {
+        await page.getByRole('button', { name: /Light the fuse/ }).click();
+        await expect(page.getByRole('heading', { name: 'Pop!' })).toBeVisible();
+        await page.getByRole('button', { name: /Next round|See results/ }).click();
+      }
+      await expect(result.getByRole('heading', { level: 2 })).toHaveText(/ wins!$/);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('passing moves the potato and the indicator never changes', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 375, height: 740 });
+    await startGame(page, 'Hot Potato', ['Ann', 'Ben', 'Cy']);
+    await page.getByRole('button', { name: /Light the fuse/ }).focus();
+    await page.keyboard.press('Enter');
+    const area = page.getByRole('region', { name: 'Pass the potato' });
+    const holder = await area.getByRole('heading').textContent();
+    const indicator = page.getByRole('img', { name: /potato is warm/ });
+    const first = await indicator.evaluate((el) => el.outerHTML);
+    await page.keyboard.press('Enter'); // the pass button has focus
+    await expect(area.getByRole('heading')).not.toHaveText(holder ?? '');
+    await page.waitForTimeout(1500);
+    expect(await indicator.evaluate((el) => el.outerHTML)).toBe(first);
+    await expect(page.locator('main')).not.toContainText(/\d+\s*(s|sec|seconds)\b/);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+    expect(errors).toEqual([]);
+  });
+});

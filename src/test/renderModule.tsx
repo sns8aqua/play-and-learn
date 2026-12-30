@@ -12,7 +12,11 @@ const DEFAULT_SETTINGS: GameSettings = { difficultyMode: 'individual', sharedDif
 export function renderModule<S, A>(
   module: GameModule<S, A>,
   players: Player[],
-  { seed = 1, settings = DEFAULT_SETTINGS }: { seed?: number; settings?: GameSettings } = {},
+  {
+    seed = 1,
+    settings = DEFAULT_SETTINGS,
+    paused = false,
+  }: { seed?: number; settings?: GameSettings; paused?: boolean } = {},
 ) {
   const rng = createRng(seed);
   const box: { state: S } = { state: module.createInitialState({ players, settings, rng }) };
@@ -38,6 +42,7 @@ export function renderModule<S, A>(
         settings={settings}
         currentPlayerId={current}
         dispatch={dispatch}
+        paused={paused}
       />
     );
   }
