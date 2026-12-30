@@ -25,7 +25,16 @@ export interface ItemMeta {
   recheckBy?: string;
 }
 
-export type BankKind = 'flag' | 'guess' | 'mcq' | 'tf' | 'odd';
+export type BankKind =
+  | 'flag'
+  | 'guess'
+  | 'mcq'
+  | 'tf'
+  | 'odd'
+  // Phase 9 kinds
+  | 'capital'
+  | 'continent'
+  | 'mixed';
 
 export type Continent =
   | 'Europe'
@@ -101,7 +110,59 @@ export interface OddItem extends ItemMeta {
 export const ODD_MIN_ITEMS = 4;
 export const ODD_MAX_ITEMS = 6;
 
-export type ContentItem = FlagItem | GuessItem | McqItem | TfItem | OddItem;
+// ---------------------------------------------------------------- Phase 9 kinds
+
+/** Capital Cities: the capital of a country in the flag bank; the options (other capitals) are generated. */
+export interface CapitalItem extends ItemMeta {
+  /** `capital-<iso2>`. */
+  id: string;
+  /** ISO alpha-2 of a country in the flag bank (name and continent come from there). */
+  code: string;
+  capital: string;
+  difficulty: Difficulty;
+  /** Extra typed spellings (the capital itself always counts; "St."/"Saint" variants are added). */
+  acceptedAnswers: string[];
+  /** Read the country with "the" in the question ("the United States"). */
+  withThe?: boolean;
+  fact: string;
+}
+
+/** Continents Quiz answers: the six flag-bank continents plus Antarctica. */
+export type WorldContinent = Continent | 'Antarctica';
+export const WORLD_CONTINENTS: readonly WorldContinent[] = [...CONTINENTS, 'Antarctica'];
+
+/** Continents Quiz: "Which continent ...?"; four continent options are generated. */
+export interface ContinentItem extends ItemMeta {
+  id: string;
+  category: string;
+  difficulty: Difficulty;
+  prompt: string;
+  continent: WorldContinent;
+  /** Country items: ISO alpha-2 in the flag bank; shows the flag and must match its continent. */
+  code?: string;
+  explanation: string;
+}
+
+/** A true/false item inside a mixed bank: same fields as `TfItem`, told apart by `type`. */
+export interface MixedTfItem extends TfItem {
+  type: 'tf';
+}
+
+/** Mixed bank (Science Quiz): multiple choice and true/false items side by side. */
+export type MixedItem = McqItem | MixedTfItem;
+
+// ---------------------------------------------------------------- end of Phase 9 kinds
+
+export type ContentItem =
+  | FlagItem
+  | GuessItem
+  | McqItem
+  | TfItem
+  | OddItem
+  // Phase 9
+  | CapitalItem
+  | ContinentItem
+  | MixedTfItem;
 
 export interface ContentFile<T extends ContentItem = ContentItem> {
   schema: number;
@@ -159,6 +220,12 @@ function checkMeta(item: Rec, at: string, errors: string[]): void {
 }
 
 function checkFields(kind: BankKind, item: Rec, at: string, errors: string[]): void {
+  // Phase 9: a mixed bank checks each item as the kind its `type` names.
+  if (kind === 'mixed') {
+    if (item.type === 'mcq' || item.type === 'tf') return checkFields(item.type, item, at, errors);
+    errors.push(`${at}: "type" must be "mcq" or "tf"`);
+    return;
+  }
   const need = (key: string, ok: (v: unknown) => boolean, what: string) => {
     if (!ok(item[key])) errors.push(`${at}: "${key}" must be ${what}`);
   };
@@ -185,6 +252,24 @@ function checkFields(kind: BankKind, item: Rec, at: string, errors: string[]): v
     need('correct', isNonEmpty, 'an option id');
     need('explanation', isNonEmpty, 'a non-empty string');
     if (item.hints !== undefined) need('hints', isStrArray, 'an array of strings');
+  } else if (kind === 'capital') {
+    need('code', (v) => isStr(v) && /^[a-z]{2}$/.test(v), 'a lowercase ISO alpha-2 code');
+    need('capital', isNonEmpty, 'a non-empty string');
+    need('acceptedAnswers', (v) => isStrArray(v) && v.every(isNonEmpty), 'an array of non-empty strings');
+    if (item.withThe !== undefined) need('withThe', (v) => typeof v === 'boolean', 'true or false');
+    need('fact', isNonEmpty, 'a non-empty string');
+  } else if (kind === 'continent') {
+    need('category', isNonEmpty, 'a non-empty string');
+    need('prompt', isNonEmpty, 'a non-empty string');
+    need(
+      'continent',
+      (v) => WORLD_CONTINENTS.includes(v as WorldContinent),
+      `one of ${WORLD_CONTINENTS.join(', ')}`,
+    );
+    if (item.code !== undefined) {
+      need('code', (v) => isStr(v) && /^[a-z]{2}$/.test(v), 'a lowercase ISO alpha-2 code');
+    }
+    need('explanation', isNonEmpty, 'a non-empty string');
   } else if (kind === 'odd') {
     need('category', isNonEmpty, 'a non-empty string');
     need(

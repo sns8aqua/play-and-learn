@@ -2,15 +2,22 @@ import type { Question } from '@/core/questions/types';
 import { createRng } from '@/core/rng';
 import type { Difficulty } from '@/core/types';
 import { buildOptionsFrom, toCountry, type Country } from './countries';
+// Phase 9 builders
+import { capitalEntries } from './capitalBuild';
+import { continentEntries } from './continentBuild';
+import { mixedEntries } from './mixedBuild';
 import type {
   BankKind,
+  CapitalItem,
   ContentFile,
+  ContinentItem,
   ContentItem,
   FlagItem,
   GuessItem,
   ItemMeta,
   LoadedFile,
   McqItem,
+  MixedItem,
   OddItem,
   ReviewMeta,
   TfItem,
@@ -195,6 +202,16 @@ export function bankEntries(
       break;
     case 'odd':
       entries = oddEntries(def.id, as<OddItem>());
+      break;
+    // Phase 9 kinds
+    case 'capital':
+      entries = capitalEntries(def.id, as<CapitalItem>(), countries);
+      break;
+    case 'continent':
+      entries = continentEntries(def.id, as<ContinentItem>(), countries);
+      break;
+    case 'mixed':
+      entries = mixedEntries(def.id, as<MixedItem>());
       break;
   }
   return def.order === 'id' ? entries.sort(naturalId) : entries;

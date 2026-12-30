@@ -22,6 +22,17 @@ export const ODD_CATEGORIES = [
   'Shapes and numbers',
 ] as const;
 
+// Phase 9
+export const CONTINENT_CATEGORIES = ['Countries', 'Landmarks', 'Nature'] as const;
+export const SCIENCE_CATEGORIES = [
+  'Space',
+  'Human body',
+  'Animals',
+  'Plants',
+  'Earth',
+  'Matter and energy',
+] as const;
+
 export interface BankConfig extends BankDef {
   /** Per-bank question rules, checked by the validator on top of the schema. */
   rules: ValidationOptions;
@@ -64,6 +75,37 @@ export const BANK_CONFIGS: BankConfig[] = [
     idPrefix: 'odd',
     rules: { minPerDifficulty: 30, categories: ODD_CATEGORIES, minPerCategory: 5 },
   },
+
+  // ---------------------------------------------------------------- Phase 9 banks
+  {
+    id: 'capital-cities',
+    kind: 'capital',
+    order: 'file',
+    defaultFile: 'capitals.json',
+    // One country per item (from the flag bank); hard is answered by typing.
+    rules: { minPerDifficulty: 30, minHints: 1 },
+  },
+  {
+    id: 'continents-quiz',
+    kind: 'continent',
+    order: 'id',
+    idPrefix: 'continents',
+    rules: { minPerDifficulty: 30, categories: CONTINENT_CATEGORIES, minPerCategory: 8 },
+  },
+  {
+    id: 'science-quiz',
+    kind: 'mixed',
+    order: 'id',
+    idPrefix: 'science',
+    // Multiple choice and true/false together; the TRUE share is checked over the tf items only.
+    rules: {
+      minPerDifficulty: 30,
+      categories: SCIENCE_CATEGORIES,
+      minPerCategory: 4,
+      trueFalseBalance: true,
+    },
+  },
+  // ---------------------------------------------------------------- end of Phase 9 banks
 ];
 
 export const bankConfig = (id: string): BankConfig | undefined =>

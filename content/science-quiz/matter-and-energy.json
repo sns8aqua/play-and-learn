@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "bank": "science-quiz",
+  "items": [
+    {
+      "id": "science-easy-26",
+      "category": "Matter and energy",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which of these is a liquid?",
+      "options": [
+        { "id": "a", "label": "Milk" },
+        { "id": "b", "label": "A stone" },
+        { "id": "c", "label": "A spoon" },
+        { "id": "d", "label": "A brick" }
+      ],
+      "correct": "a",
+      "explanation": "A liquid flows and takes the shape of its container, like milk in a glass.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-27",
+      "category": "Matter and energy",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which of these is pulled towards a magnet?",
+      "options": [
+        { "id": "a", "label": "An iron nail" },
+        { "id": "b", "label": "A wooden spoon" },
+        { "id": "c", "label": "A plastic cup" },
+        { "id": "d", "label": "A paper bag" }
+      ],
+      "correct": "a",
+      "explanation": "Magnets pull on iron and steel, but not on wood, plastic or paper.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-28",
+      "category": "Matter and energy",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What happens to ice when it gets warm?",
+      "options": [
+        { "id": "a", "label": "It melts into water" },
+        { "id": "b", "label": "It turns into sand" },
+        { "id": "c", "label": "It gets harder" },
+        { "id": "d", "label": "Nothing happens" }
+      ],
+      "correct": "a",
+      "explanation": "Warmth melts ice, turning the solid back into liquid water.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-29",
+      "category": "Matter and energy",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Sound can travel through water.",
+      "answer": true,
+      "explanation": "Sound travels through water even faster than through air; whales use sound to talk to each other.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-30",
+      "category": "Matter and energy",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Steam is a solid.",
+      "answer": false,
+      "explanation": "Steam is water as a gas. Ice is the solid and liquid water is in between.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-26",
+      "category": "Matter and energy",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What are the three common states of matter?",
+      "options": [
+        { "id": "a", "label": "Solid, liquid and gas" },
+        { "id": "b", "label": "Hot, warm and cold" },
+        { "id": "c", "label": "Big, medium and small" },
+        { "id": "d", "label": "Light, dark and grey" }
+      ],
+      "correct": "a",
+      "explanation": "Matter is usually a solid (like ice), a liquid (like water) or a gas (like steam).",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-27",
+      "category": "Matter and energy",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which of these makes its own light?",
+      "options": [
+        { "id": "a", "label": "A candle flame" },
+        { "id": "b", "label": "A mirror" },
+        { "id": "c", "label": "The Moon" },
+        { "id": "d", "label": "A window" }
+      ],
+      "correct": "a",
+      "explanation": "A flame gives out light. Mirrors and the Moon only reflect light, and a window lets it through.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-28",
+      "category": "Matter and energy",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which force slows down a book pushed across a table?",
+      "options": [
+        { "id": "a", "label": "Friction" },
+        { "id": "b", "label": "Magnetism" },
+        { "id": "c", "label": "Electricity" },
+        { "id": "d", "label": "Sound" }
+      ],
+      "correct": "a",
+      "explanation": "Friction acts where two surfaces rub together and slows moving things down.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-29",
+      "category": "Matter and energy",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "Metals are good conductors of electricity.",
+      "answer": true,
+      "explanation": "Electricity flows easily through metals, which is why wires are made of copper.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-30",
+      "category": "Matter and energy",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "If there were no air, a heavy ball would fall faster than a light ball.",
+      "answer": false,
+      "explanation": "Without air in the way, everything falls at the same rate. An astronaut on the Moon showed this with a hammer and a feather.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-26",
+      "category": "Matter and energy",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What is the smallest piece of an element that is still that element?",
+      "options": [
+        { "id": "a", "label": "An atom" },
+        { "id": "b", "label": "A cell" },
+        { "id": "c", "label": "A crystal" },
+        { "id": "d", "label": "A grain" }
+      ],
+      "correct": "a",
+      "explanation": "Everything is made of atoms. An atom of gold is the smallest piece of gold there can be.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-27",
+      "category": "Matter and energy",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What is the centre of an atom called?",
+      "options": [
+        { "id": "a", "label": "The nucleus" },
+        { "id": "b", "label": "The electron" },
+        { "id": "c", "label": "The molecule" },
+        { "id": "d", "label": "The orbit" }
+      ],
+      "correct": "a",
+      "explanation": "The tiny nucleus holds protons and neutrons; electrons move around it.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-28",
+      "category": "Matter and energy",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which unit is used to measure power, such as the power of a light bulb?",
+      "options": [
+        { "id": "a", "label": "The watt" },
+        { "id": "b", "label": "The volt" },
+        { "id": "c", "label": "The ohm" },
+        { "id": "d", "label": "The newton" }
+      ],
+      "correct": "a",
+      "explanation": "Power is measured in watts. Volts measure voltage, ohms measure resistance and newtons measure force.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-29",
+      "category": "Matter and energy",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "Energy cannot be created or destroyed, only changed from one form into another.",
+      "answer": true,
+      "explanation": "This is the law of conservation of energy: a falling ball turns stored energy into movement, sound and heat.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-30",
+      "category": "Matter and energy",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "Electricity flows easily through rubber.",
+      "answer": false,
+      "explanation": "Rubber is an insulator: it blocks electricity, which is why wires are covered in rubber or plastic.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    }
+  ]
+}

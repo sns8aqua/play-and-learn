@@ -6,6 +6,10 @@ import { GUESS_QUESTIONS } from './guess';
 import { ODD_QUESTIONS } from './oddOneOut';
 import { TRIVIA_QUESTIONS } from './trivia';
 import { TF_QUESTIONS } from './trueFalse';
+// Phase 9 banks
+import { CAPITAL_QUESTIONS } from './capitalCities';
+import { CONTINENT_QUESTIONS } from './continentsQuiz';
+import { SCIENCE_QUESTIONS } from './scienceQuiz';
 
 export interface QuestionBank {
   gameId: string;
@@ -22,4 +26,8 @@ export const QUESTION_BANKS: QuestionBank[] = [
   { gameId: 'trivia-battle', rules: rulesOf('trivia-battle'), questions: TRIVIA_QUESTIONS },
   { gameId: 'true-or-false', rules: rulesOf('true-or-false'), questions: TF_QUESTIONS },
   { gameId: 'odd-one-out', rules: rulesOf('odd-one-out'), questions: ODD_QUESTIONS },
+  // Phase 9 banks
+  { gameId: 'capital-cities', rules: rulesOf('capital-cities'), questions: CAPITAL_QUESTIONS },
+  { gameId: 'continents-quiz', rules: rulesOf('continents-quiz'), questions: CONTINENT_QUESTIONS },
+  { gameId: 'science-quiz', rules: rulesOf('science-quiz'), questions: SCIENCE_QUESTIONS },
 ];

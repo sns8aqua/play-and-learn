@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "bank": "science-quiz",
+  "items": [
+    {
+      "id": "science-easy-06",
+      "category": "Human body",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which part of your body do you think with?",
+      "options": [
+        { "id": "a", "label": "Your brain" },
+        { "id": "b", "label": "Your heart" },
+        { "id": "c", "label": "Your stomach" },
+        { "id": "d", "label": "Your knee" }
+      ],
+      "correct": "a",
+      "explanation": "Your brain controls your thoughts, memories and movements, and it sends messages along your nerves.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-07",
+      "category": "Human body",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which part of your body do you use to smell?",
+      "options": [
+        { "id": "a", "label": "Your nose" },
+        { "id": "b", "label": "Your ears" },
+        { "id": "c", "label": "Your eyes" },
+        { "id": "d", "label": "Your elbows" }
+      ],
+      "correct": "a",
+      "explanation": "Smells drift into your nose, where special cells send messages to your brain.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-08",
+      "category": "Human body",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What do your lungs help you do?",
+      "options": [
+        { "id": "a", "label": "Breathe" },
+        { "id": "b", "label": "See" },
+        { "id": "c", "label": "Hear" },
+        { "id": "d", "label": "Taste" }
+      ],
+      "correct": "a",
+      "explanation": "Your lungs take in air, pass oxygen into your blood and let you breathe out carbon dioxide.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-09",
+      "category": "Human body",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Your bones are alive and can grow.",
+      "answer": true,
+      "explanation": "Bones are living parts of your body. They grow as you grow and can heal when they break.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-10",
+      "category": "Human body",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Grown-ups have more bones than babies.",
+      "answer": false,
+      "explanation": "Babies have about 300 bones. Many of them join together as children grow, so adults have 206.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-06",
+      "category": "Human body",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is the largest organ of the human body?",
+      "options": [
+        { "id": "a", "label": "The skin" },
+        { "id": "b", "label": "The liver" },
+        { "id": "c", "label": "The brain" },
+        { "id": "d", "label": "The heart" }
+      ],
+      "correct": "a",
+      "explanation": "Your skin is an organ that covers your whole body. It protects you, keeps you at the right temperature and lets you feel touch.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-07",
+      "category": "Human body",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which blood cells fight germs?",
+      "options": [
+        { "id": "a", "label": "White blood cells" },
+        { "id": "b", "label": "Red blood cells" },
+        { "id": "c", "label": "Platelets" },
+        { "id": "d", "label": "Plasma" }
+      ],
+      "correct": "a",
+      "explanation": "White blood cells find and destroy germs. Red blood cells carry oxygen, and platelets help blood to clot.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-08",
+      "category": "Human body",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Where is the smallest bone in your body?",
+      "options": [
+        { "id": "a", "label": "In your ear" },
+        { "id": "b", "label": "In your toe" },
+        { "id": "c", "label": "In your finger" },
+        { "id": "d", "label": "In your nose" }
+      ],
+      "correct": "a",
+      "explanation": "The stirrup bone in your middle ear is the smallest bone in your body; it helps you hear.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-09",
+      "category": "Human body",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "Your heart is a muscle.",
+      "answer": true,
+      "explanation": "The heart is made of a special muscle that never gets tired the way arm muscles do.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-10",
+      "category": "Human body",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "Your fingernails are made of bone.",
+      "answer": false,
+      "explanation": "Nails are made of keratin, the same tough material that makes up your hair.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-06",
+      "category": "Human body",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which organ makes insulin, the hormone that controls sugar in the blood?",
+      "options": [
+        { "id": "a", "label": "The pancreas" },
+        { "id": "b", "label": "The liver" },
+        { "id": "c", "label": "The kidneys" },
+        { "id": "d", "label": "The spleen" }
+      ],
+      "correct": "a",
+      "explanation": "The pancreas makes insulin. People with type 1 diabetes cannot make enough of it.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-07",
+      "category": "Human body",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Where does most digestion and absorption of food happen?",
+      "options": [
+        { "id": "a", "label": "The small intestine" },
+        { "id": "b", "label": "The stomach" },
+        { "id": "c", "label": "The large intestine" },
+        { "id": "d", "label": "The oesophagus" }
+      ],
+      "correct": "a",
+      "explanation": "The small intestine finishes breaking food down and takes the nutrients into the blood.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-08",
+      "category": "Human body",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which part of the eye turns light into signals for the brain?",
+      "options": [
+        { "id": "a", "label": "The retina" },
+        { "id": "b", "label": "The cornea" },
+        { "id": "c", "label": "The iris" },
+        { "id": "d", "label": "The lens" }
+      ],
+      "correct": "a",
+      "explanation": "The retina at the back of the eye has light-sensitive cells that send signals along the optic nerve.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-09",
+      "category": "Human body",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "Your stomach makes acid that helps break down food.",
+      "answer": true,
+      "explanation": "The stomach lining makes hydrochloric acid, which helps digest food and kills many germs.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-10",
+      "category": "Human body",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "Blood is blue inside your body until it touches air.",
+      "answer": false,
+      "explanation": "Blood is always red. It is darker when it carries less oxygen; veins only look blue through the skin.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    }
+  ]
+}

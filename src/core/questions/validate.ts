@@ -8,7 +8,7 @@ export interface ValidationOptions {
   /** Every listed category must appear at least `minPerCategory` times in every difficulty. */
   categories?: readonly string[];
   minPerCategory?: number;
-  /** True/false banks: share of TRUE answers must be within 40-60% overall and per difficulty. */
+  /** Share of TRUE answers among the tf questions must be within 40-60% overall and per difficulty. */
   trueFalseBalance?: boolean;
   /** Questions that accept typed answers must carry at least this many hints. */
   minHints?: number;
@@ -77,11 +77,13 @@ export function validateQuestions(
         errors.push(`${label}: ${Math.round(share * 100)}% of answers are TRUE (need 40-60%)`);
       }
     };
-    check('overall', questions);
+    // Only true/false questions count, so a bank mixing mcq and tf (Science Quiz) can use the rule.
+    const tfs = questions.filter((q) => q.type === 'tf');
+    check('overall', tfs);
     for (const d of DIFFS) {
       check(
         d,
-        questions.filter((q) => q.difficulty === d),
+        tfs.filter((q) => q.difficulty === d),
       );
     }
   }

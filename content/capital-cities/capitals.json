@@ -1,0 +1,1637 @@
+{
+  "schema": 1,
+  "bank": "capital-cities",
+  "items": [
+    {
+      "id": "capital-us",
+      "code": "us",
+      "capital": "Washington, D.C.",
+      "difficulty": "easy",
+      "acceptedAnswers": ["Washington DC", "Washington"],
+      "withThe": true,
+      "fact": "D.C. stands for District of Columbia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-gb",
+      "code": "gb",
+      "capital": "London",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "withThe": true,
+      "fact": "The River Thames flows through London.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-fr",
+      "code": "fr",
+      "capital": "Paris",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "The Eiffel Tower stands in Paris.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-de",
+      "code": "de",
+      "capital": "Berlin",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "The Brandenburg Gate is one of Berlin's best-known landmarks.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-it",
+      "code": "it",
+      "capital": "Rome",
+      "difficulty": "easy",
+      "acceptedAnswers": ["Roma"],
+      "fact": "The Colosseum in Rome is nearly 2,000 years old.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-es",
+      "code": "es",
+      "capital": "Madrid",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Madrid sits near the middle of Spain.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-jp",
+      "code": "jp",
+      "capital": "Tokyo",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Tokyo used to be called Edo.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-cn",
+      "code": "cn",
+      "capital": "Beijing",
+      "difficulty": "easy",
+      "acceptedAnswers": ["Peking"],
+      "fact": "The Forbidden City in Beijing was the home of Chinese emperors.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ru",
+      "code": "ru",
+      "capital": "Moscow",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "The Kremlin and Red Square are in Moscow.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-eg",
+      "code": "eg",
+      "capital": "Cairo",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Cairo sits on the River Nile, close to the pyramids of Giza. Egypt is building a new administrative capital nearby.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": true,
+      "recheckBy": "2027-06-30"
+    },
+    {
+      "id": "capital-gr",
+      "code": "gr",
+      "capital": "Athens",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "The Parthenon stands on the Acropolis in Athens.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ie",
+      "code": "ie",
+      "capital": "Dublin",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "The River Liffey runs through Dublin.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-pt",
+      "code": "pt",
+      "capital": "Lisbon",
+      "difficulty": "easy",
+      "acceptedAnswers": ["Lisboa"],
+      "fact": "Lisbon sits where the River Tagus meets the Atlantic Ocean.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-kr",
+      "code": "kr",
+      "capital": "Seoul",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "The Han River flows through Seoul.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ar",
+      "code": "ar",
+      "capital": "Buenos Aires",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Its name means \"good airs\" in Spanish.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-mx",
+      "code": "mx",
+      "capital": "Mexico City",
+      "difficulty": "easy",
+      "acceptedAnswers": ["Ciudad de Mexico"],
+      "fact": "It was built where the Aztec city of Tenochtitlan once stood.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-in",
+      "code": "in",
+      "capital": "New Delhi",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "New Delhi is part of the larger city of Delhi.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-se",
+      "code": "se",
+      "capital": "Stockholm",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Stockholm is spread across many islands.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-no",
+      "code": "no",
+      "capital": "Oslo",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Oslo sits at the end of a long inlet called the Oslofjord.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-dk",
+      "code": "dk",
+      "capital": "Copenhagen",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "The Little Mermaid statue sits on Copenhagen's waterfront.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-fi",
+      "code": "fi",
+      "capital": "Helsinki",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Helsinki lies on the coast of the Baltic Sea.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-at",
+      "code": "at",
+      "capital": "Vienna",
+      "difficulty": "easy",
+      "acceptedAnswers": ["Wien"],
+      "fact": "The composer Mozart lived and worked in Vienna.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-nl",
+      "code": "nl",
+      "capital": "Amsterdam",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "withThe": true,
+      "fact": "The government meets in The Hague, but Amsterdam is the capital.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-cu",
+      "code": "cu",
+      "capital": "Havana",
+      "difficulty": "easy",
+      "acceptedAnswers": ["La Habana"],
+      "fact": "Havana is on the north coast of the island of Cuba.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-pe",
+      "code": "pe",
+      "capital": "Lima",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Lima lies on the Pacific coast of Peru.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-th",
+      "code": "th",
+      "capital": "Bangkok",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Bangkok is famous for its temples and floating markets.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ke",
+      "code": "ke",
+      "capital": "Nairobi",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Nairobi National Park, home to lions and giraffes, is right next to the city.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-be",
+      "code": "be",
+      "capital": "Brussels",
+      "difficulty": "easy",
+      "acceptedAnswers": ["Bruxelles"],
+      "fact": "Many European Union offices are in Brussels.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-pl",
+      "code": "pl",
+      "capital": "Warsaw",
+      "difficulty": "easy",
+      "acceptedAnswers": ["Warszawa"],
+      "fact": "The River Vistula flows through Warsaw.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-hu",
+      "code": "hu",
+      "capital": "Budapest",
+      "difficulty": "easy",
+      "acceptedAnswers": [],
+      "fact": "Budapest grew from towns on both banks of the River Danube, including Buda and Pest.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-cz",
+      "code": "cz",
+      "capital": "Prague",
+      "difficulty": "easy",
+      "acceptedAnswers": ["Praha"],
+      "fact": "Prague Castle is one of the largest castle complexes in the world.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ua",
+      "code": "ua",
+      "capital": "Kyiv",
+      "difficulty": "medium",
+      "acceptedAnswers": ["Kiev"],
+      "fact": "Kyiv lies on the Dnipro River.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ca",
+      "code": "ca",
+      "capital": "Ottawa",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Ottawa sits on the Ottawa River.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-au",
+      "code": "au",
+      "capital": "Canberra",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Canberra was built as a planned capital, between Sydney and Melbourne.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-br",
+      "code": "br",
+      "capital": "Brasília",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Brasília was built in the 1950s and became the capital in 1960.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ch",
+      "code": "ch",
+      "capital": "Bern",
+      "difficulty": "medium",
+      "acceptedAnswers": ["Berne"],
+      "fact": "Bern's old town is known for its covered arcades and its clock tower.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-tr",
+      "code": "tr",
+      "capital": "Ankara",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Ankara became the capital in 1923; Istanbul is the biggest city.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-nz",
+      "code": "nz",
+      "capital": "Wellington",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Wellington is the southernmost capital city of any country.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ng",
+      "code": "ng",
+      "capital": "Abuja",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Abuja replaced Lagos as the capital in 1991.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-sa",
+      "code": "sa",
+      "capital": "Riyadh",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Riyadh lies in the desert in the middle of the Arabian Peninsula.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ro",
+      "code": "ro",
+      "capital": "Bucharest",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "The Palace of the Parliament in Bucharest is one of the largest buildings in the world.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-bg",
+      "code": "bg",
+      "capital": "Sofia",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Sofia lies at the foot of Vitosha Mountain.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-hr",
+      "code": "hr",
+      "capital": "Zagreb",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Zagreb lies on the River Sava in the north of Croatia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-rs",
+      "code": "rs",
+      "capital": "Belgrade",
+      "difficulty": "medium",
+      "acceptedAnswers": ["Beograd"],
+      "fact": "Belgrade lies where the River Sava meets the Danube.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-is",
+      "code": "is",
+      "capital": "Reykjavík",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Reykjavík is the northernmost capital city of any country.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-vn",
+      "code": "vn",
+      "capital": "Hanoi",
+      "difficulty": "medium",
+      "acceptedAnswers": ["Ha Noi"],
+      "fact": "Hanoi lies on the Red River.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-id",
+      "code": "id",
+      "capital": "Jakarta",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Jakarta is on the island of Java. Indonesia is building a new capital, Nusantara, on Borneo.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": true,
+      "recheckBy": "2027-06-30"
+    },
+    {
+      "id": "capital-my",
+      "code": "my",
+      "capital": "Kuala Lumpur",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "The Petronas Twin Towers are in Kuala Lumpur.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ph",
+      "code": "ph",
+      "capital": "Manila",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "withThe": true,
+      "fact": "Manila is on the island of Luzon.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-pk",
+      "code": "pk",
+      "capital": "Islamabad",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Islamabad was built as a planned capital in the 1960s.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-bd",
+      "code": "bd",
+      "capital": "Dhaka",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Dhaka lies on the Buriganga River.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-np",
+      "code": "np",
+      "capital": "Kathmandu",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Kathmandu sits in a valley in the Himalayas.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ir",
+      "code": "ir",
+      "capital": "Tehran",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Tehran lies at the foot of the Alborz mountains.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-iq",
+      "code": "iq",
+      "capital": "Baghdad",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Baghdad lies on the River Tigris.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ae",
+      "code": "ae",
+      "capital": "Abu Dhabi",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "withThe": true,
+      "fact": "Abu Dhabi, not Dubai, is the capital.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-qa",
+      "code": "qa",
+      "capital": "Doha",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Doha is on the east coast of Qatar.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ma",
+      "code": "ma",
+      "capital": "Rabat",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Rabat is on the Atlantic coast; Casablanca is the biggest city.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-dz",
+      "code": "dz",
+      "capital": "Algiers",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Algiers lies on the Mediterranean coast.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-et",
+      "code": "et",
+      "capital": "Addis Ababa",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Its name means \"new flower\" in Amharic.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-gh",
+      "code": "gh",
+      "capital": "Accra",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Accra lies on the coast of the Gulf of Guinea.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-tz",
+      "code": "tz",
+      "capital": "Dodoma",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Dodoma is the official capital; Dar es Salaam is the biggest city.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-cl",
+      "code": "cl",
+      "capital": "Santiago",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Santiago lies in a valley below the Andes mountains.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-co",
+      "code": "co",
+      "capital": "Bogotá",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Bogotá sits high in the Andes, about 2,600 metres above sea level.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ve",
+      "code": "ve",
+      "capital": "Caracas",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Caracas lies in a valley close to the Caribbean coast.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ec",
+      "code": "ec",
+      "capital": "Quito",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Quito is very close to the Equator, which gave Ecuador its name.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-uy",
+      "code": "uy",
+      "capital": "Montevideo",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Montevideo lies on the Río de la Plata.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-jm",
+      "code": "jm",
+      "capital": "Kingston",
+      "difficulty": "medium",
+      "acceptedAnswers": [],
+      "fact": "Kingston lies on the south coast of Jamaica.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-sk",
+      "code": "sk",
+      "capital": "Bratislava",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Bratislava lies on the River Danube, close to both Austria and Hungary.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-si",
+      "code": "si",
+      "capital": "Ljubljana",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "A dragon is the symbol of Ljubljana.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-lt",
+      "code": "lt",
+      "capital": "Vilnius",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Vilnius lies where the Vilnia river joins the Neris.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-lv",
+      "code": "lv",
+      "capital": "Riga",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Riga lies on the Gulf of Riga, part of the Baltic Sea.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ee",
+      "code": "ee",
+      "capital": "Tallinn",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Tallinn has a well-kept medieval old town.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-al",
+      "code": "al",
+      "capital": "Tirana",
+      "difficulty": "hard",
+      "acceptedAnswers": ["Tiranë"],
+      "fact": "Tirana lies in the middle of Albania.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-mk",
+      "code": "mk",
+      "capital": "Skopje",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Mother Teresa was born in Skopje.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ba",
+      "code": "ba",
+      "capital": "Sarajevo",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Sarajevo hosted the 1984 Winter Olympics.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-me",
+      "code": "me",
+      "capital": "Podgorica",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Podgorica lies where the Ribnica and Morača rivers meet.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-lu",
+      "code": "lu",
+      "capital": "Luxembourg",
+      "difficulty": "hard",
+      "acceptedAnswers": ["Luxembourg City"],
+      "fact": "The capital has the same name as the country.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-mt",
+      "code": "mt",
+      "capital": "Valletta",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Valletta is one of the smallest capital cities in Europe.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-cy",
+      "code": "cy",
+      "capital": "Nicosia",
+      "difficulty": "hard",
+      "acceptedAnswers": ["Lefkosia"],
+      "fact": "Nicosia lies in the middle of the island of Cyprus.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ge",
+      "code": "ge",
+      "capital": "Tbilisi",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Tbilisi lies on the Kura River.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-am",
+      "code": "am",
+      "capital": "Yerevan",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "On a clear day you can see Mount Ararat from Yerevan.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-az",
+      "code": "az",
+      "capital": "Baku",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Baku lies on the coast of the Caspian Sea.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-uz",
+      "code": "uz",
+      "capital": "Tashkent",
+      "difficulty": "hard",
+      "acceptedAnswers": ["Toshkent"],
+      "fact": "Tashkent is one of the largest cities in Central Asia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-mn",
+      "code": "mn",
+      "capital": "Ulaanbaatar",
+      "difficulty": "hard",
+      "acceptedAnswers": ["Ulan Bator", "Ulaan Baatar"],
+      "fact": "Ulaanbaatar is often called the coldest capital city in the world.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-kh",
+      "code": "kh",
+      "capital": "Phnom Penh",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Phnom Penh lies where the Mekong and Tonlé Sap rivers meet.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-la",
+      "code": "la",
+      "capital": "Vientiane",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Vientiane lies on the Mekong River, across from Thailand.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-mm",
+      "code": "mm",
+      "capital": "Naypyidaw",
+      "difficulty": "hard",
+      "acceptedAnswers": ["Nay Pyi Taw", "Naypyitaw"],
+      "fact": "Naypyidaw was built in the 2000s to replace Yangon as the capital.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": true,
+      "recheckBy": "2027-06-30"
+    },
+    {
+      "id": "capital-bt",
+      "code": "bt",
+      "capital": "Thimphu",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Thimphu lies in a valley high in the Himalayas.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-mv",
+      "code": "mv",
+      "capital": "Malé",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "withThe": true,
+      "fact": "Malé is a crowded city on one small island.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-jo",
+      "code": "jo",
+      "capital": "Amman",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Amman was first built on seven hills.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-lb",
+      "code": "lb",
+      "capital": "Beirut",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Beirut lies on the Mediterranean coast.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-om",
+      "code": "om",
+      "capital": "Muscat",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Muscat lies on the Gulf of Oman.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-tn",
+      "code": "tn",
+      "capital": "Tunis",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "The ruins of ancient Carthage are close to Tunis.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ug",
+      "code": "ug",
+      "capital": "Kampala",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Kampala is close to the shore of Lake Victoria.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-mg",
+      "code": "mg",
+      "capital": "Antananarivo",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "People often call Antananarivo \"Tana\" for short.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-zm",
+      "code": "zm",
+      "capital": "Lusaka",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Lusaka sits on a high plateau in the south of Zambia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-zw",
+      "code": "zw",
+      "capital": "Harare",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Harare was called Salisbury until 1982.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-na",
+      "code": "na",
+      "capital": "Windhoek",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Windhoek lies near the middle of Namibia.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-bw",
+      "code": "bw",
+      "capital": "Gaborone",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Gaborone is close to the border with South Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-sn",
+      "code": "sn",
+      "capital": "Dakar",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Dakar is close to the westernmost point of mainland Africa.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-ci",
+      "code": "ci",
+      "capital": "Yamoussoukro",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Yamoussoukro is the official capital; Abidjan is the biggest city.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-py",
+      "code": "py",
+      "capital": "Asunción",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Asunción lies on the Paraguay River.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-pa",
+      "code": "pa",
+      "capital": "Panama City",
+      "difficulty": "hard",
+      "acceptedAnswers": ["Ciudad de Panama"],
+      "fact": "Panama City is at the Pacific end of the Panama Canal.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-cr",
+      "code": "cr",
+      "capital": "San José",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "San José sits in the Central Valley of Costa Rica.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-gt",
+      "code": "gt",
+      "capital": "Guatemala City",
+      "difficulty": "hard",
+      "acceptedAnswers": ["Ciudad de Guatemala"],
+      "fact": "Guatemala City lies in a highland valley surrounded by volcanoes.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-do",
+      "code": "do",
+      "capital": "Santo Domingo",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "withThe": true,
+      "fact": "Founded in 1496, it is one of the oldest cities built by Europeans in the Americas.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-bs",
+      "code": "bs",
+      "capital": "Nassau",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "withThe": true,
+      "fact": "Nassau is on the island of New Providence.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "capital-fj",
+      "code": "fj",
+      "capital": "Suva",
+      "difficulty": "hard",
+      "acceptedAnswers": [],
+      "fact": "Suva is on Viti Levu, Fiji's largest island.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against the CIA World Factbook (Government > Capital)"
+      },
+      "volatile": false
+    }
+  ]
+}

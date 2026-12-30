@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "bank": "science-quiz",
+  "items": [
+    {
+      "id": "science-easy-11",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does a caterpillar grow up to become?",
+      "options": [
+        { "id": "a", "label": "A butterfly" },
+        { "id": "b", "label": "A spider" },
+        { "id": "c", "label": "An ant" },
+        { "id": "d", "label": "A snail" }
+      ],
+      "correct": "a",
+      "explanation": "A caterpillar makes a chrysalis or cocoon and changes into a butterfly or a moth.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-12",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which of these animals is a mammal?",
+      "options": [
+        { "id": "a", "label": "A dolphin" },
+        { "id": "b", "label": "A shark" },
+        { "id": "c", "label": "A salmon" },
+        { "id": "d", "label": "An octopus" }
+      ],
+      "correct": "a",
+      "explanation": "Dolphins are mammals: they breathe air and feed their babies milk.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-13",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is a baby dog called?",
+      "options": [
+        { "id": "a", "label": "A puppy" },
+        { "id": "b", "label": "A kitten" },
+        { "id": "c", "label": "A foal" },
+        { "id": "d", "label": "A lamb" }
+      ],
+      "correct": "a",
+      "explanation": "A baby dog is a puppy. A kitten is a baby cat, a foal a baby horse and a lamb a baby sheep.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-14",
+      "category": "Animals",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Frogs can live both in water and on land.",
+      "answer": true,
+      "explanation": "Frogs are amphibians. Tadpoles live in water, and adult frogs can live in water and on land.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-15",
+      "category": "Animals",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Bats are birds.",
+      "answer": false,
+      "explanation": "Bats are mammals. They have fur and feed their babies milk, and they are the only mammals that can truly fly.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-11",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What do we call animals that eat only plants?",
+      "options": [
+        { "id": "a", "label": "Herbivores" },
+        { "id": "b", "label": "Carnivores" },
+        { "id": "c", "label": "Omnivores" },
+        { "id": "d", "label": "Predators" }
+      ],
+      "correct": "a",
+      "explanation": "Herbivores eat plants, carnivores eat meat and omnivores eat both.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-12",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which group of animals has feathers?",
+      "options": [
+        { "id": "a", "label": "Birds" },
+        { "id": "b", "label": "Reptiles" },
+        { "id": "c", "label": "Mammals" },
+        { "id": "d", "label": "Fish" }
+      ],
+      "correct": "a",
+      "explanation": "Only birds have feathers. They help birds fly and keep warm.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-13",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which of these animals is cold-blooded, with a body temperature that follows its surroundings?",
+      "options": [
+        { "id": "a", "label": "A snake" },
+        { "id": "b", "label": "A penguin" },
+        { "id": "c", "label": "A rabbit" },
+        { "id": "d", "label": "A whale" }
+      ],
+      "correct": "a",
+      "explanation": "Reptiles such as snakes warm up in the sun and cool down in the shade. Birds and mammals keep their own body heat.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-14",
+      "category": "Animals",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "Insects have six legs.",
+      "answer": true,
+      "explanation": "Every adult insect has six legs and a body in three parts: head, thorax and abdomen.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-15",
+      "category": "Animals",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "A whale is a fish.",
+      "answer": false,
+      "explanation": "Whales are mammals. They breathe air through a blowhole and feed their calves milk.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-11",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What is the name for a big change in body form, such as a tadpole becoming a frog?",
+      "options": [
+        { "id": "a", "label": "Metamorphosis" },
+        { "id": "b", "label": "Photosynthesis" },
+        { "id": "c", "label": "Migration" },
+        { "id": "d", "label": "Hibernation" }
+      ],
+      "correct": "a",
+      "explanation": "Metamorphosis is the change from young to adult form, as in frogs and butterflies.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-12",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which group of animals do spiders belong to?",
+      "options": [
+        { "id": "a", "label": "Arachnids" },
+        { "id": "b", "label": "Insects" },
+        { "id": "c", "label": "Crustaceans" },
+        { "id": "d", "label": "Reptiles" }
+      ],
+      "correct": "a",
+      "explanation": "Spiders are arachnids, like scorpions: eight legs and a body in two parts.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-13",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What is a honeybee's waggle dance for?",
+      "options": [
+        { "id": "a", "label": "Telling other bees where food is" },
+        { "id": "b", "label": "Scaring away wasps" },
+        { "id": "c", "label": "Cooling the hive" },
+        { "id": "d", "label": "Choosing a new queen" }
+      ],
+      "correct": "a",
+      "explanation": "The angle and length of the dance show other bees the direction and distance of flowers.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-14",
+      "category": "Animals",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "A starfish can grow back a lost arm.",
+      "answer": true,
+      "explanation": "Starfish (sea stars) can regrow arms they lose; this is called regeneration.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-15",
+      "category": "Animals",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "Every kind of snake is venomous.",
+      "answer": false,
+      "explanation": "Most kinds of snake have no venom that can harm people; they catch prey by grabbing or squeezing it.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    }
+  ]
+}
