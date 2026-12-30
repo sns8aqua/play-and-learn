@@ -1,4 +1,4 @@
-import type { AgeGroup, Player } from './types';
+import type { AgeGroup, Difficulty, Player } from './types';
 
 export const MAX_NAME_LENGTH = 16;
 export const MAX_PLAYERS = 4;
@@ -36,6 +36,30 @@ export const AVATARS: readonly string[] = [
   '🐬',
   '🚀',
 ];
+
+export const BOT_NAME = 'Computer';
+export const BOT_AVATAR = '🤖';
+export const BOT_ID = 'computer';
+
+/** The computer opponent's seat: a free colour, the chosen strength, never a profile. */
+export function createBotPlayer(level: Difficulty, takenColours: readonly string[]): Player {
+  return {
+    id: BOT_ID,
+    name: BOT_NAME,
+    avatar: BOT_AVATAR,
+    colour: nextFreeColour(takenColours),
+    ageGroup: 'adult',
+    score: 0,
+    difficulty: level,
+    bot: true,
+  };
+}
+
+/** Lineup limits for the human seats when one seat is taken by the computer. */
+export function humanLimits(limits: PlayerLimits, withBot: boolean): PlayerLimits {
+  if (!withBot) return limits;
+  return { min: Math.max(1, limits.min - 1), max: Math.max(1, limits.max - 1) };
+}
 
 export const colourLabel = (id: string): string =>
   PLAYER_COLOURS.find((c) => c.id === id)?.label ?? id;

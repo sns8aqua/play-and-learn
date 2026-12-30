@@ -7,6 +7,7 @@ import { Scoreboard } from '@/components/Scoreboard';
 import { TurnIndicator } from '@/components/TurnIndicator';
 import { useSessionStore, type Session } from '@/platform/stores/sessionStore';
 import { GameResult } from './GameResult';
+import { useBotTurns } from './useBotTurns';
 
 type Dialog = 'pause' | 'restart' | 'exit' | null;
 
@@ -17,6 +18,7 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
   const rejection = useSessionStore((s) => s.rejection);
   const [dialog, setDialog] = useState<Dialog>(null);
   const { module, state, players, settings, outcome, game, personalBests } = session;
+  const botTurn = useBotTurns(session, dialog !== null);
 
   const currentId = module.selectCurrentPlayerId(state);
   const current = players.find((p) => p.id === currentId) ?? null;
@@ -51,6 +53,11 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
         </div>
       </header>
       <TurnIndicator player={current} />
+      {botTurn && (
+        <p role="status" className="font-bold text-muted">
+          {current?.name} is thinking…
+        </p>
+      )}
       <Scoreboard
         players={players}
         scores={module.selectScores(state)}

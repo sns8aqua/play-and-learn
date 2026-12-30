@@ -29,7 +29,7 @@ function better(lowerIsBetter: boolean | undefined, a: number, b: number | undef
 }
 
 /**
- * Builds a record from a finished game. Guests are excluded.
+ * Builds a record from a finished game. Guests and computer players are excluded.
  * Returns null when no saved profile took part (nothing to record).
  */
 export function buildRecord(
@@ -40,8 +40,10 @@ export function buildRecord(
   finishedAt: number,
 ): GameRecord | null {
   // Solo play has nobody to beat: never a win (ARCHITECTURE 9b). Single source of this rule.
-  const solo = players.length === 1;
-  const participants = players
+  // Playing only against the computer counts as solo too, so an easy bot cannot farm wins.
+  const humans = players.filter((p) => !p.bot);
+  const solo = humans.length <= 1;
+  const participants = humans
     .filter((p) => p.profileId !== undefined)
     .map((p) => ({
       profileId: p.profileId!,

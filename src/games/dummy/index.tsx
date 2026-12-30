@@ -9,6 +9,7 @@ export const dummyModule: GameModule<engine.DummyState, engine.DummyAction> = {
   selectCurrentPlayerId: engine.selectCurrentPlayerId,
   selectScores: engine.selectScores,
   selectResult: engine.selectResult,
+  selectBotAction: engine.selectBotAction,
   Component: DummyView,
 };
 

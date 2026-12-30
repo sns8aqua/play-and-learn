@@ -37,6 +37,11 @@ interface SessionState {
     seed?: number,
   ) => void;
   dispatch: (playerId: string, action: unknown) => boolean;
+  /**
+   * Plays the computer's move when the current player is a bot (Phase 12). Returns false when it
+   * is not a bot's turn, the game has no bot support, or the bot has nothing to do yet.
+   */
+  botMove: () => boolean;
   restart: () => void;
   exit: () => void;
 }
@@ -108,6 +113,15 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     }
     set({ session: { ...session, state: next, outcome, personalBests }, rejection: null });
     return true;
+  },
+  botMove: () => {
+    const { session, dispatch } = get();
+    if (!session || session.outcome || !session.module.selectBotAction) return false;
+    const currentId = session.module.selectCurrentPlayerId(session.state);
+    const bot = session.players.find((p) => p.id === currentId && p.bot);
+    if (!bot) return false;
+    const action = session.module.selectBotAction(session.state, { player: bot, rng: session.rng });
+    return action !== null && dispatch(bot.id, action);
   },
   restart: () => {
     const { session } = get();

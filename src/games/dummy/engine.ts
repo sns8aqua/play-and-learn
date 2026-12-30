@@ -50,3 +50,7 @@ export function selectResult(s: DummyState): GameOutcome | null {
     .map(([id]) => id);
   return { winnerIds: winners.length === 1 ? winners : [], scores: s.scores };
 }
+
+/** Test-only computer move: a bot simply draws on its turn. */
+export const selectBotAction = (s: DummyState): DummyAction | null =>
+  selectResult(s) ? null : { type: 'draw' };

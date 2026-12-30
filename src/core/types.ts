@@ -27,6 +27,11 @@ export interface GameDefinition {
   difficulty: 1 | 2 | 3;
   playMode: 'turn' | 'simultaneous';
   usesEducationEngine: boolean;
+  /**
+   * Setup offers "Play against the computer" (one seat becomes a bot player). The game's module
+   * must then implement `selectBotAction`.
+   */
+  supportsBot?: boolean;
   load?: () => Promise<AnyGameModule>; // absent for planned games
 }
 
@@ -48,8 +53,13 @@ export interface Player {
   score: number;
   /** Undefined => guest (stats not saved). */
   profileId?: string;
-  /** Manual difficulty override. */
+  /** Manual difficulty override. For a bot: how strong it plays. */
   difficulty?: Difficulty;
+  /**
+   * Computer opponent (Phase 12). Never has a profile, is never written to history and never
+   * gets stats; a game where every other player is a bot records no win (like solo).
+   */
+  bot?: boolean;
 }
 
 export type DifficultyMode = 'individual' | 'shared';
@@ -106,6 +116,12 @@ export interface GameModule<S, A> {
   selectScores(state: S): Record<string, number>;
   /** Null while playing. */
   selectResult(state: S): GameOutcome | null;
+  /**
+   * Only for games with `supportsBot`: the move the computer `player` makes now, or null when it
+   * has nothing to do yet (for example while a move animation is pending). Pure; called by the
+   * platform when the current player is a bot. Randomness comes from `rng` only.
+   */
+  selectBotAction?(state: S, ctx: { player: Player; rng: Rng }): A | null;
   Component: ComponentType<GameViewProps<S, A>>;
 }
 

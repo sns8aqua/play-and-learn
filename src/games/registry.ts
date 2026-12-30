@@ -30,6 +30,7 @@ const e2eGames: GameDefinition[] =
           difficulty: 1,
           playMode: 'turn',
           usesEducationEngine: false,
+          supportsBot: true,
           load: async () => (await import('./dummy')).dummyModule,
         },
       ]
