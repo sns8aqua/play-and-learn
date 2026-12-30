@@ -96,7 +96,19 @@ test.describe('Snakes and Ladders', () => {
     expect(box.x + box.width).toBeLessThanOrEqual(375);
     const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(scrollW).toBeLessThanOrEqual(375);
-    await board.screenshot({ path: 'test-results/snakes-375.png' });
+    // Every token is drawn inside the board, including the start strip before the first roll.
+    const tokens = page.locator('[data-testid^="token-"]');
+    await expect(tokens).toHaveCount(4);
+    await board.scrollIntoViewIfNeeded();
+    const outer = (await board.boundingBox())!;
+    for (let i = 0; i < 4; i++) {
+      const t = (await tokens.nth(i).boundingBox())!;
+      expect(t.x).toBeGreaterThanOrEqual(outer.x);
+      expect(t.x + t.width).toBeLessThanOrEqual(outer.x + outer.width);
+      expect(t.y + t.height).toBeLessThanOrEqual(outer.y + outer.height);
+    }
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.screenshot({ path: 'test-results/snakes-375.png' });
   });
 });
 
