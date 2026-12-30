@@ -2,8 +2,8 @@ import type { GameCategory, GameDefinition } from '@/core/types';
 
 type Spec = Omit<GameDefinition, 'status' | 'load'>;
 
-// Launch games stay 'planned' until their phase flips them to 'playable' and adds `load`.
-const spec = (s: Spec): GameDefinition => ({ ...s, status: 'planned' });
+// Since Release 2 every game is playable. A future game is first added as registry data only,
+// `{ ...s, status: 'planned' }` with no `load` (no Play button), until its phase flips it here.
 const playable = (s: Spec, load: NonNullable<GameDefinition['load']>): GameDefinition => ({
   ...s,
   status: 'playable',
@@ -421,45 +421,54 @@ export const GAMES: GameDefinition[] = [
     },
     async () => (await import('./hot-potato')).hotPotatoModule,
   ),
-  spec({
-    id: 'reaction-time',
-    name: 'Reaction Time',
-    category: 'arcade',
-    icon: 'Zap',
-    description: 'Who taps fastest?',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 3,
-    difficulty: 1,
-    playMode: 'simultaneous',
-    usesEducationEngine: false,
-  }),
-  spec({
-    id: 'space-dodger',
-    name: 'Space Dodger',
-    category: 'arcade',
-    icon: 'Rocket',
-    description: 'Steer clear of the asteroids.',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 5,
-    difficulty: 2,
-    playMode: 'turn',
-    usesEducationEngine: false,
-  }),
-  spec({
-    id: 'whack-a-mole',
-    name: 'Whack-a-Mole',
-    category: 'arcade',
-    icon: 'Target',
-    description: 'Tap the moles as they pop up.',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 4,
-    difficulty: 1,
-    playMode: 'turn',
-    usesEducationEngine: false,
-  }),
+  playable(
+    {
+      id: 'reaction-time',
+      name: 'Reaction Time',
+      category: 'arcade',
+      icon: 'Zap',
+      description: 'Wait for GO, then tap as fast as you can. Take turns: fastest average wins.',
+      minPlayers: 1,
+      maxPlayers: 4,
+      estMinutes: 3,
+      difficulty: 1,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./reaction-time')).reactionTimeModule,
+  ),
+  playable(
+    {
+      id: 'space-dodger',
+      name: 'Space Dodger',
+      category: 'arcade',
+      icon: 'Rocket',
+      description: 'Steer clear of the asteroids. Take turns: longest flight wins.',
+      minPlayers: 1,
+      maxPlayers: 4,
+      estMinutes: 5,
+      difficulty: 2,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./space-dodger')).spaceDodgerModule,
+  ),
+  playable(
+    {
+      id: 'whack-a-mole',
+      name: 'Whack-a-Mole',
+      category: 'arcade',
+      icon: 'Target',
+      description: 'Tap the moles as they pop up, not the flowers. 30 seconds a turn.',
+      minPlayers: 1,
+      maxPlayers: 4,
+      estMinutes: 4,
+      difficulty: 1,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./whack-a-mole')).whackAMoleModule,
+  ),
 ];
 
 export const gamesByCategory = (category: GameCategory) =>
