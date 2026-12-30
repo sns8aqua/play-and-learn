@@ -4,7 +4,7 @@
 // Tip: 1600x1200 (4:3), exported as WebP around 150 KB, keeps the offline app light.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const read = (f) => JSON.parse(readFileSync(new URL(`../content/spirituality/${f}.json`, import.meta.url), 'utf8')).items;
+const read = (f) => JSON.parse(readFileSync(new URL(`../learn-content/spirituality/${f}.json`, import.meta.url), 'utf8')).items;
 const GODS_STYLE =
   'A beautiful, respectful, natural-looking devotional portrait in the style of rich South Indian temple art blended with soft photorealism. Warm golden light, detailed traditional jewellery and clothing, serene expression, clean uncluttered background, 4:3 landscape, no text, no watermark.';
 const FEST_STYLE =

@@ -1,5 +1,5 @@
-import godsFile from '../../../content/spirituality/gods.json';
-import festivalsFile from '../../../content/spirituality/festivals.json';
+import godsFile from '../../../learn-content/spirituality/gods.json';
+import festivalsFile from '../../../learn-content/spirituality/festivals.json';
 import type { Festival, God, MantraEntry } from './types';
 
 // Content is bundled at build time (no runtime fetching). Shape is checked in content.test.ts.
