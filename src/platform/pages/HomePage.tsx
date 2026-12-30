@@ -1,0 +1,43 @@
+import { Link } from 'react-router-dom';
+import { CATEGORY_META } from '@/components/categories';
+import { GameIcon } from '@/components/GameIcon';
+import { GAME_CATEGORIES } from '@/core/types';
+import { GAMES, gamesByCategory } from '@/games/registry';
+import { GameBrowser } from '../GameBrowser';
+
+const CATEGORY_ICON = {
+  geography: 'Globe',
+  general: 'Lightbulb',
+  board: 'Dices',
+  brain: 'Brain',
+  party: 'Hand',
+  arcade: 'Rocket',
+} as const;
+
+export function HomePage() {
+  return (
+    <div className="flex flex-col gap-6">
+      <header>
+        <h1 className="text-4xl font-bold">Play &amp; Learn</h1>
+        <p className="text-lg text-slate-600">Family games to play together on one device.</p>
+      </header>
+      <nav aria-label="Categories" className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
+        {GAME_CATEGORIES.map((c) => {
+          const m = CATEGORY_META[c];
+          return (
+            <Link
+              key={c}
+              to={m.path}
+              className={`flex min-h-touch flex-col items-center gap-1 rounded-card p-4 text-center font-display text-lg font-bold shadow-card ${m.soft} ${m.text}`}
+            >
+              <GameIcon name={CATEGORY_ICON[c]} size={32} />
+              {m.label}
+              <span className="text-sm font-medium">{gamesByCategory(c).length} games</span>
+            </Link>
+          );
+        })}
+      </nav>
+      <GameBrowser games={GAMES} showCategoryFilter />
+    </div>
+  );
+}
