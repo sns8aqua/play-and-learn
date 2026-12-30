@@ -5,6 +5,7 @@ import { buildOptionsFrom, toCountry, type Country } from './countries';
 // Phase 9 builders
 import { capitalEntries } from './capitalBuild';
 import { continentEntries } from './continentBuild';
+import { mixedEntries } from './mixedBuild';
 import type {
   BankKind,
   CapitalItem,
@@ -16,6 +17,7 @@ import type {
   ItemMeta,
   LoadedFile,
   McqItem,
+  MixedItem,
   OddItem,
   ReviewMeta,
   TfItem,
@@ -207,6 +209,9 @@ export function bankEntries(
       break;
     case 'continent':
       entries = continentEntries(def.id, as<ContinentItem>(), countries);
+      break;
+    case 'mixed':
+      entries = mixedEntries(def.id, as<MixedItem>());
       break;
   }
   return def.order === 'id' ? entries.sort(naturalId) : entries;

@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "bank": "science-quiz",
+  "items": [
+    {
+      "id": "science-easy-21",
+      "category": "Earth",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is the hot, melted rock that pours out of a volcano called?",
+      "options": [
+        { "id": "a", "label": "Lava" },
+        { "id": "b", "label": "Sand" },
+        { "id": "c", "label": "Ice" },
+        { "id": "d", "label": "Mud" }
+      ],
+      "correct": "a",
+      "explanation": "Melted rock is called magma underground and lava once it comes out of a volcano.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-22",
+      "category": "Earth",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "In places with four seasons, which season comes after winter?",
+      "options": [
+        { "id": "a", "label": "Spring" },
+        { "id": "b", "label": "Summer" },
+        { "id": "c", "label": "Autumn" },
+        { "id": "d", "label": "Winter again" }
+      ],
+      "correct": "a",
+      "explanation": "The seasons go winter, spring, summer, autumn, and then winter again.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-23",
+      "category": "Earth",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What covers most of the Earth's surface?",
+      "options": [
+        { "id": "a", "label": "Water" },
+        { "id": "b", "label": "Sand" },
+        { "id": "c", "label": "Forest" },
+        { "id": "d", "label": "Ice" }
+      ],
+      "correct": "a",
+      "explanation": "Oceans, seas and lakes cover about 70% of the Earth's surface.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-24",
+      "category": "Earth",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "The Earth is round, like a ball.",
+      "answer": true,
+      "explanation": "The Earth is almost a perfect sphere; it bulges a tiny bit at the Equator.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-25",
+      "category": "Earth",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Volcanoes are only found on land.",
+      "answer": false,
+      "explanation": "Many volcanoes are under the sea. Some islands, like Hawaii and Iceland, were built by volcanoes.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-21",
+      "category": "Earth",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What causes day and night?",
+      "options": [
+        { "id": "a", "label": "The Earth spinning" },
+        { "id": "b", "label": "The Sun moving around the Earth" },
+        { "id": "c", "label": "Clouds covering the Sun" },
+        { "id": "d", "label": "The Moon blocking the Sun" }
+      ],
+      "correct": "a",
+      "explanation": "The Earth spins once a day. The side facing the Sun has day and the other side has night.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-22",
+      "category": "Earth",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is a crack in the Earth's crust, where rocks slip and cause earthquakes, called?",
+      "options": [
+        { "id": "a", "label": "A fault" },
+        { "id": "b", "label": "A crater" },
+        { "id": "c", "label": "A canyon" },
+        { "id": "d", "label": "A cave" }
+      ],
+      "correct": "a",
+      "explanation": "Rocks on either side of a fault can suddenly slip, and the shaking spreads out as an earthquake.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-23",
+      "category": "Earth",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which instrument measures earthquakes?",
+      "options": [
+        { "id": "a", "label": "A seismometer" },
+        { "id": "b", "label": "A thermometer" },
+        { "id": "c", "label": "A barometer" },
+        { "id": "d", "label": "A telescope" }
+      ],
+      "correct": "a",
+      "explanation": "A seismometer records how the ground shakes during an earthquake.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-24",
+      "category": "Earth",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "Most of the water on Earth is salty.",
+      "answer": true,
+      "explanation": "About 97% of Earth's water is salty seawater; only a little is fresh water.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-25",
+      "category": "Earth",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "The Equator is the coldest part of the Earth.",
+      "answer": false,
+      "explanation": "The Equator gets the most direct sunlight, so it is warm all year. The poles are the coldest places.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-21",
+      "category": "Earth",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What causes the seasons?",
+      "options": [
+        { "id": "a", "label": "The tilt of the Earth's axis" },
+        { "id": "b", "label": "How close the Earth is to the Sun" },
+        { "id": "c", "label": "The phases of the Moon" },
+        { "id": "d", "label": "Changes in the clouds" }
+      ],
+      "correct": "a",
+      "explanation": "Because the Earth is tilted, each half leans towards the Sun for part of the year and gets more direct sunlight: that is its summer.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-22",
+      "category": "Earth",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which kind of rock forms from layers of sand, mud or shells pressed together over a long time?",
+      "options": [
+        { "id": "a", "label": "Sedimentary rock" },
+        { "id": "b", "label": "Igneous rock" },
+        { "id": "c", "label": "Metamorphic rock" },
+        { "id": "d", "label": "Pumice" }
+      ],
+      "correct": "a",
+      "explanation": "Sedimentary rocks, such as sandstone and limestone, form in layers and often contain fossils.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-23",
+      "category": "Earth",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What mainly causes the tides in the ocean?",
+      "options": [
+        { "id": "a", "label": "The pull of the Moon's gravity" },
+        { "id": "b", "label": "The wind" },
+        { "id": "c", "label": "Underwater volcanoes" },
+        { "id": "d", "label": "Rivers flowing into the sea" }
+      ],
+      "correct": "a",
+      "explanation": "The Moon's gravity (and a little the Sun's) pulls on the oceans, making the water rise and fall twice a day in most places.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-24",
+      "category": "Earth",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "Earth's continents move a few centimetres every year.",
+      "answer": true,
+      "explanation": "The continents sit on huge plates that move slowly, about as fast as your fingernails grow.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-25",
+      "category": "Earth",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "The centre of the Earth is cold because sunlight cannot reach it.",
+      "answer": false,
+      "explanation": "The Earth's inner core is extremely hot, about as hot as the surface of the Sun.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    }
+  ]
+}

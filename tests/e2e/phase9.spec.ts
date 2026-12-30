@@ -97,3 +97,22 @@ for (const levels of LINEUPS) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const levels of LINEUPS) {
+  const n = levels.length;
+  test(`Science Quiz: ${n} player(s) answer multiple choice and true/false`, async ({ page }) => {
+    const errors = trackErrors(page);
+    const total = await startGame(page, 'Science Quiz', levels);
+    const kinds = new Set<number>();
+    await playThrough(page, total, n === 1, async (p) => {
+      const options = p.getByRole('group', { name: 'Answers' }).getByRole('button');
+      await expect(options.first()).toBeVisible();
+      const count = await options.count();
+      expect([2, 4]).toContain(count);
+      kinds.add(count);
+      await options.last().click();
+    });
+    if (n === 4) expect(kinds.size).toBe(2); // 20 questions: both kinds come up
+    expect(errors).toEqual([]);
+  });
+}

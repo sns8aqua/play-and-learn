@@ -18,6 +18,10 @@ const GAMES: OfflineGame[] = [
     name: 'Continents Quiz',
     ready: (p) => expect(p.getByRole('heading', { level: 2 })).toContainText(/continent/i),
   },
+  {
+    name: 'Science Quiz',
+    ready: (p) => expect(p.getByRole('group', { name: 'Answers' })).toBeVisible(),
+  },
 ];
 
 test('the Phase 9 quiz games work offline after the first load', async ({ page, context }) => {

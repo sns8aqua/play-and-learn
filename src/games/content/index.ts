@@ -9,6 +9,7 @@ import { TF_QUESTIONS } from './trueFalse';
 // Phase 9 banks
 import { CAPITAL_QUESTIONS } from './capitalCities';
 import { CONTINENT_QUESTIONS } from './continentsQuiz';
+import { SCIENCE_QUESTIONS } from './scienceQuiz';
 
 export interface QuestionBank {
   gameId: string;
@@ -28,4 +29,5 @@ export const QUESTION_BANKS: QuestionBank[] = [
   // Phase 9 banks
   { gameId: 'capital-cities', rules: rulesOf('capital-cities'), questions: CAPITAL_QUESTIONS },
   { gameId: 'continents-quiz', rules: rulesOf('continents-quiz'), questions: CONTINENT_QUESTIONS },
+  { gameId: 'science-quiz', rules: rulesOf('science-quiz'), questions: SCIENCE_QUESTIONS },
 ];

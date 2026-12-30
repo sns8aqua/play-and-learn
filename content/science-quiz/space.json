@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "bank": "science-quiz",
+  "items": [
+    {
+      "id": "science-easy-01",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is the closest star to Earth?",
+      "options": [
+        { "id": "a", "label": "The Sun" },
+        { "id": "b", "label": "The Moon" },
+        { "id": "c", "label": "Mars" },
+        { "id": "d", "label": "The North Star" }
+      ],
+      "correct": "a",
+      "explanation": "The Sun is a star. It is much closer to us than any other star, which is why it looks so big and bright.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-02",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What do we call a person who travels into space?",
+      "options": [
+        { "id": "a", "label": "An astronaut" },
+        { "id": "b", "label": "A sailor" },
+        { "id": "c", "label": "A diver" },
+        { "id": "d", "label": "A miner" }
+      ],
+      "correct": "a",
+      "explanation": "Astronauts train for years before they fly into space in a rocket.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-03",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What do we call the changing shapes of the Moon, like full moon and crescent?",
+      "options": [
+        { "id": "a", "label": "Phases" },
+        { "id": "b", "label": "Seasons" },
+        { "id": "c", "label": "Tides" },
+        { "id": "d", "label": "Orbits" }
+      ],
+      "correct": "a",
+      "explanation": "The Moon has phases: we see different amounts of its sunlit side as it travels around Earth.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-04",
+      "category": "Space",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Astronauts have walked on the Moon.",
+      "answer": true,
+      "explanation": "Twelve astronauts walked on the Moon between 1969 and 1972.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-05",
+      "category": "Space",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "The Sun is a planet.",
+      "answer": false,
+      "explanation": "The Sun is a star: a huge ball of hot, glowing gas. The planets travel around it.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-01",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which planet has the Great Red Spot, a giant storm?",
+      "options": [
+        { "id": "a", "label": "Jupiter" },
+        { "id": "b", "label": "Mars" },
+        { "id": "c", "label": "Saturn" },
+        { "id": "d", "label": "Venus" }
+      ],
+      "correct": "a",
+      "explanation": "Jupiter's Great Red Spot is a huge storm that astronomers have watched for more than 150 years.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-02",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is the name of the galaxy we live in?",
+      "options": [
+        { "id": "a", "label": "The Milky Way" },
+        { "id": "b", "label": "Andromeda" },
+        { "id": "c", "label": "The Whirlpool" },
+        { "id": "d", "label": "The Sombrero" }
+      ],
+      "correct": "a",
+      "explanation": "Our Solar System is one small part of the Milky Way, a galaxy of billions of stars.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-03",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "About how long does Earth take to travel once around the Sun?",
+      "options": [
+        { "id": "a", "label": "One year" },
+        { "id": "b", "label": "One day" },
+        { "id": "c", "label": "One month" },
+        { "id": "d", "label": "Ten years" }
+      ],
+      "correct": "a",
+      "explanation": "Earth takes about 365 and a quarter days to orbit the Sun. The extra quarter day is why we have a leap year every four years.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-04",
+      "category": "Space",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "Saturn is not the only planet with rings.",
+      "answer": true,
+      "explanation": "Jupiter, Uranus and Neptune have rings too; they are just much fainter than Saturn's.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-05",
+      "category": "Space",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "The stars disappear from the sky during the day.",
+      "answer": false,
+      "explanation": "The stars are still there in the daytime. Sunlight is so bright that it hides them.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-01",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What is at the centre of the Milky Way galaxy?",
+      "options": [
+        { "id": "a", "label": "A supermassive black hole" },
+        { "id": "b", "label": "The Sun" },
+        { "id": "c", "label": "A giant planet" },
+        { "id": "d", "label": "Empty space" }
+      ],
+      "correct": "a",
+      "explanation": "A black hole about four million times heavier than the Sun sits at the centre of our galaxy.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-02",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Why do we always see the same side of the Moon?",
+      "options": [
+        { "id": "a", "label": "It spins once each time it goes around Earth" },
+        { "id": "b", "label": "It does not spin at all" },
+        { "id": "c", "label": "The other side is always dark" },
+        { "id": "d", "label": "Earth's shadow hides the other side" }
+      ],
+      "correct": "a",
+      "explanation": "The Moon turns exactly once on each trip around Earth, so the same face always points towards us.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-03",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What does a light-year measure?",
+      "options": [
+        { "id": "a", "label": "Distance" },
+        { "id": "b", "label": "Time" },
+        { "id": "c", "label": "Brightness" },
+        { "id": "d", "label": "Temperature" }
+      ],
+      "correct": "a",
+      "explanation": "A light-year is the distance light travels in one year: about 9.5 trillion kilometres.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-04",
+      "category": "Space",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "On the Moon you would weigh about one sixth of what you weigh on Earth.",
+      "answer": true,
+      "explanation": "The Moon's gravity is about one sixth as strong as Earth's, so the same body presses down much less.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-05",
+      "category": "Space",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "Astronauts float on the space station because there is no gravity in space.",
+      "answer": false,
+      "explanation": "Earth's gravity at the space station is still about 90% as strong as on the ground. Astronauts float because they and the station are falling around Earth together, in orbit.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    }
+  ]
+}

@@ -24,6 +24,14 @@ export const ODD_CATEGORIES = [
 
 // Phase 9
 export const CONTINENT_CATEGORIES = ['Countries', 'Landmarks', 'Nature'] as const;
+export const SCIENCE_CATEGORIES = [
+  'Space',
+  'Human body',
+  'Animals',
+  'Plants',
+  'Earth',
+  'Matter and energy',
+] as const;
 
 export interface BankConfig extends BankDef {
   /** Per-bank question rules, checked by the validator on top of the schema. */
@@ -83,6 +91,19 @@ export const BANK_CONFIGS: BankConfig[] = [
     order: 'id',
     idPrefix: 'continents',
     rules: { minPerDifficulty: 30, categories: CONTINENT_CATEGORIES, minPerCategory: 8 },
+  },
+  {
+    id: 'science-quiz',
+    kind: 'mixed',
+    order: 'id',
+    idPrefix: 'science',
+    // Multiple choice and true/false together; the TRUE share is checked over the tf items only.
+    rules: {
+      minPerDifficulty: 30,
+      categories: SCIENCE_CATEGORIES,
+      minPerCategory: 4,
+      trueFalseBalance: true,
+    },
   },
   // ---------------------------------------------------------------- end of Phase 9 banks
 ];

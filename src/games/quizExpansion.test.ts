@@ -5,6 +5,7 @@ import type { Difficulty, GameModule, GameSettings, Player } from '@/core/types'
 import { capitalCitiesModule } from './capital-cities';
 import { isTypedQuestion } from './capital-cities/engine';
 import { continentsQuizModule } from './continents-quiz';
+import { scienceQuizModule } from './science-quiz';
 
 // Phase 9 quiz games: session rules shared by every game (no repeats, solo has no winner).
 type Mod = GameModule<QuizState, QuizAction>;
@@ -28,6 +29,7 @@ const anyAnswer = (s: QuizState): QuizAction =>
 const GAMES: [string, Mod][] = [
   ['Capital Cities', capitalCitiesModule as Mod],
   ['Continents Quiz', continentsQuizModule as Mod],
+  ['Science Quiz', scienceQuizModule as Mod],
 ];
 const tiers: Difficulty[] = ['easy', 'medium', 'hard'];
 

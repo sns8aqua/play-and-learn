@@ -33,7 +33,8 @@ export type BankKind =
   | 'odd'
   // Phase 9 kinds
   | 'capital'
-  | 'continent';
+  | 'continent'
+  | 'mixed';
 
 export type Continent =
   | 'Europe'
@@ -142,6 +143,14 @@ export interface ContinentItem extends ItemMeta {
   explanation: string;
 }
 
+/** A true/false item inside a mixed bank: same fields as `TfItem`, told apart by `type`. */
+export interface MixedTfItem extends TfItem {
+  type: 'tf';
+}
+
+/** Mixed bank (Science Quiz): multiple choice and true/false items side by side. */
+export type MixedItem = McqItem | MixedTfItem;
+
 // ---------------------------------------------------------------- end of Phase 9 kinds
 
 export type ContentItem =
@@ -152,7 +161,8 @@ export type ContentItem =
   | OddItem
   // Phase 9
   | CapitalItem
-  | ContinentItem;
+  | ContinentItem
+  | MixedTfItem;
 
 export interface ContentFile<T extends ContentItem = ContentItem> {
   schema: number;
@@ -210,6 +220,12 @@ function checkMeta(item: Rec, at: string, errors: string[]): void {
 }
 
 function checkFields(kind: BankKind, item: Rec, at: string, errors: string[]): void {
+  // Phase 9: a mixed bank checks each item as the kind its `type` names.
+  if (kind === 'mixed') {
+    if (item.type === 'mcq' || item.type === 'tf') return checkFields(item.type, item, at, errors);
+    errors.push(`${at}: "type" must be "mcq" or "tf"`);
+    return;
+  }
   const need = (key: string, ok: (v: unknown) => boolean, what: string) => {
     if (!ok(item[key])) errors.push(`${at}: "${key}" must be ${what}`);
   };

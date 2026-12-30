@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "bank": "science-quiz",
+  "items": [
+    {
+      "id": "science-easy-16",
+      "category": "Plants",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Plants use the energy of which thing to make their food?",
+      "options": [
+        { "id": "a", "label": "Sunlight" },
+        { "id": "b", "label": "Moonlight" },
+        { "id": "c", "label": "Wind" },
+        { "id": "d", "label": "Rocks" }
+      ],
+      "correct": "a",
+      "explanation": "Green leaves catch sunlight and use its energy to make food from water and air.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-17",
+      "category": "Plants",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which part of a flower is usually brightly coloured to attract insects?",
+      "options": [
+        { "id": "a", "label": "The petals" },
+        { "id": "b", "label": "The roots" },
+        { "id": "c", "label": "The stem" },
+        { "id": "d", "label": "The seeds" }
+      ],
+      "correct": "a",
+      "explanation": "Bright petals help insects find the flower, and the insects carry its pollen.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-18",
+      "category": "Plants",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What do bees collect from flowers to make honey?",
+      "options": [
+        { "id": "a", "label": "Nectar" },
+        { "id": "b", "label": "Seeds" },
+        { "id": "c", "label": "Roots" },
+        { "id": "d", "label": "Bark" }
+      ],
+      "correct": "a",
+      "explanation": "Nectar is a sweet juice inside flowers. Bees turn it into honey.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-19",
+      "category": "Plants",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Plants give out oxygen that people and animals breathe.",
+      "answer": true,
+      "explanation": "When plants make their food in sunlight they release oxygen into the air.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-easy-20",
+      "category": "Plants",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "All plants have flowers.",
+      "answer": false,
+      "explanation": "Ferns and mosses never flower; they spread by tiny spores instead of seeds.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-16",
+      "category": "Plants",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is the green substance in leaves that captures sunlight?",
+      "options": [
+        { "id": "a", "label": "Chlorophyll" },
+        { "id": "b", "label": "Chlorine" },
+        { "id": "c", "label": "Calcium" },
+        { "id": "d", "label": "Carbon" }
+      ],
+      "correct": "a",
+      "explanation": "Chlorophyll makes leaves green and absorbs the light energy plants need.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-17",
+      "category": "Plants",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which part of a plant carries water from the roots up to the leaves?",
+      "options": [
+        { "id": "a", "label": "The stem" },
+        { "id": "b", "label": "The petals" },
+        { "id": "c", "label": "The seeds" },
+        { "id": "d", "label": "The pollen" }
+      ],
+      "correct": "a",
+      "explanation": "Tiny tubes inside the stem carry water and food around the plant.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-18",
+      "category": "Plants",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What do we call it when a seed starts to grow?",
+      "options": [
+        { "id": "a", "label": "Germination" },
+        { "id": "b", "label": "Evaporation" },
+        { "id": "c", "label": "Erosion" },
+        { "id": "d", "label": "Hibernation" }
+      ],
+      "correct": "a",
+      "explanation": "A seed germinates when it has water, air and warmth: a root and a shoot push out.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-19",
+      "category": "Plants",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "Some plants catch and eat insects.",
+      "answer": true,
+      "explanation": "The Venus flytrap and pitcher plants trap insects to get nutrients missing from their soil.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-medium-20",
+      "category": "Plants",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "A plant does not need water if it gets enough sunlight.",
+      "answer": false,
+      "explanation": "Plants need water to make their food and to stay firm; without it they wilt and die.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-16",
+      "category": "Plants",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which gas do plants take in from the air to make their food?",
+      "options": [
+        { "id": "a", "label": "Carbon dioxide" },
+        { "id": "b", "label": "Oxygen" },
+        { "id": "c", "label": "Nitrogen" },
+        { "id": "d", "label": "Helium" }
+      ],
+      "correct": "a",
+      "explanation": "Plants take in carbon dioxide through tiny holes in their leaves called stomata.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-17",
+      "category": "Plants",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Moving pollen so that a flower can make seeds is called what?",
+      "options": [
+        { "id": "a", "label": "Pollination" },
+        { "id": "b", "label": "Germination" },
+        { "id": "c", "label": "Transpiration" },
+        { "id": "d", "label": "Photosynthesis" }
+      ],
+      "correct": "a",
+      "explanation": "Insects, birds and the wind carry pollen between flowers so that seeds can form.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-18",
+      "category": "Plants",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What is it called when water evaporates from a plant's leaves?",
+      "options": [
+        { "id": "a", "label": "Transpiration" },
+        { "id": "b", "label": "Condensation" },
+        { "id": "c", "label": "Pollination" },
+        { "id": "d", "label": "Germination" }
+      ],
+      "correct": "a",
+      "explanation": "Transpiration pulls water up from the roots, like drinking through a straw.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-19",
+      "category": "Plants",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "Bamboo is a type of grass.",
+      "answer": true,
+      "explanation": "Bamboo belongs to the grass family; some kinds are among the fastest-growing plants on Earth.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    },
+    {
+      "id": "science-hard-20",
+      "category": "Plants",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "Mushrooms are plants.",
+      "answer": false,
+      "explanation": "Mushrooms are fungi. They cannot make their own food from sunlight the way plants do.",
+      "review": {
+        "status": "draft",
+        "by": "",
+        "on": "",
+        "source": "Written from general knowledge; check against a school science reference (for example BBC Bitesize, NASA Space Place)"
+      },
+      "volatile": false
+    }
+  ]
+}
