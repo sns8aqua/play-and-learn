@@ -32,8 +32,11 @@ describe('reduced motion', () => {
         <Celebration />
       </>,
     );
-    expect(screen.getByLabelText('Ann score')).toHaveAttribute('data-motion', 'reduced');
-    expect(screen.getByRole('status')).toHaveAttribute('data-motion', 'reduced');
+    expect(screen.getByText('Ann score: 3').parentElement).toHaveAttribute(
+      'data-motion',
+      'reduced',
+    );
+    expect(screen.getByText("Ann's turn").parentElement).toHaveAttribute('data-motion', 'reduced');
     expect(screen.getByText('page')).toHaveAttribute('data-motion', 'reduced');
     expect(screen.queryByTestId('celebration')).toBeNull();
   });
@@ -46,7 +49,7 @@ describe('reduced motion', () => {
         <Celebration />
       </>,
     );
-    expect(screen.getByLabelText('Ann score')).toHaveAttribute('data-motion', 'full');
+    expect(screen.getByText('Ann score: 3').parentElement).toHaveAttribute('data-motion', 'full');
     expect(screen.getByTestId('celebration')).toBeInTheDocument();
   });
 
@@ -63,6 +66,6 @@ describe('reduced motion', () => {
     setMotion('off');
     const { rerender } = render(<ScorePop value={1} label="s" />);
     rerender(<ScorePop value={6} label="s" />);
-    expect(screen.getByLabelText('s')).toHaveTextContent('6');
+    expect(screen.getByText('s: 6')).toBeInTheDocument();
   });
 });

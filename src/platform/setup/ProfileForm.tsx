@@ -36,7 +36,10 @@ export function ProfileForm({
   onCancel,
 }: Props) {
   const [name, setName] = useState(initial?.name ?? '');
-  const [avatar, setAvatar] = useState(initial?.avatar ?? AVATARS[0]!);
+  const [avatar, setAvatar] = useState(
+    // Distinct by default: each new player in the lineup gets the next avatar, so players are never told apart by colour alone.
+    initial?.avatar ?? AVATARS[takenColours.length % AVATARS.length]!,
+  );
   const [colour, setColour] = useState(initial?.colour ?? nextFreeColour(takenColours));
   const [ageGroup, setAgeGroup] = useState<AgeGroup>(initial?.ageGroup ?? '7-9');
 

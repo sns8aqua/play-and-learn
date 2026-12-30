@@ -53,6 +53,12 @@ export function AppLayout() {
   const { pathname } = useLocation();
   return (
     <div className="min-h-dvh md:flex">
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-2xl bg-white px-4 py-3 font-bold text-brand-700 focus:not-sr-only focus:fixed focus:left-2 focus:top-2"
+      >
+        Skip to main content
+      </a>
       <aside className="hidden w-64 shrink-0 border-r border-indigo-100 bg-white p-4 md:block">
         <div className="mb-4 px-2 font-display text-2xl font-bold text-brand-700">
           Play &amp; Learn
@@ -63,7 +69,11 @@ export function AppLayout() {
           ))}
         </nav>
       </aside>
-      <main className="min-w-0 flex-1 p-4 pb-28 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:p-8 md:pb-8 md:pr-[max(2rem,env(safe-area-inset-right))]">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="min-w-0 outline-none flex-1 p-4 pb-28 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:p-8 md:pb-8 md:pr-[max(2rem,env(safe-area-inset-right))]"
+      >
         <NoticeBanner />
         <PwaStatus />
         <ErrorBoundary>
