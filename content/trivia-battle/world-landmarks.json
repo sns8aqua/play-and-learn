@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "bank": "trivia-battle",
+  "items": [
+    {
+      "id": "trivia-easy-33",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "In which city is the Eiffel Tower?",
+      "options": [
+        { "id": "a", "label": "Paris" },
+        { "id": "b", "label": "London" },
+        { "id": "c", "label": "Rome" },
+        { "id": "d", "label": "Madrid" }
+      ],
+      "correct": "a",
+      "explanation": "The Eiffel Tower was finished in 1889 and is Paris's most famous landmark.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-34",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "In which country are the Great Pyramids of Giza?",
+      "options": [
+        { "id": "a", "label": "Egypt" },
+        { "id": "b", "label": "Peru" },
+        { "id": "c", "label": "China" },
+        { "id": "d", "label": "Greece" }
+      ],
+      "correct": "a",
+      "explanation": "The pyramids stand near Cairo, in Egypt.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-35",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which statue in New York Harbour holds up a torch?",
+      "options": [
+        { "id": "a", "label": "Statue of Liberty" },
+        { "id": "b", "label": "Christ the Redeemer" },
+        { "id": "c", "label": "The Sphinx" },
+        { "id": "d", "label": "Big Ben" }
+      ],
+      "correct": "a",
+      "explanation": "France gave the Statue of Liberty to the United States as a gift.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-36",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which famous wall stretches across northern China?",
+      "options": [
+        { "id": "a", "label": "The Great Wall" },
+        { "id": "b", "label": "Hadrian's Wall" },
+        { "id": "c", "label": "The Berlin Wall" },
+        { "id": "d", "label": "Wall Street" }
+      ],
+      "correct": "a",
+      "explanation": "The Great Wall of China is thousands of kilometres long.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-33",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "In which country is the Taj Mahal?",
+      "options": [
+        { "id": "a", "label": "India" },
+        { "id": "b", "label": "Pakistan" },
+        { "id": "c", "label": "Turkey" },
+        { "id": "d", "label": "Egypt" }
+      ],
+      "correct": "a",
+      "explanation": "The Taj Mahal is a white marble tomb in Agra, India.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-34",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "In which city is the Colosseum?",
+      "options": [
+        { "id": "a", "label": "Rome" },
+        { "id": "b", "label": "Athens" },
+        { "id": "c", "label": "Paris" },
+        { "id": "d", "label": "Istanbul" }
+      ],
+      "correct": "a",
+      "explanation": "The Colosseum is an ancient Roman arena in the middle of Rome.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-35",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "In which country is the ancient city of Machu Picchu?",
+      "options": [
+        { "id": "a", "label": "Peru" },
+        { "id": "b", "label": "Mexico" },
+        { "id": "c", "label": "Chile" },
+        { "id": "d", "label": "Brazil" }
+      ],
+      "correct": "a",
+      "explanation": "The Inca built Machu Picchu high in the Andes mountains.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-36",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which famous clock tower stands beside the Houses of Parliament in London?",
+      "options": [
+        { "id": "a", "label": "Big Ben" },
+        { "id": "b", "label": "Tower Bridge" },
+        { "id": "c", "label": "The London Eye" },
+        { "id": "d", "label": "Stonehenge" }
+      ],
+      "correct": "a",
+      "explanation": "The bell is called Big Ben, and the tower is now named the Elizabeth Tower.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-33",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "In which city is the Sagrada Família basilica?",
+      "options": [
+        { "id": "a", "label": "Barcelona" },
+        { "id": "b", "label": "Madrid" },
+        { "id": "c", "label": "Lisbon" },
+        { "id": "d", "label": "Seville" }
+      ],
+      "correct": "a",
+      "explanation": "Antoni Gaudí designed the Sagrada Família, which has been under construction for over 140 years.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": true,
+      "recheckBy": "2027-06-30"
+    },
+    {
+      "id": "trivia-hard-34",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Petra, a city carved into rose-red cliffs, is in which country?",
+      "options": [
+        { "id": "a", "label": "Jordan" },
+        { "id": "b", "label": "Egypt" },
+        { "id": "c", "label": "Saudi Arabia" },
+        { "id": "d", "label": "Syria" }
+      ],
+      "correct": "a",
+      "explanation": "Petra was built by the Nabataeans in the desert of Jordan.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-35",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "In which country is the temple complex of Angkor Wat?",
+      "options": [
+        { "id": "a", "label": "Cambodia" },
+        { "id": "b", "label": "Thailand" },
+        { "id": "c", "label": "Vietnam" },
+        { "id": "d", "label": "Laos" }
+      ],
+      "correct": "a",
+      "explanation": "Angkor Wat is the largest religious monument in the world.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-36",
+      "category": "World landmarks",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "The Christ the Redeemer statue overlooks which city?",
+      "options": [
+        { "id": "a", "label": "Rio de Janeiro" },
+        { "id": "b", "label": "São Paulo" },
+        { "id": "c", "label": "Lima" },
+        { "id": "d", "label": "Buenos Aires" }
+      ],
+      "correct": "a",
+      "explanation": "The statue stands on Corcovado mountain in Brazil.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}

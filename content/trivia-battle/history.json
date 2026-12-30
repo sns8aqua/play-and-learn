@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "bank": "trivia-battle",
+  "items": [
+    {
+      "id": "trivia-easy-17",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What did the ancient Egyptians build as tombs for their pharaohs?",
+      "options": [
+        { "id": "a", "label": "Pyramids" },
+        { "id": "b", "label": "Castles" },
+        { "id": "c", "label": "Igloos" },
+        { "id": "d", "label": "Windmills" }
+      ],
+      "correct": "a",
+      "explanation": "The great pyramids at Giza were built over 4,000 years ago.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-18",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Who sailed from Spain in 1492 and reached the Americas?",
+      "options": [
+        { "id": "a", "label": "Christopher Columbus" },
+        { "id": "b", "label": "Marco Polo" },
+        { "id": "c", "label": "James Cook" },
+        { "id": "d", "label": "Neil Armstrong" }
+      ],
+      "correct": "a",
+      "explanation": "Columbus crossed the Atlantic Ocean in 1492 looking for a sea route to Asia.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-19",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What metal clothing did knights wear to protect themselves?",
+      "options": [
+        { "id": "a", "label": "Armour" },
+        { "id": "b", "label": "Spacesuits" },
+        { "id": "c", "label": "Jeans" },
+        { "id": "d", "label": "Raincoats" }
+      ],
+      "correct": "a",
+      "explanation": "Knights in the Middle Ages wore armour made of metal plates or chain mail.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-20",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which animals lived millions of years ago and are now extinct?",
+      "options": [
+        { "id": "a", "label": "Dinosaurs" },
+        { "id": "b", "label": "Elephants" },
+        { "id": "c", "label": "Dolphins" },
+        { "id": "d", "label": "Penguins" }
+      ],
+      "correct": "a",
+      "explanation": "Dinosaurs died out about 66 million years ago. Their fossils tell us about them.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-17",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which ancient people built the Colosseum in Rome?",
+      "options": [
+        { "id": "a", "label": "The Romans" },
+        { "id": "b", "label": "The Greeks" },
+        { "id": "c", "label": "The Egyptians" },
+        { "id": "d", "label": "The Vikings" }
+      ],
+      "correct": "a",
+      "explanation": "The Colosseum opened in the year 80 and could hold tens of thousands of spectators.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-18",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "In which year did the Second World War end?",
+      "options": [
+        { "id": "a", "label": "1945" },
+        { "id": "b", "label": "1918" },
+        { "id": "c", "label": "1939" },
+        { "id": "d", "label": "1950" }
+      ],
+      "correct": "a",
+      "explanation": "The war ended in 1945 after the surrender of Germany and then Japan.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-19",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Who was the first president of the United States?",
+      "options": [
+        { "id": "a", "label": "George Washington" },
+        { "id": "b", "label": "Abraham Lincoln" },
+        { "id": "c", "label": "Thomas Jefferson" },
+        { "id": "d", "label": "John Adams" }
+      ],
+      "correct": "a",
+      "explanation": "George Washington served as president from 1789 to 1797.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-20",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which famous ship sank on its first voyage in 1912?",
+      "options": [
+        { "id": "a", "label": "Titanic" },
+        { "id": "b", "label": "Mayflower" },
+        { "id": "c", "label": "Victoria" },
+        { "id": "d", "label": "Santa Maria" }
+      ],
+      "correct": "a",
+      "explanation": "The Titanic hit an iceberg in the North Atlantic Ocean.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-17",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which ancient wonder was a giant lighthouse in Alexandria?",
+      "options": [
+        { "id": "a", "label": "The Pharos" },
+        { "id": "b", "label": "The Hanging Gardens" },
+        { "id": "c", "label": "The Colossus" },
+        { "id": "d", "label": "The Mausoleum" }
+      ],
+      "correct": "a",
+      "explanation": "The Pharos of Alexandria guided ships into the harbour in ancient Egypt.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-18",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Julius Caesar was a famous leader of which ancient state?",
+      "options": [
+        { "id": "a", "label": "Rome" },
+        { "id": "b", "label": "Greece" },
+        { "id": "c", "label": "Persia" },
+        { "id": "d", "label": "The Ottoman Empire" }
+      ],
+      "correct": "a",
+      "explanation": "Caesar led Roman armies and became dictator of Rome before he was killed in 44 BC.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-19",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "In which year did the Berlin Wall fall?",
+      "options": [
+        { "id": "a", "label": "1989" },
+        { "id": "b", "label": "1961" },
+        { "id": "c", "label": "1991" },
+        { "id": "d", "label": "1975" }
+      ],
+      "correct": "a",
+      "explanation": "The wall that divided Berlin opened on 9 November 1989.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-20",
+      "category": "History",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Who painted the Mona Lisa?",
+      "options": [
+        { "id": "a", "label": "Leonardo da Vinci" },
+        { "id": "b", "label": "Michelangelo" },
+        { "id": "c", "label": "Raphael" },
+        { "id": "d", "label": "Vincent van Gogh" }
+      ],
+      "correct": "a",
+      "explanation": "Leonardo painted it in the early 1500s. It hangs in the Louvre in Paris.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}

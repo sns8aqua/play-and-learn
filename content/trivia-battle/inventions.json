@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "bank": "trivia-battle",
+  "items": [
+    {
+      "id": "trivia-easy-25",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which invention has two wheels, pedals and a chain?",
+      "options": [
+        { "id": "a", "label": "Bicycle" },
+        { "id": "b", "label": "Car" },
+        { "id": "c", "label": "Train" },
+        { "id": "d", "label": "Skateboard" }
+      ],
+      "correct": "a",
+      "explanation": "Pedalling turns a chain that spins the back wheel of a bicycle.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-26",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "A telescope helps you see things that are...",
+      "options": [
+        { "id": "a", "label": "Far away" },
+        { "id": "b", "label": "Very tiny" },
+        { "id": "c", "label": "Underground" },
+        { "id": "d", "label": "Behind you" }
+      ],
+      "correct": "a",
+      "explanation": "Telescopes make faraway things, like the Moon and stars, look bigger and closer.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-27",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which invention do you wear on your wrist to tell the time?",
+      "options": [
+        { "id": "a", "label": "A watch" },
+        { "id": "b", "label": "A compass" },
+        { "id": "c", "label": "A thermometer" },
+        { "id": "d", "label": "A calendar" }
+      ],
+      "correct": "a",
+      "explanation": "Wristwatches show the time so you can check it at a glance.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-28",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which invention did the Wright brothers fly in 1903?",
+      "options": [
+        { "id": "a", "label": "An aeroplane" },
+        { "id": "b", "label": "A submarine" },
+        { "id": "c", "label": "A telephone" },
+        { "id": "d", "label": "A television" }
+      ],
+      "correct": "a",
+      "explanation": "Orville and Wilbur Wright made the first powered, controlled aeroplane flight.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-25",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Who is credited with inventing the first practical telephone?",
+      "options": [
+        { "id": "a", "label": "Alexander Graham Bell" },
+        { "id": "b", "label": "Thomas Edison" },
+        { "id": "c", "label": "Nikola Tesla" },
+        { "id": "d", "label": "Samuel Morse" }
+      ],
+      "correct": "a",
+      "explanation": "Bell was awarded the first telephone patent in 1876.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-26",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which invention by Johannes Gutenberg changed how books were made?",
+      "options": [
+        { "id": "a", "label": "The printing press" },
+        { "id": "b", "label": "The steam engine" },
+        { "id": "c", "label": "The telescope" },
+        { "id": "d", "label": "The compass" }
+      ],
+      "correct": "a",
+      "explanation": "Gutenberg's press in the 1400s let books be printed quickly instead of copied by hand.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-27",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which invention helps travellers find direction using the Earth's magnetism?",
+      "options": [
+        { "id": "a", "label": "Compass" },
+        { "id": "b", "label": "Barometer" },
+        { "id": "c", "label": "Microscope" },
+        { "id": "d", "label": "Stopwatch" }
+      ],
+      "correct": "a",
+      "explanation": "A compass needle lines up with the Earth's magnetic field and points north.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-28",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Who invented the World Wide Web?",
+      "options": [
+        { "id": "a", "label": "Tim Berners-Lee" },
+        { "id": "b", "label": "Bill Gates" },
+        { "id": "c", "label": "Steve Jobs" },
+        { "id": "d", "label": "Alan Turing" }
+      ],
+      "correct": "a",
+      "explanation": "Tim Berners-Lee proposed the web in 1989 while working at CERN.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-25",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Who discovered penicillin in 1928?",
+      "options": [
+        { "id": "a", "label": "Alexander Fleming" },
+        { "id": "b", "label": "Louis Pasteur" },
+        { "id": "c", "label": "Marie Curie" },
+        { "id": "d", "label": "Edward Jenner" }
+      ],
+      "correct": "a",
+      "explanation": "Fleming noticed that a mould killed bacteria, leading to the first antibiotic.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-26",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which vehicle did Karl Benz patent in 1886?",
+      "options": [
+        { "id": "a", "label": "A motor car" },
+        { "id": "b", "label": "An aeroplane" },
+        { "id": "c", "label": "A typewriter" },
+        { "id": "d", "label": "A bicycle" }
+      ],
+      "correct": "a",
+      "explanation": "The Benz Patent-Motorwagen is considered one of the first practical cars.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-27",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which machine did James Watt greatly improve?",
+      "options": [
+        { "id": "a", "label": "The steam engine" },
+        { "id": "b", "label": "The printing press" },
+        { "id": "c", "label": "The telegraph" },
+        { "id": "d", "label": "The loom" }
+      ],
+      "correct": "a",
+      "explanation": "Watt's improvements helped power factories and trains.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-28",
+      "category": "Inventions",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What was the first artificial satellite to orbit the Earth?",
+      "options": [
+        { "id": "a", "label": "Sputnik 1" },
+        { "id": "b", "label": "Explorer 1" },
+        { "id": "c", "label": "Apollo 11" },
+        { "id": "d", "label": "Vostok 1" }
+      ],
+      "correct": "a",
+      "explanation": "The Soviet Union launched Sputnik 1 in 1957.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}

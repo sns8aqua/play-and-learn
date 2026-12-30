@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "bank": "trivia-battle",
+  "items": [
+    {
+      "id": "trivia-easy-09",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which planet do we live on?",
+      "options": [
+        { "id": "a", "label": "Earth" },
+        { "id": "b", "label": "Mars" },
+        { "id": "c", "label": "Venus" },
+        { "id": "d", "label": "Jupiter" }
+      ],
+      "correct": "a",
+      "explanation": "Earth is the third planet from the Sun.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-10",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is the star at the centre of our solar system called?",
+      "options": [
+        { "id": "a", "label": "The Sun" },
+        { "id": "b", "label": "The Moon" },
+        { "id": "c", "label": "Polaris" },
+        { "id": "d", "label": "Mars" }
+      ],
+      "correct": "a",
+      "explanation": "The Sun gives the planets light and warmth.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-11",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which planet is known as the Red Planet?",
+      "options": [
+        { "id": "a", "label": "Mars" },
+        { "id": "b", "label": "Venus" },
+        { "id": "c", "label": "Jupiter" },
+        { "id": "d", "label": "Mercury" }
+      ],
+      "correct": "a",
+      "explanation": "Iron-rich dust on its surface gives Mars its reddish colour.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-12",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which natural object travels around the Earth?",
+      "options": [
+        { "id": "a", "label": "The Moon" },
+        { "id": "b", "label": "The Sun" },
+        { "id": "c", "label": "Mars" },
+        { "id": "d", "label": "Saturn" }
+      ],
+      "correct": "a",
+      "explanation": "The Moon orbits the Earth about once a month.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-09",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which is the largest planet in our solar system?",
+      "options": [
+        { "id": "a", "label": "Jupiter" },
+        { "id": "b", "label": "Saturn" },
+        { "id": "c", "label": "Neptune" },
+        { "id": "d", "label": "Earth" }
+      ],
+      "correct": "a",
+      "explanation": "Jupiter is so big that more than 1,000 Earths could fit inside it.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-10",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is the name of the galaxy that contains our solar system?",
+      "options": [
+        { "id": "a", "label": "The Milky Way" },
+        { "id": "b", "label": "Andromeda" },
+        { "id": "c", "label": "Whirlpool" },
+        { "id": "d", "label": "Sombrero" }
+      ],
+      "correct": "a",
+      "explanation": "Our solar system sits in one of the spiral arms of the Milky Way.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-11",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Who was the first person to walk on the Moon?",
+      "options": [
+        { "id": "a", "label": "Neil Armstrong" },
+        { "id": "b", "label": "Buzz Aldrin" },
+        { "id": "c", "label": "Yuri Gagarin" },
+        { "id": "d", "label": "John Glenn" }
+      ],
+      "correct": "a",
+      "explanation": "Neil Armstrong stepped onto the Moon on 20 July 1969 during Apollo 11.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-12",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which planet is best known for its bright rings?",
+      "options": [
+        { "id": "a", "label": "Saturn" },
+        { "id": "b", "label": "Mars" },
+        { "id": "c", "label": "Venus" },
+        { "id": "d", "label": "Mercury" }
+      ],
+      "correct": "a",
+      "explanation": "Saturn's rings are made of billions of pieces of ice and rock.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-09",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which planet has the shortest year?",
+      "options": [
+        { "id": "a", "label": "Mercury" },
+        { "id": "b", "label": "Venus" },
+        { "id": "c", "label": "Mars" },
+        { "id": "d", "label": "Earth" }
+      ],
+      "correct": "a",
+      "explanation": "Mercury is closest to the Sun and goes around it in only 88 Earth days.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-10",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What is the name of Saturn's largest moon?",
+      "options": [
+        { "id": "a", "label": "Titan" },
+        { "id": "b", "label": "Europa" },
+        { "id": "c", "label": "Ganymede" },
+        { "id": "d", "label": "Io" }
+      ],
+      "correct": "a",
+      "explanation": "Titan is bigger than the planet Mercury and has a thick atmosphere.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-11",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which planet spins tilted over on its side?",
+      "options": [
+        { "id": "a", "label": "Uranus" },
+        { "id": "b", "label": "Neptune" },
+        { "id": "c", "label": "Saturn" },
+        { "id": "d", "label": "Mars" }
+      ],
+      "correct": "a",
+      "explanation": "Uranus is tilted by about 98 degrees, so it seems to roll around the Sun.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-12",
+      "category": "Space",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "About how long does sunlight take to reach the Earth?",
+      "options": [
+        { "id": "a", "label": "About 8 minutes" },
+        { "id": "b", "label": "About 8 seconds" },
+        { "id": "c", "label": "About 8 hours" },
+        { "id": "d", "label": "About 8 days" }
+      ],
+      "correct": "a",
+      "explanation": "Light travels so fast that it covers the 150 million kilometres in around eight minutes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}

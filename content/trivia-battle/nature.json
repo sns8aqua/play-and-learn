@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "bank": "trivia-battle",
+  "items": [
+    {
+      "id": "trivia-easy-13",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What colour are most healthy leaves in summer?",
+      "options": [
+        { "id": "a", "label": "Green" },
+        { "id": "b", "label": "Blue" },
+        { "id": "c", "label": "Purple" },
+        { "id": "d", "label": "Pink" }
+      ],
+      "correct": "a",
+      "explanation": "Leaves are green because of chlorophyll, which helps plants make food from sunlight.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-14",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What do bees make?",
+      "options": [
+        { "id": "a", "label": "Honey" },
+        { "id": "b", "label": "Milk" },
+        { "id": "c", "label": "Butter" },
+        { "id": "d", "label": "Jam" }
+      ],
+      "correct": "a",
+      "explanation": "Bees turn the nectar from flowers into honey.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-15",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which part of a plant usually grows underground and takes in water?",
+      "options": [
+        { "id": "a", "label": "Roots" },
+        { "id": "b", "label": "Leaves" },
+        { "id": "c", "label": "Petals" },
+        { "id": "d", "label": "Fruit" }
+      ],
+      "correct": "a",
+      "explanation": "Roots hold a plant in the soil and soak up water and minerals.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-16",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "A rainbow appears when sunlight shines through what?",
+      "options": [
+        { "id": "a", "label": "Raindrops" },
+        { "id": "b", "label": "Snowflakes" },
+        { "id": "c", "label": "Dust" },
+        { "id": "d", "label": "Wind" }
+      ],
+      "correct": "a",
+      "explanation": "Raindrops bend and split sunlight into its colours.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-13",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is the largest ocean on Earth?",
+      "options": [
+        { "id": "a", "label": "Pacific Ocean" },
+        { "id": "b", "label": "Atlantic Ocean" },
+        { "id": "c", "label": "Indian Ocean" },
+        { "id": "d", "label": "Arctic Ocean" }
+      ],
+      "correct": "a",
+      "explanation": "The Pacific covers about a third of the Earth's surface.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-14",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which is the largest hot desert in the world?",
+      "options": [
+        { "id": "a", "label": "Sahara" },
+        { "id": "b", "label": "Gobi" },
+        { "id": "c", "label": "Kalahari" },
+        { "id": "d", "label": "Arabian" }
+      ],
+      "correct": "a",
+      "explanation": "The Sahara, in northern Africa, is about as big as the United States.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-15",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is the process plants use to make food from sunlight called?",
+      "options": [
+        { "id": "a", "label": "Photosynthesis" },
+        { "id": "b", "label": "Evaporation" },
+        { "id": "c", "label": "Digestion" },
+        { "id": "d", "label": "Pollination" }
+      ],
+      "correct": "a",
+      "explanation": "Plants turn sunlight, water and carbon dioxide into sugar and oxygen.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-16",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What type of rock forms from cooled lava or magma?",
+      "options": [
+        { "id": "a", "label": "Igneous" },
+        { "id": "b", "label": "Sedimentary" },
+        { "id": "c", "label": "Metamorphic" },
+        { "id": "d", "label": "Fossil" }
+      ],
+      "correct": "a",
+      "explanation": "Igneous rocks, such as basalt and granite, form when hot melted rock cools and hardens.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-13",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which type of tree grows the tallest?",
+      "options": [
+        { "id": "a", "label": "Coast redwood" },
+        { "id": "b", "label": "Oak" },
+        { "id": "c", "label": "Baobab" },
+        { "id": "d", "label": "Pine" }
+      ],
+      "correct": "a",
+      "explanation": "Coast redwoods in California can grow taller than 100 metres.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-14",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which is the largest tropical rainforest in the world?",
+      "options": [
+        { "id": "a", "label": "The Amazon" },
+        { "id": "b", "label": "The Congo" },
+        { "id": "c", "label": "The Daintree" },
+        { "id": "d", "label": "Borneo" }
+      ],
+      "correct": "a",
+      "explanation": "The Amazon rainforest covers much of northern South America.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-15",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which layer of the Earth lies between the crust and the core?",
+      "options": [
+        { "id": "a", "label": "Mantle" },
+        { "id": "b", "label": "Troposphere" },
+        { "id": "c", "label": "Biosphere" },
+        { "id": "d", "label": "Lava" }
+      ],
+      "correct": "a",
+      "explanation": "The mantle is a thick layer of hot, slowly moving rock.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-16",
+      "category": "Nature",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What do we call a scientist who studies rocks and the Earth's structure?",
+      "options": [
+        { "id": "a", "label": "Geologist" },
+        { "id": "b", "label": "Biologist" },
+        { "id": "c", "label": "Botanist" },
+        { "id": "d", "label": "Zoologist" }
+      ],
+      "correct": "a",
+      "explanation": "Geologists study rocks, minerals, volcanoes and earthquakes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}

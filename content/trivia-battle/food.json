@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "bank": "trivia-battle",
+  "items": [
+    {
+      "id": "trivia-easy-29",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which fruit is yellow and curved?",
+      "options": [
+        { "id": "a", "label": "Banana" },
+        { "id": "b", "label": "Cherry" },
+        { "id": "c", "label": "Grape" },
+        { "id": "d", "label": "Plum" }
+      ],
+      "correct": "a",
+      "explanation": "Bananas grow in bunches and turn yellow when they are ripe.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-30",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Bread is mostly made from flour that comes from which plant?",
+      "options": [
+        { "id": "a", "label": "Wheat" },
+        { "id": "b", "label": "Carrots" },
+        { "id": "c", "label": "Apples" },
+        { "id": "d", "label": "Peas" }
+      ],
+      "correct": "a",
+      "explanation": "Wheat grains are ground into flour, which is baked into bread.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-31",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which of these foods comes from cows?",
+      "options": [
+        { "id": "a", "label": "Milk" },
+        { "id": "b", "label": "Honey" },
+        { "id": "c", "label": "Eggs" },
+        { "id": "d", "label": "Maple syrup" }
+      ],
+      "correct": "a",
+      "explanation": "Cows give milk, which is used to make cheese, butter and yoghurt.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-32",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which of these is a vegetable?",
+      "options": [
+        { "id": "a", "label": "Carrot" },
+        { "id": "b", "label": "Apple" },
+        { "id": "c", "label": "Banana" },
+        { "id": "d", "label": "Grape" }
+      ],
+      "correct": "a",
+      "explanation": "A carrot is a root vegetable that grows underground.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-29",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which country did pizza originally come from?",
+      "options": [
+        { "id": "a", "label": "Italy" },
+        { "id": "b", "label": "France" },
+        { "id": "c", "label": "Greece" },
+        { "id": "d", "label": "The United States" }
+      ],
+      "correct": "a",
+      "explanation": "Modern pizza began in Naples, Italy.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-30",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is the main ingredient of guacamole?",
+      "options": [
+        { "id": "a", "label": "Avocado" },
+        { "id": "b", "label": "Tomato" },
+        { "id": "c", "label": "Pea" },
+        { "id": "d", "label": "Lime" }
+      ],
+      "correct": "a",
+      "explanation": "Guacamole is made by mashing ripe avocados.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-31",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which very expensive spice comes from the crocus flower?",
+      "options": [
+        { "id": "a", "label": "Saffron" },
+        { "id": "b", "label": "Paprika" },
+        { "id": "c", "label": "Cinnamon" },
+        { "id": "d", "label": "Ginger" }
+      ],
+      "correct": "a",
+      "explanation": "Each crocus has only three threads of saffron, picked by hand.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-32",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Sushi is a traditional food from which country?",
+      "options": [
+        { "id": "a", "label": "Japan" },
+        { "id": "b", "label": "China" },
+        { "id": "c", "label": "Thailand" },
+        { "id": "d", "label": "Mexico" }
+      ],
+      "correct": "a",
+      "explanation": "Sushi is a Japanese dish made with vinegared rice.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-29",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which vitamin are citrus fruits such as oranges famous for?",
+      "options": [
+        { "id": "a", "label": "Vitamin C" },
+        { "id": "b", "label": "Vitamin A" },
+        { "id": "c", "label": "Vitamin D" },
+        { "id": "d", "label": "Vitamin K" }
+      ],
+      "correct": "a",
+      "explanation": "Citrus fruits are rich in vitamin C, which helps keep the body healthy.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-30",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What is tofu made from?",
+      "options": [
+        { "id": "a", "label": "Soybeans" },
+        { "id": "b", "label": "Rice" },
+        { "id": "c", "label": "Wheat" },
+        { "id": "d", "label": "Chickpeas" }
+      ],
+      "correct": "a",
+      "explanation": "Tofu is made by pressing curdled soy milk into blocks.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-31",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which nut is used to make marzipan?",
+      "options": [
+        { "id": "a", "label": "Almond" },
+        { "id": "b", "label": "Walnut" },
+        { "id": "c", "label": "Cashew" },
+        { "id": "d", "label": "Peanut" }
+      ],
+      "correct": "a",
+      "explanation": "Marzipan is a sweet paste of ground almonds and sugar.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-32",
+      "category": "Food",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Kimchi is a traditional dish from which country?",
+      "options": [
+        { "id": "a", "label": "Korea" },
+        { "id": "b", "label": "Japan" },
+        { "id": "c", "label": "China" },
+        { "id": "d", "label": "Vietnam" }
+      ],
+      "correct": "a",
+      "explanation": "Kimchi is spicy fermented vegetables, often cabbage, and is a Korean staple.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}

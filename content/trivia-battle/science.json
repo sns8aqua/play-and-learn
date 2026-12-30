@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "bank": "trivia-battle",
+  "items": [
+    {
+      "id": "trivia-easy-05",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which gas do people need to breathe in to stay alive?",
+      "options": [
+        { "id": "a", "label": "Oxygen" },
+        { "id": "b", "label": "Helium" },
+        { "id": "c", "label": "Hydrogen" },
+        { "id": "d", "label": "Steam" }
+      ],
+      "correct": "a",
+      "explanation": "Our bodies use the oxygen in the air to release energy from food.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-06",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is frozen water called?",
+      "options": [
+        { "id": "a", "label": "Ice" },
+        { "id": "b", "label": "Steam" },
+        { "id": "c", "label": "Cloud" },
+        { "id": "d", "label": "Rain" }
+      ],
+      "correct": "a",
+      "explanation": "Water turns into solid ice when it gets cold enough, at 0 degrees Celsius.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-07",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which body part do you mainly use for hearing?",
+      "options": [
+        { "id": "a", "label": "Ears" },
+        { "id": "b", "label": "Eyes" },
+        { "id": "c", "label": "Nose" },
+        { "id": "d", "label": "Tongue" }
+      ],
+      "correct": "a",
+      "explanation": "Sound waves travel into the ears, which turn them into signals for the brain.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-08",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which force pulls things down towards the ground?",
+      "options": [
+        { "id": "a", "label": "Gravity" },
+        { "id": "b", "label": "Wind" },
+        { "id": "c", "label": "Sound" },
+        { "id": "d", "label": "Light" }
+      ],
+      "correct": "a",
+      "explanation": "Gravity pulls objects towards the centre of the Earth, which is why things fall.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-05",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is the chemical formula for water?",
+      "options": [
+        { "id": "a", "label": "H2O" },
+        { "id": "b", "label": "CO2" },
+        { "id": "c", "label": "O2" },
+        { "id": "d", "label": "NaCl" }
+      ],
+      "correct": "a",
+      "explanation": "Each water molecule has two hydrogen atoms (H) and one oxygen atom (O).",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-06",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is the hardest natural substance?",
+      "options": [
+        { "id": "a", "label": "Diamond" },
+        { "id": "b", "label": "Gold" },
+        { "id": "c", "label": "Iron" },
+        { "id": "d", "label": "Quartz" }
+      ],
+      "correct": "a",
+      "explanation": "Diamond is made of carbon and is the hardest natural material.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-07",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "How many bones does an adult human have?",
+      "options": [
+        { "id": "a", "label": "206" },
+        { "id": "b", "label": "150" },
+        { "id": "c", "label": "300" },
+        { "id": "d", "label": "106" }
+      ],
+      "correct": "a",
+      "explanation": "Babies are born with about 300 bones, and many join together as they grow.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-08",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "At what temperature does water boil at sea level, in degrees Celsius?",
+      "options": [
+        { "id": "a", "label": "100" },
+        { "id": "b", "label": "90" },
+        { "id": "c", "label": "212" },
+        { "id": "d", "label": "50" }
+      ],
+      "correct": "a",
+      "explanation": "Water boils at 100 degrees Celsius, which is 212 degrees Fahrenheit.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-05",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What is the chemical symbol for gold?",
+      "options": [
+        { "id": "a", "label": "Au" },
+        { "id": "b", "label": "Ag" },
+        { "id": "c", "label": "Go" },
+        { "id": "d", "label": "Gd" }
+      ],
+      "correct": "a",
+      "explanation": "Au comes from \"aurum\", the Latin word for gold.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-06",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which gas makes up most of the Earth's atmosphere?",
+      "options": [
+        { "id": "a", "label": "Nitrogen" },
+        { "id": "b", "label": "Oxygen" },
+        { "id": "c", "label": "Carbon dioxide" },
+        { "id": "d", "label": "Argon" }
+      ],
+      "correct": "a",
+      "explanation": "About 78% of the air is nitrogen and about 21% is oxygen.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-07",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which part of a cell is often called its powerhouse?",
+      "options": [
+        { "id": "a", "label": "Mitochondria" },
+        { "id": "b", "label": "Nucleus" },
+        { "id": "c", "label": "Ribosome" },
+        { "id": "d", "label": "Cell wall" }
+      ],
+      "correct": "a",
+      "explanation": "Mitochondria release energy from food for the cell to use.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-08",
+      "category": "Science",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which tiny particles have a negative electric charge?",
+      "options": [
+        { "id": "a", "label": "Electrons" },
+        { "id": "b", "label": "Protons" },
+        { "id": "c", "label": "Neutrons" },
+        { "id": "d", "label": "Photons" }
+      ],
+      "correct": "a",
+      "explanation": "Electrons orbit the nucleus of an atom and carry a negative charge.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}

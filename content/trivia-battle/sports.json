@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "bank": "trivia-battle",
+  "items": [
+    {
+      "id": "trivia-easy-21",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "How many players does one football (soccer) team have on the pitch?",
+      "options": [
+        { "id": "a", "label": "11" },
+        { "id": "b", "label": "9" },
+        { "id": "c", "label": "7" },
+        { "id": "d", "label": "15" }
+      ],
+      "correct": "a",
+      "explanation": "Each team plays with eleven players, including the goalkeeper.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-22",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "In which sport do players hit a ball over a net with a racket at Wimbledon?",
+      "options": [
+        { "id": "a", "label": "Tennis" },
+        { "id": "b", "label": "Golf" },
+        { "id": "c", "label": "Rugby" },
+        { "id": "d", "label": "Boxing" }
+      ],
+      "correct": "a",
+      "explanation": "Wimbledon is a famous tennis tournament held in London.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-23",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What do basketball players try to throw the ball through?",
+      "options": [
+        { "id": "a", "label": "A hoop" },
+        { "id": "b", "label": "A goal post" },
+        { "id": "c", "label": "A bowl" },
+        { "id": "d", "label": "A hole" }
+      ],
+      "correct": "a",
+      "explanation": "The hoop is ten feet (about three metres) above the floor.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-24",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "How many rings are on the Olympic flag?",
+      "options": [
+        { "id": "a", "label": "5" },
+        { "id": "b", "label": "4" },
+        { "id": "c", "label": "6" },
+        { "id": "d", "label": "7" }
+      ],
+      "correct": "a",
+      "explanation": "The five rings stand for the five parts of the world joined by the Olympic Games.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-21",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "How often are the Summer Olympic Games normally held?",
+      "options": [
+        { "id": "a", "label": "Every 4 years" },
+        { "id": "b", "label": "Every year" },
+        { "id": "c", "label": "Every 2 years" },
+        { "id": "d", "label": "Every 10 years" }
+      ],
+      "correct": "a",
+      "explanation": "The modern Olympics take place every four years.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-22",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "In which sport would you score with a slam dunk?",
+      "options": [
+        { "id": "a", "label": "Basketball" },
+        { "id": "b", "label": "Volleyball" },
+        { "id": "c", "label": "Tennis" },
+        { "id": "d", "label": "Cricket" }
+      ],
+      "correct": "a",
+      "explanation": "A slam dunk is when a player jumps and pushes the ball down through the hoop.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-23",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "How many players from one team are on a basketball court at a time?",
+      "options": [
+        { "id": "a", "label": "5" },
+        { "id": "b", "label": "6" },
+        { "id": "c", "label": "7" },
+        { "id": "d", "label": "11" }
+      ],
+      "correct": "a",
+      "explanation": "Each basketball team has five players on court.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-24",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which country hosted the 2016 Summer Olympics in Rio de Janeiro?",
+      "options": [
+        { "id": "a", "label": "Brazil" },
+        { "id": "b", "label": "Argentina" },
+        { "id": "c", "label": "Portugal" },
+        { "id": "d", "label": "Spain" }
+      ],
+      "correct": "a",
+      "explanation": "The 2016 Games were the first Olympics held in South America.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-21",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "How many players from one team are in the field in baseball?",
+      "options": [
+        { "id": "a", "label": "9" },
+        { "id": "b", "label": "11" },
+        { "id": "c", "label": "10" },
+        { "id": "d", "label": "8" }
+      ],
+      "correct": "a",
+      "explanation": "A baseball team fields nine players, including the pitcher and catcher.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-22",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "In which sport is the Tour de France held?",
+      "options": [
+        { "id": "a", "label": "Cycling" },
+        { "id": "b", "label": "Running" },
+        { "id": "c", "label": "Rowing" },
+        { "id": "d", "label": "Motor racing" }
+      ],
+      "correct": "a",
+      "explanation": "Cyclists race across France for about three weeks every July.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-23",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "How long is a full marathon?",
+      "options": [
+        { "id": "a", "label": "42.195 km" },
+        { "id": "b", "label": "21 km" },
+        { "id": "c", "label": "10 km" },
+        { "id": "d", "label": "50 km" }
+      ],
+      "correct": "a",
+      "explanation": "A marathon is 42.195 kilometres, or 26.2 miles.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-24",
+      "category": "Sports",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "How many holes are played in a full round of golf?",
+      "options": [
+        { "id": "a", "label": "18" },
+        { "id": "b", "label": "9" },
+        { "id": "c", "label": "12" },
+        { "id": "d", "label": "24" }
+      ],
+      "correct": "a",
+      "explanation": "A standard golf course has 18 holes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "bank": "trivia-battle",
+  "items": [
+    {
+      "id": "trivia-easy-01",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which animal is known as the \"King of the Jungle\"?",
+      "options": [
+        { "id": "a", "label": "Lion" },
+        { "id": "b", "label": "Tiger" },
+        { "id": "c", "label": "Bear" },
+        { "id": "d", "label": "Wolf" }
+      ],
+      "correct": "a",
+      "explanation": "Lions are called kings of the jungle, although they really live on grasslands.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-02",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "Which is the tallest animal in the world?",
+      "options": [
+        { "id": "a", "label": "Giraffe" },
+        { "id": "b", "label": "Elephant" },
+        { "id": "c", "label": "Horse" },
+        { "id": "d", "label": "Camel" }
+      ],
+      "correct": "a",
+      "explanation": "A giraffe can be about five metres tall, thanks to its very long neck.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-03",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does a baby frog start life as?",
+      "options": [
+        { "id": "a", "label": "A tadpole" },
+        { "id": "b", "label": "A caterpillar" },
+        { "id": "c", "label": "A chick" },
+        { "id": "d", "label": "A cub" }
+      ],
+      "correct": "a",
+      "explanation": "Frogs hatch from eggs as tadpoles, which swim with tails and later grow legs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-easy-04",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "How many legs does a spider have?",
+      "options": [
+        { "id": "a", "label": "8" },
+        { "id": "b", "label": "6" },
+        { "id": "c", "label": "4" },
+        { "id": "d", "label": "10" }
+      ],
+      "correct": "a",
+      "explanation": "Spiders are arachnids and have eight legs. Insects have six.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-01",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which is the largest animal on Earth?",
+      "options": [
+        { "id": "a", "label": "Blue whale" },
+        { "id": "b", "label": "African elephant" },
+        { "id": "c", "label": "Giraffe" },
+        { "id": "d", "label": "Great white shark" }
+      ],
+      "correct": "a",
+      "explanation": "The blue whale is the biggest animal known to have ever lived.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-02",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is a group of lions called?",
+      "options": [
+        { "id": "a", "label": "A pride" },
+        { "id": "b", "label": "A pack" },
+        { "id": "c", "label": "A herd" },
+        { "id": "d", "label": "A flock" }
+      ],
+      "correct": "a",
+      "explanation": "Lions live and hunt together in family groups called prides.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-03",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which of these birds cannot fly?",
+      "options": [
+        { "id": "a", "label": "Ostrich" },
+        { "id": "b", "label": "Eagle" },
+        { "id": "c", "label": "Parrot" },
+        { "id": "d", "label": "Owl" }
+      ],
+      "correct": "a",
+      "explanation": "Ostriches are too big and heavy to fly, but they can run very fast.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-medium-04",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "Which mammal can truly fly?",
+      "options": [
+        { "id": "a", "label": "Bat" },
+        { "id": "b", "label": "Flying squirrel" },
+        { "id": "c", "label": "Sugar glider" },
+        { "id": "d", "label": "Penguin" }
+      ],
+      "correct": "a",
+      "explanation": "Bats are the only mammals with wings that let them fly. Flying squirrels only glide.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-01",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "How many hearts does an octopus have?",
+      "options": [
+        { "id": "a", "label": "3" },
+        { "id": "b", "label": "1" },
+        { "id": "c", "label": "2" },
+        { "id": "d", "label": "8" }
+      ],
+      "correct": "a",
+      "explanation": "An octopus has two hearts for its gills and one for the rest of its body.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-02",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "What kind of animal is a Komodo dragon?",
+      "options": [
+        { "id": "a", "label": "A lizard" },
+        { "id": "b", "label": "A snake" },
+        { "id": "c", "label": "A crocodile" },
+        { "id": "d", "label": "A dinosaur" }
+      ],
+      "correct": "a",
+      "explanation": "The Komodo dragon is the largest living lizard.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-03",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which is the largest living bird?",
+      "options": [
+        { "id": "a", "label": "Ostrich" },
+        { "id": "b", "label": "Emu" },
+        { "id": "c", "label": "Albatross" },
+        { "id": "d", "label": "Condor" }
+      ],
+      "correct": "a",
+      "explanation": "Ostriches can grow taller than two metres.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "trivia-hard-04",
+      "category": "Animals",
+      "type": "mcq",
+      "difficulty": "hard",
+      "prompt": "Which group of animals do whales belong to?",
+      "options": [
+        { "id": "a", "label": "Mammals" },
+        { "id": "b", "label": "Fish" },
+        { "id": "c", "label": "Reptiles" },
+        { "id": "d", "label": "Amphibians" }
+      ],
+      "correct": "a",
+      "explanation": "Whales breathe air, are warm-blooded and feed their babies milk, so they are mammals.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}
