@@ -1,0 +1,92 @@
+import type { ReactNode } from 'react';
+import { Lightbulb } from 'lucide-react';
+import { Button } from '@/components/Button';
+import { isCorrect, pointsFor } from '@/core/questions/engine';
+import type { Question } from '@/core/questions/types';
+import { AnswerOption, type OptionState } from './AnswerOption';
+import { FeedbackPanel } from './FeedbackPanel';
+
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+interface Props {
+  question: Question;
+  playerName: string;
+  hintsUsed: number;
+  /** Chosen option id once answered; null while the question is open. */
+  answer: string | null;
+  nextLabel?: string;
+  /** Resolves `question.image` to something visible (e.g. a flag). */
+  renderImage?: (image: string) => ReactNode;
+  onAnswer: (optionId: string) => void;
+  onHint: () => void;
+  onNext: () => void;
+}
+
+/** Renders mcq / tf / picture / clue questions. Other types are not renderable yet. */
+export function QuestionCard({
+  question,
+  playerName,
+  hintsUsed,
+  answer,
+  nextLabel = 'Next',
+  renderImage,
+  onAnswer,
+  onHint,
+  onNext,
+}: Props) {
+  const answered = answer !== null;
+  const hints = question.hints ?? [];
+  const shownHints = hints.slice(0, hintsUsed);
+  const correctIds = Array.isArray(question.correct) ? question.correct : [question.correct];
+  const stateOf = (id: string): OptionState => {
+    if (!answered) return 'idle';
+    if (correctIds.includes(id)) return 'correct';
+    return id === answer ? 'wrong' : 'dimmed';
+  };
+  const ok = answered && isCorrect(question, answer);
+  return (
+    <article aria-label="Question" className="flex flex-col gap-4">
+      {question.image && renderImage && (
+        <div className="flex justify-center">{renderImage(question.image)}</div>
+      )}
+      <h2 className="text-2xl font-bold">{question.prompt}</h2>
+      {shownHints.length > 0 && (
+        <ul aria-label="Hints" className="flex flex-col gap-1 rounded-2xl bg-sky-50 p-3">
+          {shownHints.map((h) => (
+            <li key={h} className="flex items-center gap-2">
+              <Lightbulb aria-hidden size={18} /> {h}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div role="group" aria-label="Answers" className="grid gap-3 sm:grid-cols-2">
+        {question.options.map((o, i) => (
+          <AnswerOption
+            key={o.id}
+            letter={LETTERS[i] ?? '?'}
+            label={o.label}
+            state={stateOf(o.id)}
+            disabled={answered}
+            onSelect={() => onAnswer(o.id)}
+          />
+        ))}
+      </div>
+      {!answered && hints.length > hintsUsed && (
+        <Button variant="secondary" className="self-start" onClick={onHint}>
+          <Lightbulb aria-hidden /> Hint (−5 points)
+        </Button>
+      )}
+      {answered && (
+        <FeedbackPanel
+          correct={ok}
+          correctLabel={question.options.find((o) => correctIds.includes(o.id))?.label ?? ''}
+          explanation={question.explanation}
+          points={pointsFor(question, ok, hintsUsed)}
+          playerName={playerName}
+          nextLabel={nextLabel}
+          onNext={onNext}
+        />
+      )}
+    </article>
+  );
+}
