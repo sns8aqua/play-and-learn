@@ -25,7 +25,14 @@ export interface ItemMeta {
   recheckBy?: string;
 }
 
-export type BankKind = 'flag' | 'guess' | 'mcq' | 'tf' | 'odd';
+export type BankKind =
+  | 'flag'
+  | 'guess'
+  | 'mcq'
+  | 'tf'
+  | 'odd'
+  // Phase 9 kinds
+  | 'capital';
 
 export type Continent =
   | 'Europe'
@@ -101,7 +108,33 @@ export interface OddItem extends ItemMeta {
 export const ODD_MIN_ITEMS = 4;
 export const ODD_MAX_ITEMS = 6;
 
-export type ContentItem = FlagItem | GuessItem | McqItem | TfItem | OddItem;
+// ---------------------------------------------------------------- Phase 9 kinds
+
+/** Capital Cities: the capital of a country in the flag bank; the options (other capitals) are generated. */
+export interface CapitalItem extends ItemMeta {
+  /** `capital-<iso2>`. */
+  id: string;
+  /** ISO alpha-2 of a country in the flag bank (name and continent come from there). */
+  code: string;
+  capital: string;
+  difficulty: Difficulty;
+  /** Extra typed spellings (the capital itself always counts; "St."/"Saint" variants are added). */
+  acceptedAnswers: string[];
+  /** Read the country with "the" in the question ("the United States"). */
+  withThe?: boolean;
+  fact: string;
+}
+
+// ---------------------------------------------------------------- end of Phase 9 kinds
+
+export type ContentItem =
+  | FlagItem
+  | GuessItem
+  | McqItem
+  | TfItem
+  | OddItem
+  // Phase 9
+  | CapitalItem;
 
 export interface ContentFile<T extends ContentItem = ContentItem> {
   schema: number;
@@ -185,6 +218,12 @@ function checkFields(kind: BankKind, item: Rec, at: string, errors: string[]): v
     need('correct', isNonEmpty, 'an option id');
     need('explanation', isNonEmpty, 'a non-empty string');
     if (item.hints !== undefined) need('hints', isStrArray, 'an array of strings');
+  } else if (kind === 'capital') {
+    need('code', (v) => isStr(v) && /^[a-z]{2}$/.test(v), 'a lowercase ISO alpha-2 code');
+    need('capital', isNonEmpty, 'a non-empty string');
+    need('acceptedAnswers', (v) => isStrArray(v) && v.every(isNonEmpty), 'an array of non-empty strings');
+    if (item.withThe !== undefined) need('withThe', (v) => typeof v === 'boolean', 'true or false');
+    need('fact', isNonEmpty, 'a non-empty string');
   } else if (kind === 'odd') {
     need('category', isNonEmpty, 'a non-empty string');
     need(

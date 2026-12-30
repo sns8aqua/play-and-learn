@@ -19,7 +19,10 @@ describe('content check', () => {
     const r = checkContent(REAL, { today: TODAY });
     expect(r.errors).toEqual([]);
     expect(r.warnings.some((w) => /draft/.test(w))).toBe(true);
-    expect(r.stats.map((s) => s.total)).toEqual([114, 36, 108, 96, 90]);
+    expect(r.stats.slice(0, 5).map((s) => s.total)).toEqual([114, 36, 108, 96, 90]);
+    // Phase 9 banks
+    const total = (bank: string) => r.stats.find((s) => s.bank === bank)?.total;
+    expect(total('capital-cities')).toBe(108);
   });
 
   it('release mode fails on drafts, and passes once everything is reviewed', () => {

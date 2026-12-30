@@ -15,8 +15,12 @@ import {
 } from '../../src/games/content/schema.ts';
 import { parseCsv } from './csv.ts';
 
+/** Bank kinds that can be imported from a CSV (the Phase 9 kinds are edited as JSON only). */
+type ImportableKind = Extract<BankKind, 'mcq' | 'tf' | 'flag' | 'odd' | 'guess'>;
+const isImportable = (kind: BankKind): kind is ImportableKind => kind in CSV_LAYOUTS;
+
 /** Column layout per bank kind. `required` columns must be present and non-empty. */
-export const CSV_LAYOUTS: Record<BankKind, { required: string[]; optional: string[] }> = {
+export const CSV_LAYOUTS: Record<ImportableKind, { required: string[]; optional: string[] }> = {
   mcq: {
     required: ['category', 'difficulty', 'prompt', 'correct', 'wrong1', 'wrong2', 'wrong3', 'explanation'],
     optional: ['source', 'volatile', 'recheck_by'],
@@ -81,6 +85,7 @@ export function importCsv(
   const fail = (errors: string[]): ImportResult => ({ errors, changes: [], added: 0 });
   const config = bankConfig(bankId);
   if (!config) return fail([`unknown bank "${bankId}"`]);
+  if (!isImportable(config.kind)) return fail([`bank "${bankId}" cannot be imported from a CSV; edit its JSON`]);
   const layout = CSV_LAYOUTS[config.kind];
 
   const parsed = parseCsv(csv);

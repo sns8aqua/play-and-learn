@@ -170,19 +170,23 @@ export const GAMES: GameDefinition[] = [
   ),
 
   // Planned games (registry data only)
-  spec({
-    id: 'capital-cities',
-    name: 'Capital Cities',
-    category: 'geography',
-    icon: 'Landmark',
-    description: 'Match countries with their capitals.',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 10,
-    difficulty: 2,
-    playMode: 'turn',
-    usesEducationEngine: true,
-  }),
+  // Phase 9: playable
+  playable(
+    {
+      id: 'capital-cities',
+      name: 'Capital Cities',
+      category: 'geography',
+      icon: 'Landmark',
+      description: 'Match countries with their capitals.',
+      minPlayers: 1,
+      maxPlayers: 4,
+      estMinutes: 10,
+      difficulty: 2,
+      playMode: 'turn',
+      usesEducationEngine: true,
+    },
+    async () => (await import('./capital-cities')).capitalCitiesModule,
+  ),
   spec({
     id: 'map-explorer',
     name: 'Map Explorer',
