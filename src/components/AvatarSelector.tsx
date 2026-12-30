@@ -16,7 +16,7 @@ export function AvatarSelector({ value, onChange }: Props) {
           aria-checked={value === a}
           aria-label={`Avatar ${a}`}
           onClick={() => onChange(a)}
-          className={`flex min-h-touch items-center justify-center rounded-2xl text-2xl ${
+          className={`flex min-h-touch min-w-11 items-center justify-center rounded-2xl text-2xl ${
             value === a ? 'bg-brand-50 ring-4 ring-brand-600' : 'bg-white ring-1 ring-indigo-200'
           }`}
         >

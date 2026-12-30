@@ -117,6 +117,7 @@ export function PlayerSetup({ game, starting = false, error, onStart, onCancel }
           <label className="flex min-h-touch items-center gap-3">
             <input
               type="radio"
+              className="h-6 w-6 shrink-0 accent-brand-600"
               name="mode"
               checked={mode === 'individual'}
               onChange={() => setMode('individual')}
@@ -126,6 +127,7 @@ export function PlayerSetup({ game, starting = false, error, onStart, onCancel }
           <label className="flex min-h-touch items-center gap-3">
             <input
               type="radio"
+              className="h-6 w-6 shrink-0 accent-brand-600"
               name="mode"
               checked={mode === 'shared'}
               onChange={() => setMode('shared')}

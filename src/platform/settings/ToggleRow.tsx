@@ -19,7 +19,7 @@ export function ToggleRow({ label, hint, checked, onChange }: Props) {
         role="switch"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-7 w-7 shrink-0 accent-brand-600"
+        className="h-8 w-8 shrink-0 accent-brand-600"
       />
     </label>
   );
