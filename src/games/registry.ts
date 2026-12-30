@@ -169,6 +169,24 @@ export const GAMES: GameDefinition[] = [
     async () => (await import('./odd-one-out')).oddOneOutModule,
   ),
 
+  playable(
+    {
+      id: 'connect-four',
+      name: 'Connect Four',
+      category: 'board',
+      icon: 'Hash',
+      description: 'Line up four discs to win. Play a friend or the computer.',
+      minPlayers: 2,
+      maxPlayers: 2,
+      estMinutes: 8,
+      difficulty: 2,
+      playMode: 'turn',
+      usesEducationEngine: false,
+      supportsBot: true,
+    },
+    async () => (await import('./connect-four')).connectFourModule,
+  ),
+
   // Planned games (registry data only)
   spec({
     id: 'capital-cities',
@@ -257,19 +275,6 @@ export const GAMES: GameDefinition[] = [
     minPlayers: 2,
     maxPlayers: 4,
     estMinutes: 25,
-    difficulty: 2,
-    playMode: 'turn',
-    usesEducationEngine: false,
-  }),
-  spec({
-    id: 'connect-four',
-    name: 'Connect Four',
-    category: 'board',
-    icon: 'Hash',
-    description: 'Line up four discs to win.',
-    minPlayers: 2,
-    maxPlayers: 2,
-    estMinutes: 8,
     difficulty: 2,
     playMode: 'turn',
     usesEducationEngine: false,
