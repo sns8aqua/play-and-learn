@@ -9,8 +9,9 @@ export function useReduceMotion(): boolean {
 }
 
 /** Spread onto a motion element: collapses transitions when motion is reduced. */
-export function useMotionProps(reduce = useReduceMotion()) {
+export function useMotionProps() {
+  const reduce = useReduceMotion();
   return reduce
     ? { transition: { duration: 0 } }
-    : { transition: { type: 'spring', stiffness: 300, damping: 24 } };
+    : { transition: { type: 'spring' as const, stiffness: 300, damping: 24 } };
 }
