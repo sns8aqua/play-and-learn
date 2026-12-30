@@ -1,6 +1,7 @@
 import { validateQuestions } from '@/core/questions/validate';
 import { BANK_CONFIGS, bankConfig, type BankConfig } from './banks';
 import { bankEntries, countriesFrom, type ContentEntry } from './build';
+import { checkPartyWords } from './partyRules';
 import { parseContentFile, type FlagItem, type LoadedFile, type ReviewStatus } from './schema';
 
 /** A JSON file as read from disk (or the bundler), before any checks. */
@@ -120,6 +121,14 @@ export function checkContent(files: readonly RawFile[], options: CheckOptions): 
     if (recheck.length) problem(`${config.id}: ${recheck.length} item(s) need a recheck: ${sample(recheck)}`);
     const overdue = ids((e) => e.recheckBy !== undefined && e.recheckBy < options.today);
     if (overdue.length) problem(`${config.id}: ${overdue.length} overdue recheckBy: ${sample(overdue)}`);
+  }
+
+  // Phase 14: prompt banks (party words) also get word rules: banned words, duplicates, coverage.
+  for (const { config, entries } of banks) {
+    if (config.kind !== 'prompt') continue;
+    for (const message of checkPartyWords(entries.map((e) => e.question))) {
+      errors.push(`${config.id}: ${message}`);
+    }
   }
 
   return { errors, warnings, banks, stats: banks.map((b) => statsFor(b.config.id, b.entries)) };

@@ -11,6 +11,7 @@ import {
   type ContentItem,
   type McqItem,
   type OddItem,
+  type PromptItem,
   type TfItem,
 } from '../../src/games/content/schema.ts';
 import { parseCsv } from './csv.ts';
@@ -36,6 +37,11 @@ export const CSV_LAYOUTS: Record<BankKind, { required: string[]; optional: strin
   guess: {
     required: ['code', 'difficulty', 'clue1', 'clue2', 'clue3', 'clue4'],
     optional: ['aliases', 'source', 'volatile', 'recheck_by'],
+  },
+  // Phase 14: party words (Charades and Pictionary).
+  prompt: {
+    required: ['category', 'difficulty', 'text'],
+    optional: ['source', 'volatile', 'recheck_by'],
   },
 };
 
@@ -112,6 +118,10 @@ export function importCsv(
   const setKey = (items: readonly string[]) => items.map(norm).sort().join('|');
   const usedSets = new Set(
     existingItems.flatMap((i) => ((i as OddItem).items ? [setKey((i as OddItem).items)] : [])),
+  );
+  // Phase 14: party words are unique by their (normalised) text.
+  const usedTexts = new Set(
+    existingItems.map((i) => norm((i as PromptItem).text ?? '')).filter(Boolean),
   );
   const flagCodes = new Set(
     existing
@@ -231,6 +241,26 @@ export function importCsv(
         explanation: cell('explanation'),
         ...meta,
       };
+    } else if (config.kind === 'prompt') {
+      // Phase 14: party words. Banned words and per-game coverage are checked after the import.
+      const text = cell('text');
+      const category = cell('category');
+      if (!['easy', 'medium', 'hard'].includes(difficulty)) {
+        errors.push(`${at}: difficulty must be easy, medium or hard`);
+        continue;
+      }
+      if (usedTexts.has(norm(text))) {
+        errors.push(`${at}: duplicate word "${text}"`);
+        continue;
+      }
+      usedTexts.add(norm(text));
+      item = {
+        id: nextId?.(difficulty) ?? '',
+        category,
+        difficulty: difficulty as PromptItem['difficulty'],
+        text,
+        ...meta,
+      };
     } else if (config.kind === 'flag') {
       const code = cell('code').toLowerCase();
       if (flagCodes.has(code)) {
@@ -302,8 +332,8 @@ export function importCsv(
   for (const { item } of added) {
     const dir = `content/${bankId}`;
     const fileName =
-      config.kind === 'mcq' || config.kind === 'odd'
-        ? `${slug((item as McqItem | OddItem).category)}.json` : (config.defaultFile ?? 'items.json');
+      config.kind === 'mcq' || config.kind === 'odd' || config.kind === 'prompt'
+        ? `${slug((item as McqItem | OddItem | PromptItem).category)}.json` : (config.defaultFile ?? 'items.json');
     const path = `${dir}/${fileName}`;
     const target = next.get(path) ?? { schema: CONTENT_SCHEMA_VERSION, bank: bankId, items: [] };
     target.items.push(item);

@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "bank": "party-words",
+  "items": [
+    {
+      "id": "party-medium-17",
+      "category": "Movies for kids",
+      "difficulty": "medium",
+      "text": "Cinderella",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-18",
+      "category": "Movies for kids",
+      "difficulty": "medium",
+      "text": "Peter Pan",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-19",
+      "category": "Movies for kids",
+      "difficulty": "medium",
+      "text": "Pinocchio",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-20",
+      "category": "Movies for kids",
+      "difficulty": "medium",
+      "text": "Snow White",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-21",
+      "category": "Movies for kids",
+      "difficulty": "medium",
+      "text": "The Jungle Book",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-22",
+      "category": "Movies for kids",
+      "difficulty": "medium",
+      "text": "The Little Mermaid",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-23",
+      "category": "Movies for kids",
+      "difficulty": "medium",
+      "text": "Jack and the Beanstalk",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-24",
+      "category": "Movies for kids",
+      "difficulty": "medium",
+      "text": "The Three Little Pigs",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-13",
+      "category": "Movies for kids",
+      "difficulty": "hard",
+      "text": "Alice in Wonderland",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-14",
+      "category": "Movies for kids",
+      "difficulty": "hard",
+      "text": "The Wizard of Oz",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-15",
+      "category": "Movies for kids",
+      "difficulty": "hard",
+      "text": "Treasure Island",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-16",
+      "category": "Movies for kids",
+      "difficulty": "hard",
+      "text": "Robin Hood",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-17",
+      "category": "Movies for kids",
+      "difficulty": "hard",
+      "text": "Black Beauty",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-18",
+      "category": "Movies for kids",
+      "difficulty": "hard",
+      "text": "The Secret Garden",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}

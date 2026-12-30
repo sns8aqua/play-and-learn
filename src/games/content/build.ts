@@ -12,6 +12,7 @@ import type {
   LoadedFile,
   McqItem,
   OddItem,
+  PromptItem,
   ReviewMeta,
   TfItem,
 } from './schema';
@@ -167,6 +168,36 @@ export function oddEntries(bank: string, files: readonly LoadedFile<OddItem>[]):
   });
 }
 
+// ---- Phase 14: prompt banks (party words) ----
+
+/**
+ * A party word as a Question, so the shared validator, stats and reports work unchanged. The two
+ * options mirror the game's buttons; the games themselves read the words through partyWords.ts.
+ */
+export const PROMPT_OPTIONS = [
+  { id: 'got-it', label: 'Got it' },
+  { id: 'skip', label: 'Skip' },
+] as const;
+
+export function promptEntries(
+  bank: string,
+  files: readonly LoadedFile<PromptItem>[],
+): ContentEntry[] {
+  return itemsOf(files).map(({ path, item }) => {
+    const question: Question = {
+      id: item.id,
+      category: item.category,
+      type: 'mcq',
+      difficulty: item.difficulty,
+      prompt: item.text,
+      options: PROMPT_OPTIONS.map((o) => ({ ...o })),
+      correct: 'got-it',
+      explanation: `Act it out or draw it (${item.category}).`,
+    };
+    return entry(bank, path, item, question);
+  });
+}
+
 const naturalId = (a: ContentEntry, b: ContentEntry) =>
   DIFFICULTY_RANK[a.question.difficulty] - DIFFICULTY_RANK[b.question.difficulty] ||
   a.question.id.localeCompare(b.question.id, 'en', { numeric: true });
@@ -195,6 +226,9 @@ export function bankEntries(
       break;
     case 'odd':
       entries = oddEntries(def.id, as<OddItem>());
+      break;
+    case 'prompt':
+      entries = promptEntries(def.id, as<PromptItem>());
       break;
   }
   return def.order === 'id' ? entries.sort(naturalId) : entries;

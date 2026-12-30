@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "bank": "party-words",
+  "items": [
+    {
+      "id": "party-easy-31",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Ball",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-32",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Cup",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-33",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Chair",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-34",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Shoe",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-35",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Book",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-36",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Hat",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-37",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Bed",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-38",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Spoon",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-39",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Car",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-easy-40",
+      "category": "Everyday things",
+      "difficulty": "easy",
+      "text": "Apple",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-33",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "text": "Umbrella",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-34",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "text": "Toothbrush",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-35",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "text": "Clock",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-36",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "text": "Ladder",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-37",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "text": "Scissors",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-38",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "text": "Glasses",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-39",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "text": "Pillow",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-medium-40",
+      "category": "Everyday things",
+      "difficulty": "medium",
+      "text": "Key",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-25",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "text": "Calculator",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-26",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "text": "Microwave",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-27",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "text": "Vacuum cleaner",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-28",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "text": "Remote control",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-29",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "text": "Telescope",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    },
+    {
+      "id": "party-hard-30",
+      "category": "Everyday things",
+      "difficulty": "hard",
+      "text": "Hair dryer",
+      "review": { "status": "draft", "by": "", "on": "", "source": "Original, unreviewed" },
+      "volatile": false
+    }
+  ]
+}

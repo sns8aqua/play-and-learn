@@ -25,7 +25,7 @@ export interface ItemMeta {
   recheckBy?: string;
 }
 
-export type BankKind = 'flag' | 'guess' | 'mcq' | 'tf' | 'odd';
+export type BankKind = 'flag' | 'guess' | 'mcq' | 'tf' | 'odd' | 'prompt';
 
 export type Continent =
   | 'Europe'
@@ -101,7 +101,20 @@ export interface OddItem extends ItemMeta {
 export const ODD_MIN_ITEMS = 4;
 export const ODD_MAX_ITEMS = 6;
 
-export type ContentItem = FlagItem | GuessItem | McqItem | TfItem | OddItem;
+// ---- Phase 14: prompt banks (party words) ----
+
+/**
+ * A word or short phrase to act out or draw (Charades, Pictionary). `difficulty` follows the
+ * player's age: easy words must suit a 4-6 year old (simple concrete nouns and actions).
+ */
+export interface PromptItem extends ItemMeta {
+  id: string;
+  category: string;
+  difficulty: Difficulty;
+  text: string;
+}
+
+export type ContentItem = FlagItem | GuessItem | McqItem | TfItem | OddItem | PromptItem;
 
 export interface ContentFile<T extends ContentItem = ContentItem> {
   schema: number;
@@ -198,6 +211,10 @@ function checkFields(kind: BankKind, item: Rec, at: string, errors: string[]): v
     );
     need('odd', (v) => isNonEmpty(v) && isStrArray(item.items) && item.items.includes(v), 'one of the items');
     need('explanation', isNonEmpty, 'a non-empty string');
+  } else if (kind === 'prompt') {
+    // Phase 14 party words; word rules (banned words, duplicates, coverage) are in partyRules.ts.
+    need('category', isNonEmpty, 'a non-empty string');
+    need('text', isNonEmpty, 'a non-empty string');
   } else {
     need('category', isNonEmpty, 'a non-empty string');
     need('prompt', isNonEmpty, 'a non-empty string');

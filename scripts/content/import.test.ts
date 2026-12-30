@@ -115,6 +115,7 @@ describe('CSV templates', () => {
       'flag-challenge': 'flag',
       'guess-the-country': 'guess',
       'odd-one-out': 'odd',
+      'party-words': 'prompt',
     };
     for (const name of readdirSync('content/templates')) {
       const bank = name.replace('.csv', '');
