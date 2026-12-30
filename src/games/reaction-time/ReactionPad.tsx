@@ -31,7 +31,11 @@ function content(phase: Phase, holding: boolean, tryNumber: number): [LucideIcon
 export function ReactionPad({ phase, holding, tryNumber, onTap }: Props) {
   const handlers = useTapHandlers(onTap);
   const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => ref.current?.focus(), []);
+  useEffect(() => {
+    // Centre the pad: on a phone the session header would otherwise leave it under the fold.
+    ref.current?.focus({ preventScroll: true });
+    ref.current?.scrollIntoView?.({ block: 'center' });
+  }, []);
   const [Icon, title, hint] = content(phase, holding, tryNumber);
   return (
     <button

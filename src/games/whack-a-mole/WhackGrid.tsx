@@ -29,7 +29,12 @@ export function WhackGrid({
 }) {
   const [focus, setFocus] = useState(Math.floor(HOLES / 2));
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  useEffect(() => refs.current[Math.floor(HOLES / 2)]?.focus(), []);
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Whole grid on screen (phones), focus on the middle hole for keyboard play.
+    refs.current[Math.floor(HOLES / 2)]?.focus({ preventScroll: true });
+    grid.current?.scrollIntoView?.({ block: 'center' });
+  }, []);
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     const move = MOVES[e.key];
@@ -44,6 +49,7 @@ export function WhackGrid({
 
   return (
     <div
+      ref={grid}
       role="group"
       aria-label="Mole holes"
       onKeyDown={onKeyDown}
