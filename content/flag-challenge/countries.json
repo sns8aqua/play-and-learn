@@ -1,0 +1,1146 @@
+{
+  "schema": 1,
+  "bank": "flag-challenge",
+  "items": [
+    {
+      "id": "flag-us",
+      "code": "us",
+      "name": "United States",
+      "continent": "North America",
+      "difficulty": "easy",
+      "fact": "Its flag has 50 stars, one for each state.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-gb",
+      "code": "gb",
+      "name": "United Kingdom",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "The Union Jack combines the crosses of England, Scotland and Northern Ireland.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ca",
+      "code": "ca",
+      "name": "Canada",
+      "continent": "North America",
+      "difficulty": "easy",
+      "fact": "Its flag shows an 11-pointed maple leaf.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-au",
+      "code": "au",
+      "name": "Australia",
+      "continent": "Oceania",
+      "difficulty": "easy",
+      "fact": "Australia is both a country and a continent.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-fr",
+      "code": "fr",
+      "name": "France",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "The Eiffel Tower in Paris was finished in 1889.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-de",
+      "code": "de",
+      "name": "Germany",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Germany shares borders with nine other countries.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-it",
+      "code": "it",
+      "name": "Italy",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Italy is shaped like a boot.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-es",
+      "code": "es",
+      "name": "Spain",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Spanish began in Spain and is now spoken by hundreds of millions of people.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-br",
+      "code": "br",
+      "name": "Brazil",
+      "continent": "South America",
+      "difficulty": "easy",
+      "fact": "Brazil is the largest country in South America and holds much of the Amazon rainforest.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-mx",
+      "code": "mx",
+      "name": "Mexico",
+      "continent": "North America",
+      "difficulty": "easy",
+      "fact": "Its flag shows an eagle perched on a cactus, eating a snake.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-jp",
+      "code": "jp",
+      "name": "Japan",
+      "continent": "Asia",
+      "difficulty": "easy",
+      "fact": "Japan's name means 'origin of the sun', and its flag is a red sun disc.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-cn",
+      "code": "cn",
+      "name": "China",
+      "continent": "Asia",
+      "difficulty": "easy",
+      "fact": "The Great Wall of China stretches for thousands of kilometres.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-in",
+      "code": "in",
+      "name": "India",
+      "continent": "Asia",
+      "difficulty": "easy",
+      "fact": "India's flag has a 24-spoke wheel in the middle.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ru",
+      "code": "ru",
+      "name": "Russia",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Russia is the largest country in the world by area.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-eg",
+      "code": "eg",
+      "name": "Egypt",
+      "continent": "Africa",
+      "difficulty": "easy",
+      "fact": "The pyramids of Giza in Egypt are over 4,000 years old.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-za",
+      "code": "za",
+      "name": "South Africa",
+      "continent": "Africa",
+      "difficulty": "easy",
+      "fact": "South Africa has three capital cities.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ar",
+      "code": "ar",
+      "name": "Argentina",
+      "continent": "South America",
+      "difficulty": "easy",
+      "fact": "Argentina's flag has a sun in the middle, called the Sun of May.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-se",
+      "code": "se",
+      "name": "Sweden",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Sweden's flag is blue with a yellow cross.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-no",
+      "code": "no",
+      "name": "Norway",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Norway is famous for its fjords, deep sea inlets between steep cliffs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ch",
+      "code": "ch",
+      "name": "Switzerland",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Switzerland's flag is one of only two square national flags.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-gr",
+      "code": "gr",
+      "name": "Greece",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "The Olympic Games began in ancient Greece.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-tr",
+      "code": "tr",
+      "name": "Turkey",
+      "continent": "Asia",
+      "difficulty": "easy",
+      "fact": "Turkey lies partly in Europe and partly in Asia.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-nl",
+      "code": "nl",
+      "name": "Netherlands",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Much of the Netherlands lies below sea level.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ie",
+      "code": "ie",
+      "name": "Ireland",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Ireland is nicknamed the Emerald Isle because it is so green.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-pt",
+      "code": "pt",
+      "name": "Portugal",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Portugal sits at the westernmost edge of mainland Europe.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-kr",
+      "code": "kr",
+      "name": "South Korea",
+      "continent": "Asia",
+      "difficulty": "easy",
+      "fact": "South Korea's flag has a red and blue yin-yang symbol in the middle.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-nz",
+      "code": "nz",
+      "name": "New Zealand",
+      "continent": "Oceania",
+      "difficulty": "easy",
+      "fact": "New Zealand has many more sheep than people.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ke",
+      "code": "ke",
+      "name": "Kenya",
+      "continent": "Africa",
+      "difficulty": "easy",
+      "fact": "Kenya is famous for its safaris and huge wildlife herds.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ng",
+      "code": "ng",
+      "name": "Nigeria",
+      "continent": "Africa",
+      "difficulty": "easy",
+      "fact": "Nigeria has more people than any other country in Africa.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-sa",
+      "code": "sa",
+      "name": "Saudi Arabia",
+      "continent": "Asia",
+      "difficulty": "easy",
+      "fact": "The holy city of Mecca is in Saudi Arabia.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-cu",
+      "code": "cu",
+      "name": "Cuba",
+      "continent": "North America",
+      "difficulty": "easy",
+      "fact": "Cuba is the largest island in the Caribbean.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-pe",
+      "code": "pe",
+      "name": "Peru",
+      "continent": "South America",
+      "difficulty": "easy",
+      "fact": "Machu Picchu, the ancient Inca city, is in Peru.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-dk",
+      "code": "dk",
+      "name": "Denmark",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "LEGO bricks were invented in Denmark.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-fi",
+      "code": "fi",
+      "name": "Finland",
+      "continent": "Europe",
+      "difficulty": "easy",
+      "fact": "Finland has around 180,000 lakes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-at",
+      "code": "at",
+      "name": "Austria",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "The composer Mozart was born in Salzburg, Austria.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-pl",
+      "code": "pl",
+      "name": "Poland",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "The scientist Marie Curie was born in Poland.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-hu",
+      "code": "hu",
+      "name": "Hungary",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "The River Danube splits Hungary's capital into two parts, Buda and Pest.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-cz",
+      "code": "cz",
+      "name": "Czechia",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "Czechia's capital, Prague, is nicknamed the City of a Hundred Spires.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-be",
+      "code": "be",
+      "name": "Belgium",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "Belgium is famous for chocolate, waffles and fries.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ua",
+      "code": "ua",
+      "name": "Ukraine",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "Ukraine's flag is blue and yellow, like sky above a wheat field.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ro",
+      "code": "ro",
+      "name": "Romania",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "Transylvania, the home of the Dracula legend, is in Romania.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-bg",
+      "code": "bg",
+      "name": "Bulgaria",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "Bulgaria is one of the world's top producers of rose oil.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-hr",
+      "code": "hr",
+      "name": "Croatia",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "Croatia has more than a thousand islands.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-rs",
+      "code": "rs",
+      "name": "Serbia",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "Serbia's capital, Belgrade, is where the Sava and Danube rivers meet.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-is",
+      "code": "is",
+      "name": "Iceland",
+      "continent": "Europe",
+      "difficulty": "medium",
+      "fact": "Iceland is full of volcanoes, hot springs and geysers.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-th",
+      "code": "th",
+      "name": "Thailand",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Thailand used to be called Siam.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-vn",
+      "code": "vn",
+      "name": "Vietnam",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Vietnam is one of the biggest coffee producers in the world.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-id",
+      "code": "id",
+      "name": "Indonesia",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Indonesia is made up of more than 17,000 islands.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-my",
+      "code": "my",
+      "name": "Malaysia",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Malaysia's Petronas Towers were once the tallest buildings in the world.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ph",
+      "code": "ph",
+      "name": "Philippines",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "The Philippines has more than 7,000 islands.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-sg",
+      "code": "sg",
+      "name": "Singapore",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Singapore is both a city and a country.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-pk",
+      "code": "pk",
+      "name": "Pakistan",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "K2, the second-highest mountain on Earth, stands on the border of Pakistan and China.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-bd",
+      "code": "bd",
+      "name": "Bangladesh",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "The Sundarbans in Bangladesh is the largest mangrove forest in the world.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-lk",
+      "code": "lk",
+      "name": "Sri Lanka",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Sri Lanka is famous for its tea.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-np",
+      "code": "np",
+      "name": "Nepal",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Nepal's flag is the only national flag that is not a rectangle or square.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ir",
+      "code": "ir",
+      "name": "Iran",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Iran is the modern home of the ancient land of Persia.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-iq",
+      "code": "iq",
+      "name": "Iraq",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Some of the first cities in history grew up in ancient Mesopotamia, in what is now Iraq.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-il",
+      "code": "il",
+      "name": "Israel",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "The shore of the Dead Sea, shared with Jordan, is the lowest dry land on Earth.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ae",
+      "code": "ae",
+      "name": "United Arab Emirates",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "The world's tallest building, the Burj Khalifa, is in Dubai.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-qa",
+      "code": "qa",
+      "name": "Qatar",
+      "continent": "Asia",
+      "difficulty": "medium",
+      "fact": "Qatar hosted the 2022 FIFA World Cup.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ma",
+      "code": "ma",
+      "name": "Morocco",
+      "continent": "Africa",
+      "difficulty": "medium",
+      "fact": "Fez in Morocco is home to one of the oldest universities in the world.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-dz",
+      "code": "dz",
+      "name": "Algeria",
+      "continent": "Africa",
+      "difficulty": "medium",
+      "fact": "Algeria is the largest country in Africa.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-et",
+      "code": "et",
+      "name": "Ethiopia",
+      "continent": "Africa",
+      "difficulty": "medium",
+      "fact": "Coffee is thought to have first been discovered in Ethiopia.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-gh",
+      "code": "gh",
+      "name": "Ghana",
+      "continent": "Africa",
+      "difficulty": "medium",
+      "fact": "In 1957 Ghana became the first country in sub-Saharan Africa to gain independence from colonial rule.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-tz",
+      "code": "tz",
+      "name": "Tanzania",
+      "continent": "Africa",
+      "difficulty": "medium",
+      "fact": "Africa's highest mountain, Kilimanjaro, is in Tanzania.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-cl",
+      "code": "cl",
+      "name": "Chile",
+      "continent": "South America",
+      "difficulty": "medium",
+      "fact": "Chile is long and thin: over 4,000 km from north to south.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-co",
+      "code": "co",
+      "name": "Colombia",
+      "continent": "South America",
+      "difficulty": "medium",
+      "fact": "Colombia is famous for its coffee.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ve",
+      "code": "ve",
+      "name": "Venezuela",
+      "continent": "South America",
+      "difficulty": "medium",
+      "fact": "Angel Falls in Venezuela is the world's tallest waterfall.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ec",
+      "code": "ec",
+      "name": "Ecuador",
+      "continent": "South America",
+      "difficulty": "medium",
+      "fact": "Ecuador is named after the equator, which runs through it.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-uy",
+      "code": "uy",
+      "name": "Uruguay",
+      "continent": "South America",
+      "difficulty": "medium",
+      "fact": "Uruguay hosted and won the very first FIFA World Cup, in 1930.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-bo",
+      "code": "bo",
+      "name": "Bolivia",
+      "continent": "South America",
+      "difficulty": "medium",
+      "fact": "Bolivia has two capital cities: La Paz and Sucre.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-jm",
+      "code": "jm",
+      "name": "Jamaica",
+      "continent": "North America",
+      "difficulty": "medium",
+      "fact": "Reggae music comes from Jamaica.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-sk",
+      "code": "sk",
+      "name": "Slovakia",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "Slovakia's capital, Bratislava, sits on the Danube close to Austria and Hungary.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-si",
+      "code": "si",
+      "name": "Slovenia",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "More than half of Slovenia is covered by forest.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-lt",
+      "code": "lt",
+      "name": "Lithuania",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "In 1990 Lithuania was the first Soviet republic to declare independence.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-lv",
+      "code": "lv",
+      "name": "Latvia",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "Latvia's capital, Riga, is famous for its Art Nouveau buildings.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ee",
+      "code": "ee",
+      "name": "Estonia",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "Estonians can vote in elections online.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-al",
+      "code": "al",
+      "name": "Albania",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "Albania's flag shows a black double-headed eagle.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-mk",
+      "code": "mk",
+      "name": "North Macedonia",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "Lake Ohrid, shared with Albania, is one of the oldest and deepest lakes in Europe.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ba",
+      "code": "ba",
+      "name": "Bosnia and Herzegovina",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "The city of Mostar is known for its old stone bridge.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-me",
+      "code": "me",
+      "name": "Montenegro",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "Montenegro's name means 'black mountain'.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-lu",
+      "code": "lu",
+      "name": "Luxembourg",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "Luxembourg is the only grand duchy left in the world.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-mt",
+      "code": "mt",
+      "name": "Malta",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "Malta's flag includes a small George Cross in the corner.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-cy",
+      "code": "cy",
+      "name": "Cyprus",
+      "continent": "Europe",
+      "difficulty": "hard",
+      "fact": "Cyprus is the third-largest island in the Mediterranean Sea.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ge",
+      "code": "ge",
+      "name": "Georgia",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Georgia is one of the oldest wine-making regions in the world.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-am",
+      "code": "am",
+      "name": "Armenia",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Armenia was the first country to make Christianity its official religion, in 301.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-az",
+      "code": "az",
+      "name": "Azerbaijan",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Azerbaijan is nicknamed the Land of Fire.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-kz",
+      "code": "kz",
+      "name": "Kazakhstan",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Kazakhstan is the largest landlocked country in the world.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-uz",
+      "code": "uz",
+      "name": "Uzbekistan",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Samarkand in Uzbekistan was a famous stop on the Silk Road.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-mn",
+      "code": "mn",
+      "name": "Mongolia",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Mongolia is one of the least crowded countries on Earth.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-kh",
+      "code": "kh",
+      "name": "Cambodia",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Angkor Wat, the world's largest religious monument, is in Cambodia and is on its flag.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-la",
+      "code": "la",
+      "name": "Laos",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Laos is the only landlocked country in Southeast Asia.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-mm",
+      "code": "mm",
+      "name": "Myanmar",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Myanmar used to be known as Burma.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-bt",
+      "code": "bt",
+      "name": "Bhutan",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Bhutan's flag shows a dragon.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-mv",
+      "code": "mv",
+      "name": "Maldives",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "The Maldives is the lowest-lying country on Earth.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-jo",
+      "code": "jo",
+      "name": "Jordan",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "The ancient city of Petra in Jordan is carved into rose-coloured rock.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-lb",
+      "code": "lb",
+      "name": "Lebanon",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Lebanon's flag has a green cedar tree in the middle.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-om",
+      "code": "om",
+      "name": "Oman",
+      "continent": "Asia",
+      "difficulty": "hard",
+      "fact": "Frankincense trees grow in Oman.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-tn",
+      "code": "tn",
+      "name": "Tunisia",
+      "continent": "Africa",
+      "difficulty": "hard",
+      "fact": "The ancient city of Carthage was in what is now Tunisia.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ug",
+      "code": "ug",
+      "name": "Uganda",
+      "continent": "Africa",
+      "difficulty": "hard",
+      "fact": "Uganda is home to many of the world's mountain gorillas.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-mg",
+      "code": "mg",
+      "name": "Madagascar",
+      "continent": "Africa",
+      "difficulty": "hard",
+      "fact": "Wild lemurs are found only on Madagascar.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-zm",
+      "code": "zm",
+      "name": "Zambia",
+      "continent": "Africa",
+      "difficulty": "hard",
+      "fact": "Zambia shares the giant Victoria Falls with Zimbabwe.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-zw",
+      "code": "zw",
+      "name": "Zimbabwe",
+      "continent": "Africa",
+      "difficulty": "hard",
+      "fact": "Zimbabwe is named after Great Zimbabwe, a city of ancient stone ruins.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-na",
+      "code": "na",
+      "name": "Namibia",
+      "continent": "Africa",
+      "difficulty": "hard",
+      "fact": "The Namib Desert in Namibia is one of the oldest deserts in the world.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-bw",
+      "code": "bw",
+      "name": "Botswana",
+      "continent": "Africa",
+      "difficulty": "hard",
+      "fact": "Botswana's Okavango Delta is a huge wetland full of wildlife.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-sn",
+      "code": "sn",
+      "name": "Senegal",
+      "continent": "Africa",
+      "difficulty": "hard",
+      "fact": "Senegal's capital, Dakar, is the westernmost city on mainland Africa.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-ci",
+      "code": "ci",
+      "name": "Ivory Coast",
+      "continent": "Africa",
+      "difficulty": "hard",
+      "fact": "Ivory Coast grows more cocoa than any other country.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-py",
+      "code": "py",
+      "name": "Paraguay",
+      "continent": "South America",
+      "difficulty": "hard",
+      "fact": "Paraguay is one of only two landlocked countries in South America.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-pa",
+      "code": "pa",
+      "name": "Panama",
+      "continent": "North America",
+      "difficulty": "hard",
+      "fact": "The Panama Canal links the Atlantic and Pacific oceans.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-cr",
+      "code": "cr",
+      "name": "Costa Rica",
+      "continent": "North America",
+      "difficulty": "hard",
+      "fact": "Costa Rica has had no army since 1948.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-gt",
+      "code": "gt",
+      "name": "Guatemala",
+      "continent": "North America",
+      "difficulty": "hard",
+      "fact": "The ancient Maya city of Tikal is in Guatemala.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-do",
+      "code": "do",
+      "name": "Dominican Republic",
+      "continent": "North America",
+      "difficulty": "hard",
+      "fact": "The Dominican Republic shares an island with Haiti.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-bs",
+      "code": "bs",
+      "name": "Bahamas",
+      "continent": "North America",
+      "difficulty": "hard",
+      "fact": "The Bahamas is made up of around 700 islands.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    },
+    {
+      "id": "flag-fj",
+      "code": "fj",
+      "name": "Fiji",
+      "continent": "Oceania",
+      "difficulty": "hard",
+      "fact": "Fiji has more than 300 islands.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "" },
+      "volatile": false
+    }
+  ]
+}
