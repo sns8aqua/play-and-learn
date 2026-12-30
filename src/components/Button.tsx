@@ -5,7 +5,7 @@ type Variant = 'primary' | 'secondary' | 'danger';
 
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-brand-600 text-white hover:bg-brand-700',
-  secondary: 'bg-white text-brand-700 ring-2 ring-brand-500 hover:bg-brand-50',
+  secondary: 'bg-surface text-brand-700 ring-2 ring-brand-500 hover:bg-brand-50',
   danger: 'bg-red-600 text-white hover:bg-red-700',
 };
 
@@ -27,6 +27,7 @@ export function Button({
   return (
     <button
       type={type}
+      data-variant={variant}
       onClick={(e) => {
         if (!silent) play('tap');
         onClick?.(e);

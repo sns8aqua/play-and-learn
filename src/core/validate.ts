@@ -1,6 +1,7 @@
 import type {
   AgeGroup,
   AppSettings,
+  AppTheme,
   Difficulty,
   GameParticipant,
   GameRecord,
@@ -34,9 +35,13 @@ export function isProfile(v: unknown): v is Profile {
 
 export const isProfileList = (v: unknown): v is Profile[] => Array.isArray(v) && v.every(isProfile);
 
+export const isAppTheme = (v: unknown): v is AppTheme =>
+  v === 'classic' || v === 'unicorn' || v === 'ocean';
+
 export function isAppSettings(v: unknown): v is AppSettings {
   return (
     isObject(v) &&
+    (v.theme === undefined || isAppTheme(v.theme)) &&
     typeof v.soundOn === 'boolean' &&
     isNum(v.volume) &&
     v.volume >= 0 &&

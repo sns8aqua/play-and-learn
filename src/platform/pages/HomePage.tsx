@@ -18,9 +18,17 @@ const CATEGORY_ICON = {
 export function HomePage() {
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="text-4xl font-bold">Play &amp; Learn</h1>
-        <p className="text-lg text-slate-600">Family games to play together on one device.</p>
+      <header className="pal-home-hero flex items-center justify-between gap-3">
+        <div>
+          <h1 className="text-4xl font-bold">Play &amp; Learn</h1>
+          <p className="text-lg text-muted">Family games to play together on one device.</p>
+        </div>
+        <span
+          aria-hidden="true"
+          className="pal-unicorn-motif shrink-0 items-center gap-2 text-4xl sm:text-5xl"
+        >
+          🦄<span className="hidden sm:inline">🌈</span>
+        </span>
       </header>
       <nav aria-label="Categories" className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
         {GAME_CATEGORIES.map((c) => {

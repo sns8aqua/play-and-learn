@@ -38,14 +38,14 @@ export function GameBrowser({ games, showCategoryFilter = false }: Props) {
           placeholder="Search games"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="min-h-touch w-full rounded-2xl border-2 border-indigo-200 bg-white px-4 text-base sm:max-w-sm"
+          className="min-h-touch w-full rounded-2xl border-2 border-edge-strong bg-surface px-4 text-base sm:max-w-sm"
         />
         {showCategoryFilter && (
           <select
             aria-label="Filter by category"
             value={category}
             onChange={(e) => setCategory(e.target.value as GameCategory | 'all')}
-            className="min-h-touch rounded-2xl border-2 border-indigo-200 bg-white px-4 text-base"
+            className="min-h-touch rounded-2xl border-2 border-edge-strong bg-surface px-4 text-base"
           >
             <option value="all">All categories</option>
             {GAME_CATEGORIES.map((c) => (
@@ -94,7 +94,7 @@ function Section({
     <section aria-label={title}>
       <h2 className="mb-3 text-2xl font-bold">{title}</h2>
       {games.length === 0 ? (
-        <p className="text-slate-600">{empty}</p>
+        <p className="text-muted">{empty}</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {games.map((g) => (

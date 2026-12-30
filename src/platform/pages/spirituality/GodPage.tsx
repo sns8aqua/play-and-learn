@@ -11,10 +11,10 @@ export function GodPage() {
       <BackLink to="/spirituality/gods" label="All gods" />
       <header>
         <h1 className="text-4xl font-bold text-spirit-700">{god.name}</h1>
-        <p lang="ta" className="text-xl text-slate-700">
+        <p lang="ta" className="text-xl text-muted">
           {god.tamilName}
         </p>
-        <p className="text-lg text-slate-600">{god.title}</p>
+        <p className="text-lg text-muted">{god.title}</p>
       </header>
       <ContentImage kind="gods" id={god.id} alt={god.visual} fallback={god.name} />
       <div className="flex flex-wrap gap-2">

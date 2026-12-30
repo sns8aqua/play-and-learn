@@ -17,7 +17,7 @@ export function HandoffScreen({ player, message, onReady }: Props) {
   return (
     <section
       aria-label="Pass the device"
-      className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-card bg-white p-6 text-center shadow-pop"
+      className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-card bg-surface p-6 text-center shadow-pop"
       style={{ borderTop: `8px solid ${player.colour}` }}
     >
       <EyeOff size={40} aria-hidden className="text-slate-500" />
@@ -25,7 +25,7 @@ export function HandoffScreen({ player, message, onReady }: Props) {
         {player.avatar}
       </span>
       <h2 className="text-3xl font-bold">Pass the device to {player.name}</h2>
-      <p className="text-lg text-slate-600">
+      <p className="text-lg text-muted">
         {message ?? 'Everyone else, look away! Your choice stays secret.'}
       </p>
       {/* autoFocus: the device just changed hands, so keyboard and switch users land on the button */}

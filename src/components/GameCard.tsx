@@ -21,7 +21,7 @@ export function GameCard({ game, onPlay }: Props) {
   return (
     <article
       aria-label={game.name}
-      className={`flex flex-col gap-3 rounded-card bg-white p-4 shadow-card ${playable ? 'pal-lift' : 'outline-2 -outline-offset-2 outline-dashed outline-slate-300'}`}
+      className={`pal-game-card flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card ${playable ? 'pal-lift' : 'outline-2 -outline-offset-2 outline-dashed outline-edge-strong'}`}
     >
       <div className="flex items-center gap-3">
         <span
@@ -34,8 +34,8 @@ export function GameCard({ game, onPlay }: Props) {
           <CategoryChip category={game.category} />
         </div>
       </div>
-      <p className="text-base text-slate-600">{game.description}</p>
-      <div className="flex gap-4 text-sm text-slate-600">
+      <p className="text-base text-muted">{game.description}</p>
+      <div className="flex gap-4 text-sm text-muted">
         <span className="inline-flex items-center gap-1">
           <Users size={16} aria-hidden /> {players} players
         </span>
@@ -46,7 +46,7 @@ export function GameCard({ game, onPlay }: Props) {
       {playable ? (
         <Button onClick={() => onPlay?.(game)}>Play</Button>
       ) : (
-        <span className="inline-block self-start rounded-full bg-slate-100 px-3 py-1 text-sm font-bold text-slate-600">
+        <span className="inline-block self-start rounded-full bg-surface-soft px-3 py-1 text-sm font-bold text-muted">
           Coming soon
         </span>
       )}

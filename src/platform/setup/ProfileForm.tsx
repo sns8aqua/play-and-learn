@@ -51,7 +51,7 @@ export function ProfileForm({
 
   return (
     <form
-      className="flex flex-col gap-4 rounded-card bg-white p-4 shadow-card"
+      className="flex flex-col gap-4 rounded-card bg-surface p-4 shadow-card"
       onSubmit={(e) => {
         e.preventDefault();
         if (canSubmit) submits[0]!.onSubmit({ name: clean, avatar, colour, ageGroup });
@@ -63,7 +63,7 @@ export function ProfileForm({
           value={name}
           maxLength={MAX_NAME_LENGTH + 10}
           onChange={(e) => setName(e.target.value)}
-          className="min-h-touch rounded-2xl border-2 border-indigo-200 px-4 text-base font-normal"
+          className="min-h-touch rounded-2xl border-2 border-edge-strong px-4 text-base font-normal"
         />
       </label>
       {reason && (
@@ -78,7 +78,7 @@ export function ProfileForm({
         <select
           value={ageGroup}
           onChange={(e) => setAgeGroup(e.target.value as AgeGroup)}
-          className="min-h-touch rounded-2xl border-2 border-indigo-200 bg-white px-4 text-base font-normal"
+          className="min-h-touch rounded-2xl border-2 border-edge-strong bg-surface px-4 text-base font-normal"
         >
           {AGE_GROUPS.map((a) => (
             <option key={a.id} value={a.id}>

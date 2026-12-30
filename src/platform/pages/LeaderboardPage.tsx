@@ -12,7 +12,7 @@ const PERIODS: { id: Period; label: string }[] = [
   { id: 'week', label: 'Last 7 days' },
 ];
 
-const SELECT = 'min-h-touch rounded-2xl border-2 border-indigo-200 bg-white px-4 text-base';
+const SELECT = 'min-h-touch rounded-2xl border-2 border-edge-strong bg-surface px-4 text-base';
 
 export function LeaderboardPage() {
   const records = useHistoryStore((s) => s.records);
@@ -85,14 +85,14 @@ export function LeaderboardPage() {
           message="Play a game with saved profiles and the results will show up here. Guests are not listed."
         />
       ) : (
-        <div className="overflow-x-auto rounded-card bg-white shadow-card">
+        <div className="overflow-x-auto rounded-card bg-surface shadow-card">
           <table className="w-full text-left">
             <caption className="sr-only">
               {gameId ? gameName(gameId) : 'Overall'} leaderboard,{' '}
               {PERIODS.find((p) => p.id === period)!.label}
             </caption>
             <thead>
-              <tr className="border-b border-indigo-100 text-sm text-slate-600">
+              <tr className="border-b border-edge text-sm text-muted">
                 <th scope="col" className="p-3">
                   #
                 </th>

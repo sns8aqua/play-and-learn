@@ -15,6 +15,8 @@ import type { LucideIcon } from 'lucide-react';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { useSyncMotionAttribute } from '@/platform/motion/useMotion';
+import { ThemeQuickSwitch } from '@/platform/theme/ThemeQuickSwitch';
+import { useSyncThemeAttribute } from '@/platform/theme/useTheme';
 import { NoticeBanner } from './NoticeBanner';
 import { PwaStatus } from './pwa/PwaStatus';
 
@@ -39,7 +41,7 @@ function NavItem({ item, compact }: { item: (typeof NAV)[number]; compact: boole
       end={to === '/'}
       aria-label={label}
       className={({ isActive }) =>
-        `flex min-h-touch shrink-0 items-center rounded-2xl font-bold ${
+        `pal-nav-item flex min-h-touch shrink-0 items-center rounded-2xl font-bold ${
           compact ? 'flex-col justify-center px-2 py-1 text-xs' : 'gap-3 px-4 text-base'
         } ${isActive ? 'bg-brand-600 text-white' : 'text-brand-700 hover:bg-brand-50'}`
       }
@@ -52,17 +54,18 @@ function NavItem({ item, compact }: { item: (typeof NAV)[number]; compact: boole
 
 export function AppLayout() {
   useSyncMotionAttribute();
+  useSyncThemeAttribute();
   const { pathname } = useLocation();
   return (
     <div className="min-h-dvh md:flex">
       <a
         href="#main"
-        className="fixed left-2 top-2 z-50 inline-flex min-h-touch -translate-y-24 items-center rounded-2xl bg-white px-4 font-bold text-brand-700 shadow-pop focus:translate-y-0"
+        className="fixed left-2 top-2 z-50 inline-flex min-h-touch -translate-y-24 items-center rounded-2xl bg-surface px-4 font-bold text-brand-700 shadow-pop focus:translate-y-0"
       >
         Skip to main content
       </a>
-      <aside className="hidden w-64 shrink-0 border-r border-indigo-100 bg-white p-4 md:block">
-        <div className="mb-4 px-2 font-display text-2xl font-bold text-brand-700">
+      <aside className="pal-sidebar hidden w-64 shrink-0 border-r border-edge bg-surface p-4 md:block">
+        <div className="pal-brand-title mb-4 px-2 font-display text-2xl font-bold text-brand-700">
           Play &amp; Learn
         </div>
         <nav aria-label="Main" className="flex flex-col gap-1">
@@ -70,12 +73,22 @@ export function AppLayout() {
             <NavItem key={n.to} item={n} compact={false} />
           ))}
         </nav>
+        <div
+          className="pal-unicorn-sidebar-art mt-6 rounded-card p-4 text-center"
+          aria-hidden="true"
+        >
+          <span className="block text-5xl">🦄</span>
+          <span className="mt-2 block font-display text-xl font-bold">A little magic.</span>
+          <span className="block font-display text-lg">A lot to discover.</span>
+          <span className="mt-3 block text-2xl">☁️ 🌈 ✨</span>
+        </div>
       </aside>
       <main
         id="main"
         tabIndex={-1}
         className="min-w-0 outline-none flex-1 p-4 pb-28 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:p-8 md:pb-8 md:pr-[max(2rem,env(safe-area-inset-right))]"
       >
+        <ThemeQuickSwitch />
         <NoticeBanner />
         <PwaStatus />
         {/* Keyed by route so a crashed page recovers as soon as the family navigates away. */}
@@ -87,7 +100,7 @@ export function AppLayout() {
       </main>
       <nav
         aria-label="Main mobile"
-        className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t border-indigo-100 bg-white p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] md:hidden"
+        className="pal-mobile-nav fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t border-edge bg-surface p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] md:hidden"
       >
         {NAV.map((n) => (
           <NavItem key={n.to} item={n} compact />

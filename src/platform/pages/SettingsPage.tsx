@@ -3,12 +3,13 @@ import { Button } from '@/components/Button';
 import type { AppSettings } from '@/core/types';
 import { BackupSection } from '@/platform/settings/BackupSection';
 import { ProfilesManager } from '@/platform/settings/ProfilesManager';
+import { ThemePicker } from '@/platform/settings/ThemePicker';
 import { SettingsCard, ToggleRow } from '@/platform/settings/ToggleRow';
 import { speechSupported } from '@/platform/speech/speech';
 import { useSound } from '@/platform/sound/useSound';
 import { useSettingsStore } from '@/platform/stores/settingsStore';
 
-const SELECT = 'min-h-touch rounded-2xl border-2 border-indigo-200 bg-white px-4 text-base';
+const SELECT = 'min-h-touch rounded-2xl border-2 border-edge-strong bg-surface px-4 text-base';
 
 export function SettingsPage() {
   const settings = useSettingsStore((s) => s.settings);
@@ -62,6 +63,7 @@ export function SettingsPage() {
       </SettingsCard>
 
       <SettingsCard title="Display">
+        <ThemePicker />
         <label className="flex flex-col gap-1 font-bold">
           Reduced motion
           <select
@@ -104,7 +106,7 @@ export function SettingsPage() {
       </SettingsCard>
 
       <SettingsCard title="Your data">
-        <p className="text-slate-600">
+        <p className="text-muted">
           Everything is stored on this device only. Export a backup to keep it safe or move it to
           another device.
         </p>

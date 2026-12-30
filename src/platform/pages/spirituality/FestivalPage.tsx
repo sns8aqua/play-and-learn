@@ -11,10 +11,10 @@ export function FestivalPage() {
       <BackLink to="/spirituality/festivals" label="All festivals" />
       <header>
         <h1 className="text-4xl font-bold text-spirit-700">{fest.name}</h1>
-        <p lang="ta" className="text-xl text-slate-700">
+        <p lang="ta" className="text-xl text-muted">
           {fest.tamilName}
         </p>
-        <p className="text-lg text-slate-600">{fest.summary}</p>
+        <p className="text-lg text-muted">{fest.summary}</p>
       </header>
       <ContentImage kind="festivals" id={fest.id} alt={fest.visual} fallback={fest.name} />
       <div className="flex flex-wrap gap-2">

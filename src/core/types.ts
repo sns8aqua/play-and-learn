@@ -129,7 +129,11 @@ export interface ProfileStats {
   bestByGame: Record<string, number>;
 }
 
+export type AppTheme = 'classic' | 'unicorn' | 'ocean';
+
 export interface AppSettings {
+  /** Absent in older saves/backups; rendered as Classic. */
+  theme?: AppTheme;
   soundOn: boolean;
   volume: number; // 0..1
   reducedMotion: 'system' | 'on' | 'off';

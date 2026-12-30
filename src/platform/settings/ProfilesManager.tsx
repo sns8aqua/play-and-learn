@@ -8,7 +8,7 @@ import { useHistoryStore } from '@/platform/stores/historyStore';
 import { useProfilesStore } from '@/platform/stores/profilesStore';
 
 const ICON_BTN =
-  'flex min-h-touch min-w-touch items-center justify-center rounded-2xl text-slate-700 hover:bg-slate-100';
+  'flex min-h-touch min-w-touch items-center justify-center rounded-2xl text-muted hover:bg-surface-soft';
 
 export function ProfilesManager() {
   const profiles = useProfilesStore((s) => s.profiles);
@@ -19,7 +19,7 @@ export function ProfilesManager() {
   const [deleting, setDeleting] = useState<Profile | null>(null);
 
   if (profiles.length === 0) {
-    return <p className="text-slate-600">No saved profiles yet. Add one when you set up a game.</p>;
+    return <p className="text-muted">No saved profiles yet. Add one when you set up a game.</p>;
   }
   return (
     <>

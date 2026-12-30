@@ -1,10 +1,22 @@
 @import 'tailwindcss';
 @import '@fontsource/baloo-2/latin-500.css';
 @import '@fontsource/baloo-2/latin-700.css';
+@import './themes.css';
 
 @theme {
   --font-display: 'Baloo 2', ui-rounded, 'Nunito', system-ui, sans-serif;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, system-ui, sans-serif;
+
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f1f5f9;
+  --color-ink: #1e1b4b;
+  --color-muted: #475569;
+  --color-edge: #e0e7ff;
+  --color-edge-strong: #c7d2fe;
+  --color-spirit-50: #fffbeb;
+  --color-brand-200: #c7d2fe;
 
   /* category colours: 500 = solid, 100 = soft background, 700 = text on soft */
   --color-geography-100: #d1fae5;
@@ -50,9 +62,12 @@ html {
 
 body {
   margin: 0;
-  background: #f8fafc;
-  color: #1e1b4b;
+  background-color: var(--color-canvas);
+  background-image: var(--pal-canvas-art, none);
+  background-attachment: fixed;
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  line-height: 1.6;
   overflow-x: hidden;
 }
 

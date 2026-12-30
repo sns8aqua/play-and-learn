@@ -25,7 +25,7 @@ export function LineupList({ slots, showDifficulty, onRemove, onColour, onDiffic
                 onChange={(e) =>
                   onDifficulty(s.id, (e.target.value || undefined) as Difficulty | undefined)
                 }
-                className="min-h-touch rounded-2xl border-2 border-indigo-200 bg-white px-2 text-sm"
+                className="min-h-touch rounded-2xl border-2 border-edge-strong bg-surface px-2 text-sm"
               >
                 <option value="">Auto (by age)</option>
                 <option value="easy">Easy</option>
@@ -37,7 +37,7 @@ export function LineupList({ slots, showDifficulty, onRemove, onColour, onDiffic
               type="button"
               aria-label={`Remove ${s.name}`}
               onClick={() => onRemove(s.id)}
-              className="flex min-h-touch min-w-touch items-center justify-center rounded-2xl text-slate-600 hover:bg-slate-100"
+              className="flex min-h-touch min-w-touch items-center justify-center rounded-2xl text-muted hover:bg-surface-soft"
             >
               <X aria-hidden />
             </button>

@@ -15,7 +15,7 @@ export function ToggleRow({ label, hint, checked, disabled = false, onChange }: 
     >
       <span>
         <span className="block font-bold">{label}</span>
-        {hint && <span className="block text-sm text-slate-600">{hint}</span>}
+        {hint && <span className="block text-sm text-muted">{hint}</span>}
       </span>
       <input
         type="checkbox"
@@ -33,7 +33,7 @@ export function SettingsCard({ title, children }: { title: string; children: Rea
   return (
     <section
       aria-label={title}
-      className="flex flex-col gap-3 rounded-card bg-white p-4 shadow-card"
+      className="pal-settings-card flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card"
     >
       <h2 className="text-2xl font-bold">{title}</h2>
       {children}

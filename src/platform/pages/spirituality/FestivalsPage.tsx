@@ -36,12 +36,12 @@ export function FestivalsPage() {
           <li key={f.id}>
             <Link
               to={`/spirituality/festivals/${f.id}`}
-              className="flex h-full flex-col gap-2 rounded-card bg-white p-3 shadow-card"
+              className="flex h-full flex-col gap-2 rounded-card bg-surface p-3 shadow-card"
             >
               <ContentImage kind="festivals" id={f.id} alt={f.visual} fallback={f.name} />
               <div className="px-1 pb-1">
                 <h2 className="text-2xl font-bold">{f.name}</h2>
-                <p className="text-slate-600">{f.summary}</p>
+                <p className="text-muted">{f.summary}</p>
                 <p className="mt-1 text-sm font-bold text-spirit-700">{f.when}</p>
               </div>
             </Link>

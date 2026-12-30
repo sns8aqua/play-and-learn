@@ -61,7 +61,7 @@ export function Modal({ open, title, onClose, children }: Props) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="w-full max-w-md rounded-card bg-white p-6 shadow-pop"
+        className="w-full max-w-md rounded-card bg-surface p-6 shadow-pop"
       >
         <h2 id={titleId} className="mb-3 text-2xl font-bold">
           {title}

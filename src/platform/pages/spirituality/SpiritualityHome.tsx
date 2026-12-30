@@ -31,7 +31,7 @@ export function SpiritualityHome() {
     <div className="flex flex-col gap-6">
       <header>
         <h1 className="text-4xl font-bold text-spirit-700">Spirituality</h1>
-        <p className="text-lg text-slate-600">
+        <p className="text-lg text-muted">
           Stories, mantras and festivals from Tamil and wider Indian traditions. Read and learn
           together.
         </p>
@@ -46,11 +46,11 @@ export function SpiritualityHome() {
             <Icon size={32} aria-hidden />
             <span className="font-display text-2xl font-bold">{label}</span>
             <span className="text-sm font-bold">{count}</span>
-            <span className="text-slate-700">{blurb}</span>
+            <span className="text-muted">{blurb}</span>
           </Link>
         ))}
       </nav>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-muted">
         Stories differ between regions and families. These are short, simple versions for learning.
         Ask an elder about your family's own traditions.
       </p>

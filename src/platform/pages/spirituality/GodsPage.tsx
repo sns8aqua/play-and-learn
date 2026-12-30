@@ -40,7 +40,7 @@ export function GodsPage() {
           <li key={g.id}>
             <Link
               to={`/spirituality/gods/${g.id}`}
-              className="flex h-full flex-col gap-2 rounded-card bg-white p-3 shadow-card"
+              className="flex h-full flex-col gap-2 rounded-card bg-surface p-3 shadow-card"
             >
               <ContentImage kind="gods" id={g.id} alt={g.visual} fallback={g.name} />
               <div className="px-1 pb-1">
@@ -48,7 +48,7 @@ export function GodsPage() {
                 <p lang="ta" className="text-spirit-700">
                   {g.tamilName}
                 </p>
-                <p className="text-slate-600">{g.title}</p>
+                <p className="text-muted">{g.title}</p>
                 <p className="mt-1 text-xs font-bold uppercase text-slate-500">
                   {TRADITION_LABEL[g.tradition]}
                 </p>

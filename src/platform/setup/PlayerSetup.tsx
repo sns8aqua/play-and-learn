@@ -35,7 +35,7 @@ export function PlayerSetup({ game, starting = false, error, onStart, onCancel }
     <div className="mx-auto flex max-w-2xl flex-col gap-5">
       <header>
         <h1 className="text-4xl font-bold">{game.name}</h1>
-        <p className="text-slate-600">
+        <p className="text-muted">
           Who is playing?{' '}
           {game.minPlayers === game.maxPlayers
             ? game.minPlayers
@@ -72,7 +72,7 @@ export function PlayerSetup({ game, starting = false, error, onStart, onCancel }
         <h2 className="text-xl font-bold">
           Lineup ({lineup.slots.length}/{game.maxPlayers})
         </h2>
-        {lineup.slots.length === 0 && <p className="text-slate-600">Nobody added yet.</p>}
+        {lineup.slots.length === 0 && <p className="text-muted">Nobody added yet.</p>}
         <LineupList
           slots={lineup.slots}
           showDifficulty={game.usesEducationEngine && mode === 'individual'}
@@ -109,10 +109,10 @@ export function PlayerSetup({ game, starting = false, error, onStart, onCancel }
           <Plus aria-hidden /> Add new player
         </Button>
       )}
-      {lineup.full && !adding && <p className="text-sm text-slate-600">The game is full.</p>}
+      {lineup.full && !adding && <p className="text-sm text-muted">The game is full.</p>}
 
       {game.usesEducationEngine && (
-        <fieldset className="flex flex-col gap-2 rounded-card bg-white p-4 shadow-card">
+        <fieldset className="flex flex-col gap-2 rounded-card bg-surface p-4 shadow-card">
           <legend className="px-1 text-lg font-bold">Difficulty</legend>
           <label className="flex min-h-touch items-center gap-3">
             <input
@@ -139,7 +139,7 @@ export function PlayerSetup({ game, starting = false, error, onStart, onCancel }
               aria-label="Shared difficulty"
               value={shared}
               onChange={(e) => setShared(e.target.value as GameSettings['sharedDifficulty'])}
-              className="min-h-touch rounded-2xl border-2 border-indigo-200 bg-white px-4"
+              className="min-h-touch rounded-2xl border-2 border-edge-strong bg-surface px-4"
             >
               <option value="easy">Easy</option>
               <option value="medium">Medium</option>

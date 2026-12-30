@@ -5,6 +5,7 @@ import { isAppSettings, isObject } from '@/core/validate';
 import { persistOptions } from './storage';
 
 export const DEFAULT_SETTINGS: AppSettings = {
+  theme: 'classic',
   soundOn: false,
   volume: 0.6,
   reducedMotion: 'system',

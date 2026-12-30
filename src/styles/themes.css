@@ -1,0 +1,246 @@
+/* Role-based palettes. Game pieces, player colours and answer feedback keep their meaning. */
+@layer base {
+  [data-theme='classic'] {
+    --color-canvas: #f8fafc;
+    --color-surface: #ffffff;
+    --color-surface-soft: #f1f5f9;
+    --color-ink: #1e1b4b;
+    --color-muted: #475569;
+    --color-edge: #e0e7ff;
+    --color-edge-strong: #c7d2fe;
+    --color-brand-50: #eef2ff;
+    --color-brand-200: #c7d2fe;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --color-geography-100: #d1fae5;
+    --color-geography-700: #047857;
+    --color-general-100: #fef3c7;
+    --color-general-700: #92400e;
+    --color-board-100: #fee2e2;
+    --color-board-700: #b91c1c;
+    --color-brain-100: #ede9fe;
+    --color-brain-700: #5b21b6;
+    --color-party-100: #fce7f3;
+    --color-party-700: #9d174d;
+    --color-arcade-100: #cffafe;
+    --color-arcade-700: #155e75;
+    --color-spirit-50: #fffbeb;
+    --color-spirit-100: #ffedd5;
+    --color-spirit-500: #f97316;
+    --color-spirit-700: #9a3412;
+    --shadow-card: 0 4px 14px -4px rgb(30 27 75 / 0.18);
+    --shadow-pop: 0 12px 32px -8px rgb(30 27 75 / 0.35);
+    --font-display: 'Baloo 2', ui-rounded, system-ui, sans-serif;
+    --pal-canvas-art: none;
+  }
+
+  [data-theme='unicorn'] {
+    --color-canvas: #fff7fc;
+    --color-surface: #ffffff;
+    --color-surface-soft: #faeefa;
+    --color-ink: #352044;
+    --color-muted: #66516f;
+    --color-edge: #f0d9ed;
+    --color-edge-strong: #dcbce5;
+    --color-brand-50: #fae8ff;
+    --color-brand-200: #e9c4f5;
+    --color-brand-500: #a855c7;
+    --color-brand-600: #7e22a8;
+    --color-brand-700: #6b218c;
+    --color-geography-100: #d6f6e9;
+    --color-geography-700: #16614d;
+    --color-general-100: #fff0be;
+    --color-general-700: #82510b;
+    --color-board-100: #ffdfec;
+    --color-board-700: #9a2859;
+    --color-brain-100: #ece1ff;
+    --color-brain-700: #66349c;
+    --color-party-100: #fbdaf4;
+    --color-party-700: #942b79;
+    --color-arcade-100: #d8f3ff;
+    --color-arcade-700: #1b5e83;
+    --color-spirit-50: #fff4fc;
+    --color-spirit-100: #ffe4ed;
+    --color-spirit-500: #be185d;
+    --color-spirit-700: #9d174d;
+    --font-display: 'Baloo 2', ui-rounded, system-ui, sans-serif;
+    --shadow-card: 0 5px 20px -6px rgb(120 55 140 / 0.16);
+    --shadow-pop: 0 14px 36px -10px rgb(120 55 140 / 0.25);
+    --pal-canvas-art:
+      radial-gradient(ellipse at 0% 0%, #ffe1ef 0, transparent 45%),
+      radial-gradient(ellipse at 100% 20%, #e9e0ff 0, transparent 45%),
+      radial-gradient(ellipse at 40% 100%, #dff8f1 0, transparent 45%);
+  }
+
+  [data-theme='ocean'] {
+    --color-canvas: #f0f9fc;
+    --color-surface: #ffffff;
+    --color-surface-soft: #e5f2f6;
+    --color-ink: #153b4a;
+    --color-muted: #45636f;
+    --color-edge: #d3e9ee;
+    --color-edge-strong: #b4d9e2;
+    --color-brand-50: #e0f4f7;
+    --color-brand-200: #b4d9e2;
+    --color-brand-500: #168599;
+    --color-brand-600: #086b80;
+    --color-brand-700: #075568;
+    --color-geography-100: #d3f3e9;
+    --color-geography-700: #15634f;
+    --color-general-100: #fff0cf;
+    --color-general-700: #805514;
+    --color-board-100: #ffe5dd;
+    --color-board-700: #983e2b;
+    --color-brain-100: #e5e8ff;
+    --color-brain-700: #494e99;
+    --color-party-100: #fce2ef;
+    --color-party-700: #943568;
+    --color-arcade-100: #d8f1fc;
+    --color-arcade-700: #155d7e;
+    --color-spirit-50: #f0faf8;
+    --color-spirit-100: #d7f2eb;
+    --color-spirit-500: #0f766e;
+    --color-spirit-700: #115e59;
+    --font-display: var(--font-sans);
+    --shadow-card: 0 5px 20px -6px rgb(20 90 110 / 0.16);
+    --shadow-pop: 0 14px 36px -10px rgb(20 90 110 / 0.25);
+    --pal-canvas-art:
+      radial-gradient(ellipse at 0% 0%, #d8f2f5 0, transparent 50%),
+      radial-gradient(ellipse at 100% 100%, #e0eee7 0, transparent 50%);
+  }
+}
+
+/* Unicorn-only finishes: keep decoration separate from readable text and game state. */
+html[data-theme='unicorn'] {
+  --pal-rainbow: linear-gradient(105deg, #f5a4cf, #d9b4fb 35%, #a6dff8 65%, #b6ead8 85%, #ffe3a4);
+}
+
+.pal-unicorn-sidebar-art {
+  display: none;
+}
+
+html[data-theme='unicorn'] .pal-sidebar {
+  background-color: #fff1fb;
+  background-image: linear-gradient(165deg, #ffe5f4, #f0e5ff 45%, #e4f8f3);
+  border-color: #d8b5eb;
+  box-shadow: 4px 0 24px -12px rgb(126 34 168 / 0.2);
+}
+
+html[data-theme='unicorn'] .pal-brand-title {
+  color: #702091;
+  line-height: 1.2;
+  text-shadow: 1px 2px 0 #fff;
+}
+
+html[data-theme='unicorn'] .pal-nav-item {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+html[data-theme='unicorn'] .pal-sidebar .pal-nav-item:not([aria-current='page']) {
+  background-color: rgb(255 255 255 / 0.7);
+}
+
+html[data-theme='unicorn'] .pal-sidebar .pal-nav-item:not([aria-current='page']):hover {
+  background-color: #fae8ff;
+}
+
+html[data-theme='unicorn'] .pal-nav-item[aria-current='page'],
+html[data-theme='unicorn'] button[data-variant='primary'] {
+  background-image: linear-gradient(110deg, #862394, #6934b5);
+  box-shadow:
+    0 4px 0 #581b7a,
+    0 7px 16px -6px rgb(126 34 168 / 0.28);
+}
+
+html[data-theme='unicorn'] button[data-variant='primary']:enabled:hover {
+  background-image: linear-gradient(110deg, #70207e, #562b96);
+}
+
+html[data-theme='unicorn'] .pal-unicorn-sidebar-art {
+  display: block;
+  color: #702091;
+  background:
+    linear-gradient(#ffffffeb, #ffffffb3) padding-box,
+    var(--pal-rainbow) border-box;
+  border: 3px solid transparent;
+}
+
+html[data-theme='unicorn'] .pal-mobile-nav {
+  background: linear-gradient(100deg, #fff0fa, #f0e9ff 55%, #e8f9f4);
+  border-top: 3px solid #ddbaed;
+  box-shadow: 0 -4px 20px -8px rgb(126 34 168 / 0.2);
+}
+
+html[data-theme='unicorn'] .pal-home-hero {
+  border: 3px solid transparent;
+  border-radius: var(--radius-card);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background:
+    linear-gradient(115deg, #fff7fc, #f6f0ff 65%, #ecfaf6) padding-box,
+    var(--pal-rainbow) border-box;
+  box-shadow: var(--shadow-card);
+}
+
+html[data-theme='unicorn'] h1,
+html[data-theme='unicorn'] .pal-brand-title {
+  letter-spacing: 0.015em;
+}
+
+html[data-theme='unicorn'] h1 {
+  color: #702091;
+  text-shadow:
+    1px 2px 0 #fff,
+    2px 3px 0 #ecd5f7;
+}
+
+html[data-theme='unicorn'] .pal-game-card,
+html[data-theme='unicorn'] .pal-settings-card {
+  background-image: linear-gradient(145deg, #fff, #fff8fd);
+  border-top: 4px solid #e3b8f2;
+}
+
+html[data-theme='unicorn'] .pal-game-card:nth-child(3n + 2) {
+  border-top-color: #f3b4d1;
+}
+html[data-theme='unicorn'] .pal-game-card:nth-child(3n) {
+  border-top-color: #a7dddb;
+}
+
+/* Narrow edge ribbons continue the theme on every route without covering content. */
+html[data-theme='unicorn'] body::before,
+html[data-theme='unicorn'] body::after {
+  content: '';
+  position: fixed;
+  inset-block: 0;
+  width: 5px;
+  background: linear-gradient(#f5a4cf, #d9b4fb 35%, #a6dff8 65%, #b6ead8 85%, #ffe3a4);
+  pointer-events: none;
+  z-index: 41;
+}
+html[data-theme='unicorn'] body::before {
+  left: 0;
+}
+html[data-theme='unicorn'] body::after {
+  right: 0;
+}
+
+@media (forced-colors: active) {
+  html[data-theme='unicorn'] body::before,
+  html[data-theme='unicorn'] body::after {
+    display: none;
+  }
+}
+
+.pal-unicorn-motif {
+  display: none;
+}
+html[data-theme='unicorn'] .pal-unicorn-motif {
+  display: inline-flex;
+}
+
+.pal-theme-preview {
+  background-color: var(--color-canvas);
+  background-image: var(--pal-canvas-art, none);
+}
