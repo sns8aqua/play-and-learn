@@ -1,0 +1,38 @@
+import type { ReactNode } from 'react';
+
+interface Props {
+  label: string;
+  hint?: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}
+
+export function ToggleRow({ label, hint, checked, onChange }: Props) {
+  return (
+    <label className="flex min-h-touch cursor-pointer items-center justify-between gap-4">
+      <span>
+        <span className="block font-bold">{label}</span>
+        {hint && <span className="block text-sm text-slate-600">{hint}</span>}
+      </span>
+      <input
+        type="checkbox"
+        role="switch"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="h-7 w-7 shrink-0 accent-brand-600"
+      />
+    </label>
+  );
+}
+
+export function SettingsCard({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section
+      aria-label={title}
+      className="flex flex-col gap-3 rounded-card bg-white p-4 shadow-card"
+    >
+      <h2 className="text-2xl font-bold">{title}</h2>
+      {children}
+    </section>
+  );
+}

@@ -6,7 +6,7 @@ import { CategoryPage } from './pages/CategoryPage';
 import { HomePage } from './pages/HomePage';
 import { LeaderboardPage } from './pages/LeaderboardPage';
 import { PlayPage } from './pages/PlayPage';
-import { StubPage } from './pages/StubPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export function AppRoutes() {
   return (
@@ -18,7 +18,7 @@ export function AppRoutes() {
         ))}
         <Route path="/play/:gameId" element={<PlayPage />} />
         <Route path="/leaderboard" element={<LeaderboardPage />} />
-        <Route path="/settings" element={<StubPage title="Settings" />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
