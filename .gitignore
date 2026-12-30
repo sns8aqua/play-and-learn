@@ -8,3 +8,5 @@ test-results
 .env*
 .vscode/*
 !.vscode/extensions.json
+docs/content-report.html
+docs/content-export.csv

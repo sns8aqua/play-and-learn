@@ -13,7 +13,10 @@
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "security": "node scripts/security-check.mjs",
-    "validate:questions": "node scripts/validate-questions.ts"
+    "validate:questions": "node scripts/validate-questions.ts",
+    "content:report": "node scripts/content-cli.ts report",
+    "content:export": "node scripts/content-cli.ts export",
+    "content:import": "node scripts/content-cli.ts import"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^6.0.1",
