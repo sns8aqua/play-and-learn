@@ -38,13 +38,22 @@ if (!/NavigationRoute|createHandlerBoundToURL/.test(sw)) fail('no SPA navigation
 
 // 2. Manifest.
 const manifest = JSON.parse(readFileSync(join(dist, 'manifest.webmanifest'), 'utf8'));
-for (const key of ['name', 'short_name', 'start_url', 'display', 'theme_color', 'background_color']) {
+for (const key of [
+  'name',
+  'short_name',
+  'start_url',
+  'display',
+  'theme_color',
+  'background_color',
+]) {
   if (!manifest[key]) fail(`manifest.${key} missing`);
 }
 if (manifest.display !== 'standalone') fail('manifest.display should be standalone');
 const icons = manifest.icons ?? [];
 const has = (size, purpose) =>
-  icons.some((i) => i.sizes === size && (purpose ? i.purpose === purpose : i.purpose !== 'maskable'));
+  icons.some(
+    (i) => i.sizes === size && (purpose ? i.purpose === purpose : i.purpose !== 'maskable'),
+  );
 if (!has('192x192')) fail('no 192x192 icon');
 if (!has('512x512')) fail('no 512x512 icon');
 if (!has('512x512', 'maskable')) fail('no 512x512 maskable icon');

@@ -55,7 +55,7 @@ export function AppLayout() {
     <div className="min-h-dvh md:flex">
       <a
         href="#main"
-        className="sr-only z-50 rounded-2xl bg-white px-4 py-3 font-bold text-brand-700 focus:not-sr-only focus:fixed focus:left-2 focus:top-2"
+        className="fixed left-2 top-2 z-50 inline-flex min-h-touch -translate-y-24 items-center rounded-2xl bg-white px-4 font-bold text-brand-700 shadow-pop focus:translate-y-0"
       >
         Skip to main content
       </a>
