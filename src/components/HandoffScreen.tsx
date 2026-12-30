@@ -9,11 +9,13 @@ interface Props {
   player: HandoffPlayer;
   /** Optional line under the heading (e.g. "Ben has chosen"). */
   message?: string;
+  /** Button text (default "I'm <name>, show my choice"). */
+  readyLabel?: string;
   onReady: () => void;
 }
 
 /** A cover screen that hides everything while the device changes hands. */
-export function HandoffScreen({ player, message, onReady }: Props) {
+export function HandoffScreen({ player, message, readyLabel, onReady }: Props) {
   return (
     <section
       aria-label="Pass the device"
@@ -30,7 +32,7 @@ export function HandoffScreen({ player, message, onReady }: Props) {
       </p>
       {/* autoFocus: the device just changed hands, so keyboard and switch users land on the button */}
       <Button autoFocus onClick={onReady}>
-        I&apos;m {player.name}, show my choice
+        {readyLabel ?? `I'm ${player.name}, show my choice`}
       </Button>
     </section>
   );

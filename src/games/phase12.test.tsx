@@ -6,6 +6,8 @@ import { useHistoryStore } from '@/platform/stores/historyStore';
 import { useSessionStore } from '@/platform/stores/sessionStore';
 import { resetStores } from '@/test/fixtures';
 import { GAMES } from './registry';
+import { battleshipModule } from './battleship';
+import { fleetCells, type BattleshipAction, type BattleshipState } from './battleship/engine';
 import { connectFourModule } from './connect-four';
 import { COLUMNS, isColumnFull, type C4State } from './connect-four/engine';
 import { ludoModule } from './ludo';
@@ -36,6 +38,7 @@ describe('Phase 12 registry entries', () => {
     const expected: Record<string, [number, number]> = {
       'connect-four': [2, 2],
       ludo: [2, 4],
+      battleship: [2, 2],
     };
     for (const [id, [min, max]] of Object.entries(expected)) {
       const g = def(id);
@@ -162,5 +165,47 @@ describe('Ludo (session)', () => {
     // The hook itself does take the queue when it is used (e2e build only).
     expect(withTestDice(createRng(1)).int(6)).toBe(5);
     delete (window as unknown as { __palDice?: number[] }).__palDice;
+  });
+});
+
+describe('Battleship (session)', () => {
+  const ben: Player = { ...ann, id: 'ben', name: 'Ben', profileId: 'p-ben' };
+  const send = (action: BattleshipAction) => {
+    const { module, state } = store().session!;
+    return store().dispatch(module.selectCurrentPlayerId(state)!, action);
+  };
+  const state = () => store().session!.state as BattleshipState;
+
+  it('only the player on turn may act, and a finished game records the shots per board size', () => {
+    store().start(def('battleship'), battleshipModule, [ann, ben], settings, 11);
+    const [first, second] = state().order;
+    expect(store().dispatch(second, { type: 'chooseFleet', fleet: 'short' })).toBe(false);
+    expect(store().dispatch(first, { type: 'chooseFleet', fleet: 'short' })).toBe(true);
+    for (let k = 0; k < 2; k++)
+      for (const a of ['reveal', 'autoPlace', 'confirmFleet'] as const)
+        expect(send({ type: a })).toBe(true);
+    expect(send({ type: 'reveal' })).toBe(true);
+    const targets = fleetCells(state(), second).flat();
+    for (const cell of targets) {
+      expect(
+        store().dispatch(first, { type: 'fire', row: Math.floor(cell / 6), col: cell % 6 }),
+      ).toBe(true);
+      if (store().session!.outcome) break;
+      send({ type: 'endTurn' });
+      send({ type: 'reveal' });
+      // The second player fires at the first free square, then passes back.
+      const shot = state().shots[second]!.length;
+      expect(store().dispatch(first, { type: 'reveal' })).toBe(false); // not first's turn
+      send({ type: 'fire', row: Math.floor(shot / 6), col: shot % 6 });
+      if (store().session!.outcome) break;
+      send({ type: 'endTurn' });
+      send({ type: 'reveal' });
+    }
+    const outcome = store().session!.outcome!;
+    expect(outcome.winnerIds).toEqual([first]);
+    expect(outcome.variant).toBe('6x6');
+    const winner = [ann, ben].find((x) => x.id === first)!;
+    const { aggregates } = useHistoryStore.getState();
+    expect(aggregates[winner.profileId!]!.bestByGame['battleship:6x6']).toBe(7);
   });
 });

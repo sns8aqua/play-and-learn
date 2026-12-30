@@ -204,6 +204,23 @@ export const GAMES: GameDefinition[] = [
     async () => (await import('./ludo')).ludoModule,
   ),
 
+  playable(
+    {
+      id: 'battleship',
+      name: 'Battleship',
+      category: 'board',
+      icon: 'Ship',
+      description: 'Find and sink the hidden fleet. Pass the device between shots.',
+      minPlayers: 2,
+      maxPlayers: 2,
+      estMinutes: 15,
+      difficulty: 3,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./battleship')).battleshipModule,
+  ),
+
   // Planned games (registry data only)
   spec({
     id: 'capital-cities',
@@ -282,19 +299,6 @@ export const GAMES: GameDefinition[] = [
     difficulty: 2,
     playMode: 'turn',
     usesEducationEngine: true,
-  }),
-  spec({
-    id: 'battleship',
-    name: 'Battleship',
-    category: 'board',
-    icon: 'Ship',
-    description: 'Find and sink the hidden fleet.',
-    minPlayers: 2,
-    maxPlayers: 2,
-    estMinutes: 15,
-    difficulty: 3,
-    playMode: 'turn',
-    usesEducationEngine: false,
   }),
   spec({
     id: 'sliding-puzzle',

@@ -259,3 +259,88 @@ test.describe('Ludo', () => {
     await page.screenshot({ path: 'test-results/ludo-375.png', fullPage: true });
   });
 });
+
+test.describe('Battleship', () => {
+  const cover = (page: Page) => page.getByRole('region', { name: 'Pass the device' });
+
+  /** While the cover is up, no board of either player may be in the DOM. */
+  async function revealAfterCheckingCover(page: Page) {
+    await expect(cover(page)).toBeVisible();
+    await expect(page.getByRole('grid')).toHaveCount(0);
+    expect(await page.locator('main').innerText()).not.toMatch(/your (Cruiser|Destroyer|Patrol)/);
+    await cover(page)
+      .getByRole('button', { name: /show my board/ })
+      .click();
+  }
+
+  async function autoPlace(page: Page) {
+    await revealAfterCheckingCover(page);
+    await page.getByRole('button', { name: 'Place my ships for me' }).click();
+    await expect(page.getByRole('grid', { name: /Your fleet/ }).getByLabel(/your/)).toHaveCount(7);
+    await page.getByRole('button', { name: /Done, hide my fleet/ }).click();
+  }
+
+  test('a short game: hidden fleets, a shot per turn, the device passed every time', async ({
+    page,
+  }) => {
+    const errors = trackErrors(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await startGame(page, 'Battleship', ['Ann', 'Ben']);
+    await page.getByRole('button', { name: /Short: 6 x 6/ }).click();
+    await autoPlace(page);
+    await autoPlace(page);
+    // Each player sweeps the other's waters from A1 onwards; the first to sink all wins.
+    const next = { Ann: 0, Ben: 0 };
+    for (let turn = 0; turn < 80 && !(await result(page).isVisible()); turn++) {
+      await revealAfterCheckingCover(page);
+      const who = (await page.getByRole('grid').first().getAttribute('aria-label'))!.startsWith(
+        'Ben',
+      )
+        ? 'Ann'
+        : 'Ben';
+      const target = page.getByRole('grid').first();
+      // My view of the other board never names their ships unless they are sunk.
+      for (const label of await target
+        .locator('[aria-label]')
+        .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')!)))
+        expect(label).toMatch(/, (not fired at|miss|hit|sunk .+)$/);
+      const n = next[who]++;
+      const name = `${String.fromCharCode(65 + (n % 6))}${Math.floor(n / 6) + 1}`;
+      const cell = target.getByRole('button', { name: new RegExp(`^${name}, not fired at`) });
+      await cell.click();
+      await page.getByRole('button', { name: `Fire at ${name}` }).click();
+      if (await result(page).isVisible()) break;
+      await expect(page.getByText(new RegExp(`^${name}: (hit!|miss\\.|you sank)`))).toBeVisible();
+      await page.getByRole('button', { name: /Done: pass the device/ }).click();
+    }
+    await expect(result(page)).toBeVisible();
+    await expect(result(page).getByRole('heading', { level: 2 })).toHaveText(/ wins!$/);
+    expect(errors).toEqual([]);
+  });
+
+  test('both boards fit at 375px; the short board keeps 48px squares', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    for (const [fleet, minCell] of [
+      ['Short: 6 x 6', 48],
+      ['Classic: 10 x 10', 26],
+    ] as const) {
+      await startGame(page, 'Battleship', ['Ann', 'Ben']);
+      await page.getByRole('button', { name: new RegExp(fleet) }).click();
+      await cover(page)
+        .getByRole('button', { name: /show my board/ })
+        .click();
+      await page.getByRole('button', { name: 'Place my ships for me' }).click();
+      const grid = page.getByRole('grid', { name: /Your fleet/ });
+      const box = (await grid.boundingBox())!;
+      expect(box.x + box.width).toBeLessThanOrEqual(375);
+      const cell = (await grid.getByRole('button').first().boundingBox())!;
+      expect(cell.width).toBeGreaterThanOrEqual(minCell);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        375,
+      );
+      await page.screenshot({ path: `test-results/battleship-${minCell}-375.png`, fullPage: true });
+      await page.getByRole('button', { name: 'Exit' }).click();
+      await page.getByRole('button', { name: 'Leave game' }).click();
+    }
+  });
+});
