@@ -153,6 +153,10 @@ async function playMemoryToEnd(page: Page, totalCards: number) {
     const other = await flip(second);
     if (other === name) {
       matched.add(first).add(second);
+    } else if (other === '') {
+      // The card vanished: this flip matched the last pair and the result screen replaced the board.
+      await expect(page.getByRole('region', { name: 'Result' })).toBeVisible();
+      return;
     } else {
       await expect(page.getByRole('button', { name: /face down/ })).toHaveCount(
         totalCards - matched.size,
