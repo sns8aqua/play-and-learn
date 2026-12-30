@@ -1,1 +1,61 @@
 @import 'tailwindcss';
+@import '@fontsource/baloo-2/latin-500.css';
+@import '@fontsource/baloo-2/latin-700.css';
+
+@theme {
+  --font-display: 'Baloo 2', ui-rounded, 'Nunito', system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* category colours: 500 = solid, 100 = soft background, 700 = text on soft */
+  --color-geography-100: #d1fae5;
+  --color-geography-500: #10b981;
+  --color-geography-700: #047857;
+  --color-general-100: #fef3c7;
+  --color-general-500: #f59e0b;
+  --color-general-700: #92400e;
+  --color-board-100: #fee2e2;
+  --color-board-500: #ef4444;
+  --color-board-700: #b91c1c;
+  --color-brain-100: #ede9fe;
+  --color-brain-500: #8b5cf6;
+  --color-brain-700: #5b21b6;
+  --color-party-100: #fce7f3;
+  --color-party-500: #ec4899;
+  --color-party-700: #9d174d;
+  --color-arcade-100: #cffafe;
+  --color-arcade-500: #06b6d4;
+  --color-arcade-700: #155e75;
+
+  --color-brand-50: #eef2ff;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 4px 14px -4px rgb(30 27 75 / 0.18);
+  --shadow-pop: 0 12px 32px -8px rgb(30 27 75 / 0.35);
+  --spacing-touch: 3rem;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #1e1b4b;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
