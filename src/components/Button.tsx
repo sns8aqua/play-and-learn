@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react';
+import { useSound } from '@/platform/sound/useSound';
 
 type Variant = 'primary' | 'secondary' | 'danger';
 
@@ -10,12 +11,26 @@ const VARIANTS: Record<Variant, string> = {
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
+  /** Skip the tap sound (the caller plays its own cue). */
+  silent?: boolean;
 }
 
-export function Button({ variant = 'primary', className = '', type = 'button', ...rest }: Props) {
+export function Button({
+  variant = 'primary',
+  className = '',
+  type = 'button',
+  silent = false,
+  onClick,
+  ...rest
+}: Props) {
+  const { play } = useSound();
   return (
     <button
       type={type}
+      onClick={(e) => {
+        if (!silent) play('tap');
+        onClick?.(e);
+      }}
       className={`inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-2xl px-5 font-display text-lg font-bold shadow-card pal-lift transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
       {...rest}
     />

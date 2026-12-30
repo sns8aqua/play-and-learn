@@ -1,6 +1,7 @@
 import { Circle, X } from 'lucide-react';
 import { Button } from '@/components/Button';
 import type { GameViewProps, Player } from '@/core/types';
+import { useSound } from '@/platform/sound/useSound';
 import { ROUNDS, type TttAction, type TttState } from './engine';
 
 function Mark({ symbol, colour, size }: { symbol: 'X' | 'O'; colour: string; size: number }) {
@@ -45,6 +46,7 @@ export function TttView({
   currentPlayerId,
   dispatch,
 }: GameViewProps<TttState, TttAction>) {
+  const { play } = useSound();
   const byId = new Map(players.map((p) => [p.id, p]));
   const symbolOf = (id: string): 'X' | 'O' => (id === state.order[0] ? 'X' : 'O');
   const mover = currentPlayerId ? byId.get(currentPlayerId) : undefined;
@@ -78,7 +80,11 @@ export function TttView({
             symbol={owner ? symbolOf(owner) : null}
             highlight={!!rr?.line?.includes(i)}
             disabled={!!rr || owner !== null || !mover}
-            onClick={() => mover && dispatch(mover.id, { type: 'place', cell: i })}
+            onClick={() => {
+              if (!mover) return;
+              play('tap');
+              dispatch(mover.id, { type: 'place', cell: i });
+            }}
           />
         ))}
       </div>

@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { GameViewProps } from '@/core/types';
+import { useSound } from '@/platform/sound/useSound';
 import { isResolving, type MemAction, type MemState } from './engine';
 import { MemCard } from './MemCard';
 import { SizePicker } from './SizePicker';
@@ -15,6 +16,13 @@ export function MemView({
 }: GameViewProps<MemState, MemAction>) {
   const mover = players.find((p) => p.id === currentPlayerId);
   const resolving = isResolving(state);
+  const { play } = useSound();
+  const lastSeen = useRef(state.last);
+  useEffect(() => {
+    if (state.last === lastSeen.current) return;
+    lastSeen.current = state.last;
+    if (state.last) play(state.last.matched ? 'correct' : 'incorrect');
+  }, [state.last, play]);
 
   useEffect(() => {
     if (!resolving || !mover) return;
@@ -62,7 +70,11 @@ export function MemView({
               matchedBy={owner?.name ?? null}
               matchedColour={owner?.colour ?? null}
               disabled={!mover || resolving || card.matchedBy !== null || state.faceUp.includes(i)}
-              onFlip={() => mover && dispatch(mover.id, { type: 'flip', index: i })}
+              onFlip={() => {
+                if (!mover) return;
+                if (!state.faceUp.length) play('tap');
+                dispatch(mover.id, { type: 'flip', index: i });
+              }}
             />
           );
         })}

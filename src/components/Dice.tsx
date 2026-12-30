@@ -1,4 +1,5 @@
 import { Dices } from 'lucide-react';
+import { useSound } from '@/platform/sound/useSound';
 import { Button } from './Button';
 
 /** Pip positions on a 3x3 grid (0-8, row-major) for each face. */
@@ -22,6 +23,7 @@ interface Props {
 
 /** A six-sided die with a roll button. The value is also announced as text for screen readers. */
 export function Dice({ value, disabled, onRoll, label = 'Roll dice' }: Props) {
+  const { play } = useSound();
   const pips = value ? (PIPS[value] ?? []) : [];
   return (
     <div className="flex items-center gap-4">
@@ -37,7 +39,14 @@ export function Dice({ value, disabled, onRoll, label = 'Roll dice' }: Props) {
           />
         ))}
       </div>
-      <Button onClick={onRoll} disabled={disabled}>
+      <Button
+        silent
+        disabled={disabled}
+        onClick={() => {
+          play('dice');
+          onRoll();
+        }}
+      >
         <Dices aria-hidden /> {label}
       </Button>
     </div>

@@ -1,7 +1,10 @@
+import { Volume2 } from 'lucide-react';
+import { Button } from '@/components/Button';
 import type { AppSettings } from '@/core/types';
 import { BackupSection } from '@/platform/settings/BackupSection';
 import { ProfilesManager } from '@/platform/settings/ProfilesManager';
 import { SettingsCard, ToggleRow } from '@/platform/settings/ToggleRow';
+import { useSound } from '@/platform/sound/useSound';
 import { useSettingsStore } from '@/platform/stores/settingsStore';
 
 const SELECT = 'min-h-touch rounded-2xl border-2 border-indigo-200 bg-white px-4 text-base';
@@ -9,6 +12,7 @@ const SELECT = 'min-h-touch rounded-2xl border-2 border-indigo-200 bg-white px-4
 export function SettingsPage() {
   const settings = useSettingsStore((s) => s.settings);
   const update = useSettingsStore((s) => s.update);
+  const { play } = useSound();
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5">
@@ -34,6 +38,15 @@ export function SettingsPage() {
             className="min-h-touch accent-brand-600 disabled:opacity-40"
           />
         </label>
+        <Button
+          variant="secondary"
+          silent
+          disabled={!settings.soundOn}
+          onClick={() => play('correct')}
+          className="self-start"
+        >
+          <Volume2 aria-hidden /> Play a sample sound
+        </Button>
         <ToggleRow
           label="Read aloud"
           hint="Reads questions out loud, where your device supports it."

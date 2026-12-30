@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/Button';
+import { useSound } from '@/platform/sound/useSound';
 
 interface Props {
   correct: boolean;
@@ -21,6 +23,12 @@ export function FeedbackPanel({
   nextLabel,
   onNext,
 }: Props) {
+  const { play } = useSound();
+  // Mounts once per answered question; the answer click is the user gesture.
+  useEffect(() => {
+    play(correct ? 'correct' : 'incorrect');
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- play once per mount, not when volume changes
+  }, []);
   const Icon = correct ? CheckCircle2 : XCircle;
   return (
     <section
