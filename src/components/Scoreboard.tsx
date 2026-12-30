@@ -1,4 +1,5 @@
 import type { Player } from '@/core/types';
+import { ScorePop } from './motion/ScorePop';
 import { PlayerCard } from './PlayerCard';
 
 interface Props {
@@ -17,9 +18,7 @@ export function Scoreboard({ players, scores, currentPlayerId }: Props) {
             highlight={p.id === currentPlayerId}
             subtitle={p.profileId ? undefined : 'Guest'}
           >
-            <span className="font-display text-2xl font-bold" aria-label={`${p.name} score`}>
-              {scores[p.id] ?? 0}
-            </span>
+            <ScorePop value={scores[p.id] ?? 0} label={`${p.name} score`} />
           </PlayerCard>
         </li>
       ))}

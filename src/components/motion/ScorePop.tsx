@@ -1,0 +1,27 @@
+import { useEffect, useRef } from 'react';
+import { useAnimate } from 'framer-motion';
+import { useReduceMotion } from '@/platform/motion/useMotion';
+
+/** A number that pops briefly whenever it changes (not on first render). */
+export function ScorePop({ value, label }: { value: number; label: string }) {
+  const reduce = useReduceMotion();
+  const [scope, animate] = useAnimate<HTMLSpanElement>();
+  const previous = useRef(value);
+  useEffect(() => {
+    if (previous.current === value) return;
+    previous.current = value;
+    if (!reduce && scope.current) {
+      void animate(scope.current, { scale: [1.5, 1] }, { duration: 0.35, ease: 'easeOut' });
+    }
+  }, [value, reduce, animate, scope]);
+  return (
+    <span
+      ref={scope}
+      data-motion={reduce ? 'reduced' : 'full'}
+      aria-label={label}
+      className="inline-block font-display text-2xl font-bold"
+    >
+      {value}
+    </span>
+  );
+}

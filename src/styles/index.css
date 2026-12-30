@@ -59,3 +59,31 @@ h3 {
   outline: 3px solid var(--color-brand-600);
   outline-offset: 2px;
 }
+
+/* Motion. `data-reduce-motion` on <html> is the resolved preference (OS setting or the in-app
+   override, see useSyncMotionAttribute), so this one rule covers both. */
+.pal-lift {
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+.pal-lift:enabled:hover,
+a.pal-lift:hover,
+article.pal-lift:hover {
+  transform: translateY(-2px);
+}
+.pal-lift:enabled:active,
+a.pal-lift:active {
+  transform: scale(0.97);
+}
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+html[data-reduce-motion='true'] .pal-lift:hover,
+html[data-reduce-motion='true'] .pal-lift:active {
+  transform: none !important;
+}

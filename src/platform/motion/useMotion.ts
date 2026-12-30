@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { useSettingsStore } from '@/platform/stores/settingsStore';
 
@@ -17,4 +18,12 @@ export function useMotionProps() {
   return reduce
     ? { transition: { duration: 0 } }
     : { transition: { type: 'spring' as const, stiffness: 300, damping: 24 } };
+}
+
+/** Mirrors the resolved preference onto <html> so CSS transitions can honour the in-app setting too. */
+export function useSyncMotionAttribute(): void {
+  const reduce = useReduceMotion();
+  useEffect(() => {
+    document.documentElement.dataset.reduceMotion = String(reduce);
+  }, [reduce]);
 }

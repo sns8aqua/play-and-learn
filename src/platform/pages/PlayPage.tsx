@@ -5,6 +5,7 @@ import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { GAMES } from '@/games/registry';
 import type { GameSettings, Player } from '@/core/types';
+import { SessionEffects } from '@/platform/session/SessionEffects';
 import { SessionShell } from '@/platform/session/SessionShell';
 import { PlayerSetup } from '@/platform/setup/PlayerSetup';
 import { useSessionStore } from '@/platform/stores/sessionStore';
@@ -34,13 +35,16 @@ export function PlayPage() {
 
   if (session && session.game.id === game.id) {
     return (
-      <SessionShell
-        session={session}
-        onExit={() => {
-          exit();
-          navigate('/');
-        }}
-      />
+      <>
+        <SessionShell
+          session={session}
+          onExit={() => {
+            exit();
+            navigate('/');
+          }}
+        />
+        <SessionEffects session={session} />
+      </>
     );
   }
 

@@ -30,7 +30,7 @@ function Cell({
       aria-label={owner && symbol ? `${where}, ${symbol} by ${owner.name}` : `${where}, empty`}
       disabled={disabled}
       onClick={onClick}
-      className={`flex aspect-square min-h-20 items-center justify-center rounded-2xl bg-white shadow-card ring-2 transition-colors enabled:hover:bg-brand-50 disabled:cursor-default ${
+      className={`flex aspect-square min-h-20 items-center justify-center rounded-2xl bg-white shadow-card ring-2 pal-lift transition-colors enabled:hover:bg-brand-50 disabled:cursor-default ${
         highlight ? 'ring-4 ring-green-600' : 'ring-slate-300'
       }`}
     >

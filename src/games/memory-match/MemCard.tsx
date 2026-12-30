@@ -35,7 +35,7 @@ export function MemCard({
       aria-label={label}
       disabled={disabled}
       onClick={onFlip}
-      className={`flex aspect-square min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl p-1 shadow-card ring-2 transition-transform duration-200 enabled:hover:scale-105 disabled:cursor-default ${
+      className={`flex aspect-square min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl p-1 shadow-card ring-2 pal-lift disabled:cursor-default ${
         faceUp || matchedBy ? 'bg-white' : 'bg-brand-600 ring-brand-700'
       } ${matchedBy ? 'ring-4' : faceUp ? 'ring-slate-400' : ''}`}
       style={

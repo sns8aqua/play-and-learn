@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Brain,
   Dices,
@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { PageTransition } from '@/components/motion/PageTransition';
+import { useSyncMotionAttribute } from '@/platform/motion/useMotion';
 import { NoticeBanner } from './NoticeBanner';
 import { PwaStatus } from './pwa/PwaStatus';
 
@@ -47,6 +49,8 @@ function NavItem({ item, compact }: { item: (typeof NAV)[number]; compact: boole
 }
 
 export function AppLayout() {
+  useSyncMotionAttribute();
+  const { pathname } = useLocation();
   return (
     <div className="min-h-dvh md:flex">
       <aside className="hidden w-64 shrink-0 border-r border-indigo-100 bg-white p-4 md:block">
@@ -63,7 +67,9 @@ export function AppLayout() {
         <NoticeBanner />
         <PwaStatus />
         <ErrorBoundary>
-          <Outlet />
+          <PageTransition routeKey={pathname}>
+            <Outlet />
+          </PageTransition>
         </ErrorBoundary>
       </main>
       <nav
