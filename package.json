@@ -22,7 +22,8 @@
     "test:devices": "playwright test -c playwright.devices.config.ts",
     "screenshots": "node scripts/screenshots.mjs",
     "offline:check": "node scripts/offline-check.mjs",
-    "spirit:prompts": "node scripts/spirituality-prompts.mjs"
+    "spirit:prompts": "node scripts/spirituality-prompts.mjs",
+    "spirit:images": "node scripts/spirituality-images.mjs"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^6.0.1",
