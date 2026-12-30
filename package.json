@@ -19,7 +19,10 @@
     "content:import": "node scripts/content-cli.ts import",
     "shots": "node scripts/responsive-shots.mjs",
     "pwa:audit": "node scripts/pwa-audit.mjs",
-    "test:devices": "playwright test -c playwright.devices.config.ts"
+    "test:devices": "playwright test -c playwright.devices.config.ts",
+    "screenshots": "node scripts/screenshots.mjs",
+    "offline:check": "node scripts/offline-check.mjs",
+    "spirit:prompts": "node scripts/spirituality-prompts.mjs"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^6.0.1",
