@@ -161,3 +161,28 @@ test('QA-2: the turn banner wraps long names inside a 375px screen', async ({ pa
     .toBeLessThanOrEqual(375);
   expect(errors).toEqual([]);
 });
+
+test('QA-3: the Tic-Tac-Toe symbol legend wraps long names inside a 375px screen', async ({
+  page,
+}) => {
+  const errors = trackErrors(page);
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto('/play/tic-tac-toe');
+  for (const name of ['WWWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWV']) {
+    await page.getByRole('button', { name: /Add new player/ }).click();
+    await page.getByLabel('Name').fill(name);
+    await page.getByRole('button', { name: 'Play as guest' }).click();
+  }
+  await page.getByRole('button', { name: 'Start game' }).click();
+  const items = page.getByRole('list', { name: 'Symbols' }).getByRole('listitem');
+  await expect(items).toHaveCount(2);
+  for (const i of [0, 1]) {
+    await expect
+      .poll(async () => {
+        const b = (await items.nth(i).boundingBox())!;
+        return b.x + b.width;
+      })
+      .toBeLessThanOrEqual(375);
+  }
+  expect(errors).toEqual([]);
+});

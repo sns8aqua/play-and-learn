@@ -77,13 +77,15 @@ export function TttView({
       <p className="text-center font-bold text-slate-600">
         Round {state.round} of {ROUNDS} (first to 2 wins)
       </p>
-      <ul aria-label="Symbols" className="flex justify-center gap-6">
+      <ul aria-label="Symbols" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
         {state.order.map((id) => {
           const p = byId.get(id)!;
           return (
             <li key={id} className="flex items-center gap-2 font-bold">
               <Mark symbol={symbolOf(id)} colour={p.colour} size={24} />
-              {symbolOf(id)} = {p.name}
+              <span className="min-w-0 [overflow-wrap:anywhere]">
+                {symbolOf(id)} = {p.name}
+              </span>
             </li>
           );
         })}
