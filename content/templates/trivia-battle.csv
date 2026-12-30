@@ -1,0 +1,2 @@
+category,difficulty,prompt,correct,wrong1,wrong2,wrong3,explanation,source,volatile,recheck_by
+Animals,easy,Which animal is the largest on Earth?,Blue whale,African elephant,Giraffe,Great white shark,The blue whale is the largest animal known to have ever lived.,Example only - delete this row,false,

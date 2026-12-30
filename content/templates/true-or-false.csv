@@ -1,0 +1,2 @@
+difficulty,statement,answer,explanation,category,source,volatile,recheck_by
+easy,A spider has eight legs.,true,Spiders are arachnids and all have eight legs.,true-or-false,Example only - delete this row,false,
