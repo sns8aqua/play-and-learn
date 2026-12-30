@@ -2,12 +2,45 @@ import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import { defineConfig } from 'vitest/config';
+import { defineConfig, type Plugin } from 'vitest/config';
+
+/** Strict Content-Security-Policy, built output only (dev needs inline scripts for HMR). See SECURITY.md. */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'", // framer-motion / React set inline styles
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
+const cspPlugin: Plugin = {
+  name: 'play-and-learn-csp',
+  apply: 'build',
+  transformIndexHtml: () => [
+    {
+      tag: 'meta',
+      attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP },
+      injectTo: 'head-prepend',
+    },
+    {
+      tag: 'meta',
+      attrs: { name: 'referrer', content: 'no-referrer' },
+      injectTo: 'head-prepend',
+    },
+  ],
+};
 
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    cspPlugin,
     VitePWA({
       // 'prompt': a new version waits until the family taps "Update", so a game is never interrupted.
       registerType: 'prompt',
