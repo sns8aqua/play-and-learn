@@ -13,6 +13,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { NoticeBanner } from './NoticeBanner';
+import { PwaStatus } from './pwa/PwaStatus';
 
 const NAV: { to: string; label: string; short: string; Icon: LucideIcon }[] = [
   { to: '/', label: 'Home', short: 'Home', Icon: Home },
@@ -60,6 +61,7 @@ export function AppLayout() {
       </aside>
       <main className="min-w-0 flex-1 p-4 pb-28 md:p-8 md:pb-8">
         <NoticeBanner />
+        <PwaStatus />
         <ErrorBoundary>
           <Outlet />
         </ErrorBoundary>
