@@ -24,6 +24,16 @@ const GAMES: OfflineGame[] = [
       await expect(p.getByText('1 move', { exact: true })).toBeVisible();
     },
   },
+  {
+    name: 'Pattern Recall',
+    players: ['Una'],
+    ready: async (p) => {
+      await p.getByRole('button', { name: 'Start my turn' }).click();
+      await expect(p.getByRole('group', { name: 'Pattern tiles' }).getByRole('button')).toHaveCount(
+        4, // guests default to ages 7-9
+      );
+    },
+  },
 ];
 
 test('Phase 13 games work offline after the first load', async ({ page, context }) => {

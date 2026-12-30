@@ -3,6 +3,8 @@ import type { GameSettings, Player } from '@/core/types';
 import { useHistoryStore } from '@/platform/stores/historyStore';
 import { useSessionStore } from '@/platform/stores/sessionStore';
 import { GAMES } from './registry';
+import { patternRecallModule } from './pattern-recall';
+import type { RecallState } from './pattern-recall/engine';
 import { slidingPuzzleModule } from './sliding-puzzle';
 import type { SlideState } from './sliding-puzzle/engine';
 import { solve } from './sliding-puzzle/testSolver';
@@ -26,8 +28,8 @@ beforeEach(() => {
 });
 
 describe('Phase 13 registry entries', () => {
-  it('Sliding Puzzle is playable and allows solo play', () => {
-    const g = def('sliding-puzzle');
+  it.each(['sliding-puzzle', 'pattern-recall'])('%s is playable and allows solo play', (id) => {
+    const g = def(id);
     expect(g).toMatchObject({ status: 'playable', category: 'brain', minPlayers: 1 });
     expect(g.maxPlayers).toBe(4);
     expect(typeof g.load).toBe('function');
@@ -90,5 +92,53 @@ describe('Sliding Puzzle in the session', () => {
     const stats = useHistoryStore.getState().aggregates['profile-s']!;
     expect(stats.games).toBe(1);
     expect(stats.bestByGame).toEqual({});
+  });
+});
+
+describe('Pattern Recall in the session', () => {
+  /** Repeats the current sequence `rounds` times, then makes a mistake. */
+  function playTurn(id: string, rounds: number) {
+    const { dispatch } = useSessionStore.getState();
+    dispatch(id, { type: 'begin' });
+    for (let r = 0; r < rounds; r++) {
+      useSessionStore.getState().dispatch(id, { type: 'watched' });
+      for (const tile of sessionState<RecallState>().sequence) {
+        useSessionStore.getState().dispatch(id, { type: 'press', tile });
+      }
+    }
+    useSessionStore.getState().dispatch(id, { type: 'watched' });
+    const s = sessionState<RecallState>();
+    const wrong = (s.sequence[0]! + 1) % s.configs[id]!.tiles;
+    useSessionStore.getState().dispatch(id, { type: 'press', tile: wrong });
+  }
+
+  it('rejects presses from the player who is not playing', () => {
+    useSessionStore
+      .getState()
+      .start(def('pattern-recall'), patternRecallModule, [player('a'), player('b')], settings, 4);
+    const first = sessionState<RecallState>().order[0]!;
+    const other = first === 'a' ? 'b' : 'a';
+    expect(useSessionStore.getState().dispatch(other, { type: 'begin' })).toBe(false);
+    expect(useSessionStore.getState().rejection).toMatch(/turn/);
+    expect(sessionState<RecallState>().phase).toBe('ready');
+  });
+
+  it('a solo game records the longest sequence as a higher-is-better best, and no win', () => {
+    const solo = player('s', 'profile-s'); // 10-12: starts at 2
+    const once = (seed: number, rounds: number) => {
+      useSessionStore
+        .getState()
+        .start(def('pattern-recall'), patternRecallModule, [solo], settings, seed);
+      playTurn('s', rounds);
+    };
+    once(1, 3); // repeats 2, 3 and 4 tiles
+    once(2, 1); // a worse game does not replace the best
+    const stats = useHistoryStore.getState().aggregates['profile-s']!;
+    expect(stats).toMatchObject({ games: 2, wins: 0, points: 4 + 2 });
+    expect(stats.bestByGame).toEqual({ 'pattern-recall': 4 });
+    expect(useHistoryStore.getState().records[0]).toMatchObject({
+      metricLabel: 'Longest sequence',
+    });
+    expect(useHistoryStore.getState().records[0]!.lowerIsBetter).toBeUndefined();
   });
 });
