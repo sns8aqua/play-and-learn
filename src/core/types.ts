@@ -58,6 +58,8 @@ export interface GameSettings {
   difficultyMode: DifficultyMode;
   /** Used when difficultyMode is 'shared'. */
   sharedDifficulty: Difficulty;
+  /** Snakes & Ladders: an exact roll is needed to finish. Copied from AppSettings when a game starts. */
+  snakesExactRoll?: boolean;
 }
 
 export interface Rng {

@@ -8,6 +8,7 @@ import type { GameSettings, Player } from '@/core/types';
 import { SessionShell } from '@/platform/session/SessionShell';
 import { PlayerSetup } from '@/platform/setup/PlayerSetup';
 import { useSessionStore } from '@/platform/stores/sessionStore';
+import { useSettingsStore } from '@/platform/stores/settingsStore';
 
 export function PlayPage() {
   const { gameId } = useParams();
@@ -16,6 +17,7 @@ export function PlayPage() {
   const session = useSessionStore((s) => s.session);
   const start = useSessionStore((s) => s.start);
   const exit = useSessionStore((s) => s.exit);
+  const snakesExactRoll = useSettingsStore((s) => s.settings.snakesExactRoll);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,7 +49,8 @@ export function PlayPage() {
     setError(null);
     try {
       const module = await game!.load!();
-      start(game!, module, players, settings);
+      // App-level options a game may read travel inside GameSettings (games cannot import stores).
+      start(game!, module, players, { ...settings, snakesExactRoll });
     } catch {
       setError('The game could not be loaded. Check your connection and try again.');
     } finally {
