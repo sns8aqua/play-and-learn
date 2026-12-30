@@ -69,7 +69,7 @@ test.describe('Tic-Tac-Toe against the computer', () => {
       if (await next.isVisible()) await next.click();
       else if (await page.getByText("Ann's turn").isVisible()) {
         const cell = empty.first();
-        if (await cell.isEnabled()) await cell.click();
+        if (await cell.isEnabled({ timeout: 500 }).catch(() => false)) await cell.click();
       } else await page.waitForTimeout(200);
     }
     await expect(result(page)).toBeVisible();
@@ -186,7 +186,10 @@ async function playLudo(page: Page) {
   const roll = page.getByRole('button', { name: /Roll dice/ });
   for (let i = 0; i < 400 && !(await result(page).isVisible()); i++) {
     if (await choose.first().isVisible()) await choose.first().click();
-    else if (await roll.isEnabled()) await roll.click({ timeout: 2000 }).catch(() => undefined);
+    // Short timeout: the game can end between the result check and this one, and then the Roll
+    // button is gone for good (isEnabled would wait for it until the test times out).
+    else if (await roll.isEnabled({ timeout: 500 }).catch(() => false))
+      await roll.click({ timeout: 2000 }).catch(() => undefined);
     else await page.waitForTimeout(50);
   }
 }
