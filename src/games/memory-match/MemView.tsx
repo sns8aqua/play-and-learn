@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import type { GameViewProps } from '@/core/types';
 import { useSound } from '@/platform/sound/useSound';
 import { isResolving, type MemAction, type MemState } from './engine';
@@ -49,7 +49,10 @@ export function MemView({
         : `No match. Remember these cards!`;
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-3">
+    <div
+      className="mx-auto flex w-full max-w-xl flex-col gap-3 short:max-w-[calc((100dvh-6rem)*var(--grid-ratio))]"
+      style={{ '--grid-ratio': state.size.cols / state.size.rows } as CSSProperties}
+    >
       <p aria-live="polite" className="min-h-6 text-center font-bold text-slate-700">
         {message}
       </p>

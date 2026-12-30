@@ -63,7 +63,7 @@ export function AppLayout() {
           ))}
         </nav>
       </aside>
-      <main className="min-w-0 flex-1 p-4 pb-28 md:p-8 md:pb-8">
+      <main className="min-w-0 flex-1 p-4 pb-28 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:p-8 md:pb-8 md:pr-[max(2rem,env(safe-area-inset-right))]">
         <NoticeBanner />
         <PwaStatus />
         <ErrorBoundary>
@@ -74,7 +74,7 @@ export function AppLayout() {
       </main>
       <nav
         aria-label="Main mobile"
-        className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t border-indigo-100 bg-white p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t border-indigo-100 bg-white p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] md:hidden"
       >
         {NAV.map((n) => (
           <NavItem key={n.to} item={n} compact />

@@ -43,14 +43,17 @@ export function SnlView({
   const who = players.find((p) => p.id === state.last?.playerId);
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
-      <Board
-        players={players}
-        squares={squares}
-        movingId={moving?.playerId ?? null}
-        animate={!reduce}
-      />
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    // Short landscape: the board is capped to the viewport height and the controls sit beside it.
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-4 short:max-w-none short:flex-row short:items-start">
+      <div className="w-full short:w-[min(66%,calc(100dvh-4rem))] short:shrink-0">
+        <Board
+          players={players}
+          squares={squares}
+          movingId={moving?.playerId ?? null}
+          animate={!reduce}
+        />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-4 short:min-w-0 short:flex-1 short:flex-col short:items-start">
         <Dice
           value={state.last?.roll ?? null}
           disabled={!mover || moving !== null}

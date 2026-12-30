@@ -97,7 +97,7 @@ export function Dice({ value, disabled, onRoll, onRollingChange, label = 'Roll d
   };
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       <div
         role="img"
         aria-label={

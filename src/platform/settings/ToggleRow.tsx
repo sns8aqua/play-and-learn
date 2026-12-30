@@ -23,7 +23,7 @@ export function ToggleRow({ label, hint, checked, disabled = false, onChange }: 
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-8 w-8 shrink-0 accent-brand-600"
+        className="size-11 shrink-0 accent-brand-600"
       />
     </label>
   );
