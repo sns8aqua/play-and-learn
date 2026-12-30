@@ -101,6 +101,37 @@ describe('session store', () => {
     expect(useSessionStore.getState().dispatch('g1', { type: 'draw' })).toBe(false);
   });
 
+  it.each([2, 3, 4])('%i players: turns rotate through everyone and wrap', (n) => {
+    const lineup = Array.from({ length: n }, (_, i) => player(`p${i}`));
+    useSessionStore.getState().start(game, dummy.dummyModule, lineup, settings, 7);
+    const s0 = useSessionStore.getState().session!;
+    expect(Object.values(dummy.dummyModule.selectScores(s0.state))).toEqual(Array(n).fill(0));
+    const seen: string[] = [];
+    for (let i = 0; i < n * 2; i++) {
+      const s = useSessionStore.getState().session!;
+      seen.push(dummy.dummyModule.selectCurrentPlayerId(s.state)!);
+      useSessionStore.getState().dispatch(seen.at(-1)!, { type: 'draw' });
+    }
+    expect(new Set(seen.slice(0, n)).size).toBe(n);
+    expect(seen.slice(n)).toEqual(seen.slice(0, n));
+  });
+
+  it('flags a personal best only when a saved player beats a stored best', () => {
+    const run = (seed: number) => {
+      useSessionStore
+        .getState()
+        .start(game, dummy.dummyModule, [player('a', 'pa')], settings, seed);
+      playToEnd();
+      return useSessionStore.getState().session!;
+    };
+    expect(run(1).personalBests).toEqual([]); // first game: nothing to beat
+    useHistoryStore.setState((h) => ({
+      ...h,
+      aggregates: { pa: { ...h.aggregates.pa!, bestByGame: { 'dummy-game': -1 } } },
+    }));
+    expect(run(1).personalBests).toEqual(['a']);
+  });
+
   it('restart resets scores with the same lineup; exit clears', () => {
     useSessionStore
       .getState()
