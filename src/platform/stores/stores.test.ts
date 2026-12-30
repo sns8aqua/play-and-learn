@@ -109,7 +109,7 @@ describe('session store', () => {
     useSessionStore.getState().restart();
     const s = useSessionStore.getState().session!;
     expect(s.outcome).toBeNull();
-    expect(s.state.taken).toBe(0);
+    expect((s.state as { taken: number }).taken).toBe(0);
     expect(s.players.map((p) => p.id).sort()).toEqual(['a', 'b']);
     expect(TURNS_EACH).toBe(3);
     useSessionStore.getState().exit();
