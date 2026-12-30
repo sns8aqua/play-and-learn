@@ -1,0 +1,66 @@
+import { Trophy } from 'lucide-react';
+import { Button } from '@/components/Button';
+import { PlayerCard } from '@/components/PlayerCard';
+import type { GameOutcome, Player } from '@/core/types';
+
+interface Props {
+  players: Player[];
+  outcome: GameOutcome;
+  onRestart: () => void;
+  onExit: () => void;
+}
+
+export function GameResult({ players, outcome, onRestart, onExit }: Props) {
+  const winners = players.filter((p) => outcome.winnerIds.includes(p.id));
+  const ranked = [...players].sort(
+    (a, b) => (outcome.scores[b.id] ?? 0) - (outcome.scores[a.id] ?? 0),
+  );
+  const headline =
+    winners.length === 1
+      ? `${winners[0]!.name} wins!`
+      : winners.length > 1
+        ? `It's a tie: ${winners.map((w) => w.name).join(' & ')}!`
+        : "It's a draw!";
+  return (
+    <section aria-label="Result" className="mx-auto flex max-w-xl flex-col gap-5 text-center">
+      <Trophy size={56} className="mx-auto text-amber-500" aria-hidden />
+      <h2 className="text-4xl font-bold">{headline}</h2>
+      <p className="text-lg text-slate-600">
+        Great playing, everyone! Every game helps you learn something new.
+      </p>
+      <ol aria-label="Final scoreboard" className="flex flex-col gap-2 text-left">
+        {ranked.map((p) => {
+          const c = outcome.correct?.[p.id];
+          return (
+            <li key={p.id}>
+              <PlayerCard
+                player={p}
+                subtitle={
+                  c ? `${c.correct} of ${c.total} correct` : p.profileId ? undefined : 'Guest'
+                }
+              >
+                <span className="text-right">
+                  <span className="block font-display text-2xl font-bold">
+                    {outcome.scores[p.id] ?? 0}
+                  </span>
+                  <span className="text-xs text-slate-600">points earned</span>
+                </span>
+              </PlayerCard>
+            </li>
+          );
+        })}
+      </ol>
+      {players.every((p) => !p.profileId) && (
+        <p className="text-sm text-slate-600">
+          Only guests played, so this game was not saved to the leaderboard.
+        </p>
+      )}
+      <div className="flex flex-wrap justify-center gap-3">
+        <Button onClick={onRestart}>Play again</Button>
+        <Button variant="secondary" onClick={onExit}>
+          Back to games
+        </Button>
+      </div>
+    </section>
+  );
+}

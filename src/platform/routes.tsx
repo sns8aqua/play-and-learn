@@ -4,6 +4,7 @@ import { CATEGORY_META } from '@/components/categories';
 import { AppLayout } from './AppLayout';
 import { CategoryPage } from './pages/CategoryPage';
 import { HomePage } from './pages/HomePage';
+import { PlayPage } from './pages/PlayPage';
 import { StubPage } from './pages/StubPage';
 
 export function AppRoutes() {
@@ -14,6 +15,7 @@ export function AppRoutes() {
         {GAME_CATEGORIES.map((c) => (
           <Route key={c} path={CATEGORY_META[c].path} element={<CategoryPage category={c} />} />
         ))}
+        <Route path="/play/:gameId" element={<PlayPage />} />
         <Route path="/leaderboard" element={<StubPage title="Leaderboard" />} />
         <Route path="/settings" element={<StubPage title="Settings" />} />
         <Route path="*" element={<Navigate to="/" replace />} />

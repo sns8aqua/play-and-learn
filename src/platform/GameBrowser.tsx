@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { SearchX } from 'lucide-react';
 import { GameCard } from '@/components/GameCard';
 import { EmptyState } from '@/components/EmptyState';
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function GameBrowser({ games, showCategoryFilter = false }: Props) {
+  const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<GameCategory | 'all'>('all');
 
@@ -67,6 +69,7 @@ export function GameBrowser({ games, showCategoryFilter = false }: Props) {
             title="Available"
             games={available}
             empty="No games are playable yet. Check back soon!"
+            onPlay={(g) => navigate(`/play/${g.id}`)}
           />
           <Section title="Coming soon" games={soon} />
         </>
@@ -79,10 +82,12 @@ function Section({
   title,
   games,
   empty,
+  onPlay,
 }: {
   title: string;
   games: GameDefinition[];
   empty?: string;
+  onPlay?: (game: GameDefinition) => void;
 }) {
   if (games.length === 0 && !empty) return null;
   return (
@@ -93,7 +98,7 @@ function Section({
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {games.map((g) => (
-            <GameCard key={g.id} game={g} />
+            <GameCard key={g.id} game={g} onPlay={onPlay} />
           ))}
         </div>
       )}

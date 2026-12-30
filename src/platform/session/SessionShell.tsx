@@ -1,0 +1,93 @@
+import { useState } from 'react';
+import { Pause, RotateCcw, LogOut } from 'lucide-react';
+import { Button } from '@/components/Button';
+import { ConfirmationDialog } from '@/components/ConfirmationDialog';
+import { Modal } from '@/components/Modal';
+import { Scoreboard } from '@/components/Scoreboard';
+import { TurnIndicator } from '@/components/TurnIndicator';
+import { useSessionStore, type Session } from '@/platform/stores/sessionStore';
+import { GameResult } from './GameResult';
+
+type Dialog = 'pause' | 'restart' | 'exit' | null;
+
+/** Wraps any GameModule: turn guard, scoreboard, pause/restart/exit, result screen. */
+export function SessionShell({ session, onExit }: { session: Session; onExit: () => void }) {
+  const dispatch = useSessionStore((s) => s.dispatch);
+  const restart = useSessionStore((s) => s.restart);
+  const rejection = useSessionStore((s) => s.rejection);
+  const [dialog, setDialog] = useState<Dialog>(null);
+  const { module, state, players, settings, outcome, game } = session;
+
+  const currentId = module.selectCurrentPlayerId(state);
+  const current = players.find((p) => p.id === currentId) ?? null;
+  const View = module.Component;
+
+  if (outcome) {
+    return <GameResult players={players} outcome={outcome} onRestart={restart} onExit={onExit} />;
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">{game.name}</h1>
+        <div className="flex gap-2">
+          <Button variant="secondary" aria-label="Pause" onClick={() => setDialog('pause')}>
+            <Pause aria-hidden /> Pause
+          </Button>
+          <Button variant="secondary" aria-label="Restart" onClick={() => setDialog('restart')}>
+            <RotateCcw aria-hidden /> Restart
+          </Button>
+          <Button variant="secondary" aria-label="Exit" onClick={() => setDialog('exit')}>
+            <LogOut aria-hidden /> Exit
+          </Button>
+        </div>
+      </header>
+      <TurnIndicator player={current} />
+      <Scoreboard
+        players={players}
+        scores={module.selectScores(state)}
+        currentPlayerId={currentId}
+      />
+      {rejection && (
+        <p role="alert" className="rounded-2xl bg-amber-100 px-4 py-2 font-bold text-amber-900">
+          {rejection}
+        </p>
+      )}
+      <View
+        state={state}
+        players={players}
+        settings={settings}
+        currentPlayerId={currentId}
+        dispatch={dispatch}
+      />
+
+      <Modal open={dialog === 'pause'} title="Game paused" onClose={() => setDialog(null)}>
+        <p className="mb-5">Take a break. Nothing changes until you come back.</p>
+        <Button onClick={() => setDialog(null)}>Resume</Button>
+      </Modal>
+      <ConfirmationDialog
+        open={dialog === 'restart'}
+        title="Restart game?"
+        message="Everyone starts again from zero with the same players."
+        confirmLabel="Restart"
+        onCancel={() => setDialog(null)}
+        onConfirm={() => {
+          setDialog(null);
+          restart();
+        }}
+      />
+      <ConfirmationDialog
+        open={dialog === 'exit'}
+        title="Leave this game?"
+        message="The game in progress will not be saved."
+        confirmLabel="Leave game"
+        destructive
+        onCancel={() => setDialog(null)}
+        onConfirm={() => {
+          setDialog(null);
+          onExit();
+        }}
+      />
+    </div>
+  );
+}
