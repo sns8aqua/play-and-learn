@@ -1,0 +1,104 @@
+import { useState } from 'react';
+import { AvatarSelector } from '@/components/AvatarSelector';
+import { Button } from '@/components/Button';
+import { ColourPicker } from '@/components/ColourPicker';
+import {
+  AGE_GROUPS,
+  AVATARS,
+  MAX_NAME_LENGTH,
+  nextFreeColour,
+  normaliseName,
+  validateName,
+} from '@/core/players';
+import type { AgeGroup } from '@/core/types';
+
+export interface ProfileValues {
+  name: string;
+  avatar: string;
+  colour: string;
+  ageGroup: AgeGroup;
+}
+
+interface Props {
+  initial?: ProfileValues;
+  takenColours?: readonly string[];
+  takenNames?: readonly string[];
+  /** Each entry renders a submit button; the first is the primary action. */
+  submits: { label: string; onSubmit: (v: ProfileValues) => void }[];
+  onCancel: () => void;
+}
+
+export function ProfileForm({
+  initial,
+  takenColours = [],
+  takenNames = [],
+  submits,
+  onCancel,
+}: Props) {
+  const [name, setName] = useState(initial?.name ?? '');
+  const [avatar, setAvatar] = useState(initial?.avatar ?? AVATARS[0]!);
+  const [colour, setColour] = useState(initial?.colour ?? nextFreeColour(takenColours));
+  const [ageGroup, setAgeGroup] = useState<AgeGroup>(initial?.ageGroup ?? '7-9');
+
+  const clean = normaliseName(name);
+  const issue = name === '' ? null : validateName(name);
+  const duplicate = takenNames.some((n) => n.toLowerCase() === clean.toLowerCase());
+  const reason = issue?.message ?? (duplicate ? `"${clean}" is already used.` : null);
+  const canSubmit = clean.length > 0 && !reason;
+
+  return (
+    <form
+      className="flex flex-col gap-4 rounded-card bg-white p-4 shadow-card"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (canSubmit) submits[0]!.onSubmit({ name: clean, avatar, colour, ageGroup });
+      }}
+    >
+      <label className="flex flex-col gap-1 font-bold">
+        Name
+        <input
+          value={name}
+          maxLength={MAX_NAME_LENGTH + 10}
+          onChange={(e) => setName(e.target.value)}
+          className="min-h-touch rounded-2xl border-2 border-indigo-200 px-4 text-base font-normal"
+        />
+      </label>
+      {reason && (
+        <p role="alert" className="text-sm font-bold text-red-700">
+          {reason}
+        </p>
+      )}
+      <AvatarSelector value={avatar} onChange={setAvatar} />
+      <ColourPicker value={colour} onChange={setColour} taken={takenColours} />
+      <label className="flex flex-col gap-1 font-bold">
+        Age group
+        <select
+          value={ageGroup}
+          onChange={(e) => setAgeGroup(e.target.value as AgeGroup)}
+          className="min-h-touch rounded-2xl border-2 border-indigo-200 bg-white px-4 text-base font-normal"
+        >
+          {AGE_GROUPS.map((a) => (
+            <option key={a.id} value={a.id}>
+              {a.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="flex flex-wrap justify-end gap-3">
+        <Button variant="secondary" onClick={onCancel}>
+          Cancel
+        </Button>
+        {submits.map((s, i) => (
+          <Button
+            key={s.label}
+            variant={i === 0 ? 'primary' : 'secondary'}
+            disabled={!canSubmit}
+            onClick={() => canSubmit && s.onSubmit({ name: clean, avatar, colour, ageGroup })}
+          >
+            {s.label}
+          </Button>
+        ))}
+      </div>
+    </form>
+  );
+}
