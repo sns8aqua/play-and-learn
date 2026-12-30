@@ -347,19 +347,23 @@ export const GAMES: GameDefinition[] = [
     },
     async () => (await import('./charades')).charadesModule,
   ),
-  spec({
-    id: 'pictionary',
-    name: 'Pictionary',
-    category: 'party',
-    icon: 'Pencil',
-    description: 'Draw it so others can guess.',
-    minPlayers: 2,
-    maxPlayers: 4,
-    estMinutes: 15,
-    difficulty: 1,
-    playMode: 'turn',
-    usesEducationEngine: false,
-  }),
+  playable(
+    {
+      id: 'pictionary',
+      name: 'Pictionary',
+      category: 'party',
+      icon: 'Pencil',
+      description:
+        'Draw it so others can guess aloud. Drawing is visual; anyone can guess. Needs 2-4 players (no solo mode).',
+      minPlayers: 2,
+      maxPlayers: 4,
+      estMinutes: 15,
+      difficulty: 1,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./pictionary')).pictionaryModule,
+  ),
   playable(
     {
       id: 'hot-potato',

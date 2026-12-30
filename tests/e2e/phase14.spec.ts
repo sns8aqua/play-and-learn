@@ -187,3 +187,79 @@ test.describe('Charades', () => {
     expect(errors).toEqual([]);
   });
 });
+
+/** Share of non-white pixels on the drawing board. */
+const inked = (page: Page) =>
+  page.getByRole('img', { name: /Drawing board/ }).evaluate((el) => {
+    const c = el as HTMLCanvasElement;
+    const data = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+    let ink = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i]! < 200 || data[i + 2]! < 200) ink++;
+    return ink / (data.length / 4);
+  });
+
+async function scribble(page: Page) {
+  const board = page.getByRole('img', { name: /Drawing board/ });
+  // Bring the whole board into view first: fixed bars must not sit over the drawing area.
+  await board.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  const box = (await board.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.2);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) {
+    await page.mouse.move(
+      box.x + box.width * (0.2 + i * 0.06),
+      box.y + box.height * (0.2 + i * 0.05),
+    );
+  }
+  await page.mouse.up();
+}
+
+test.describe('Pictionary', () => {
+  test('375 px: draw, undo, clear, resize; the word stays hidden while drawing', async ({
+    page,
+  }) => {
+    const errors = trackErrors(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 375, height: 740 });
+    await startGame(page, 'Pictionary', ['Ann', 'Ben', 'Cy']);
+    await actingTurn(page, async (p) => {
+      const board = p.getByRole('img', { name: /Drawing board/ });
+      expect((await board.boundingBox())!.width).toBeLessThanOrEqual(375);
+      expect(await overflow(p)).toBeLessThanOrEqual(0);
+      expect(await inked(p)).toBe(0);
+      await scribble(p);
+      await expect(board).toHaveAttribute('data-strokes', '1');
+      expect(await inked(p)).toBeGreaterThan(0);
+      await p.getByRole('button', { name: /Red/ }).click();
+      await p.getByRole('button', { name: /Thick/ }).click();
+      await scribble(p);
+      await expect(board).toHaveAttribute('data-strokes', '2');
+      await p.getByRole('button', { name: /Undo/ }).click();
+      await expect(board).toHaveAttribute('data-strokes', '1');
+      // Rotate to landscape: the canvas is resized and the picture redrawn, not lost.
+      const before = await board.evaluate((el) => (el as HTMLCanvasElement).width);
+      await p.setViewportSize({ width: 740, height: 375 });
+      await expect
+        .poll(() => board.evaluate((el) => (el as HTMLCanvasElement).width))
+        .not.toBe(before);
+      expect(await inked(p)).toBeGreaterThan(0);
+      await p.setViewportSize({ width: 375, height: 740 });
+      await p.getByRole('button', { name: /Clear/ }).click();
+      await expect(board).toHaveAttribute('data-strokes', '0');
+      await expect.poll(() => inked(p)).toBe(0);
+      await gotIt(p);
+    });
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('2 players play every turn to the result screen', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await fastClock(page, 0.02); // 90 s turn -> 1.8 s
+    await startGame(page, 'Pictionary', ['Ann', 'Ben']);
+    for (const end of [gotIt, timeout, skip, gotIt]) await actingTurn(page, end);
+    await expect(page.getByRole('region', { name: 'Result' })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});
