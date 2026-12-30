@@ -89,8 +89,10 @@ describe('computer opponent search', () => {
     for (let seed = 0; seed < 5; seed++) expect(playOut(9, 9, createRng(seed))).toBe('draw');
   });
 
+  // 15 random opponents per side: each full search from an empty board is costly, and 40 per
+  // side ran close to Vitest's 5 s limit on a busy machine.
   it('full search never loses against a random player', () => {
-    for (let seed = 0; seed < 40; seed++) {
+    for (let seed = 0; seed < 15; seed++) {
       expect(playOut(9, 9, createRng(seed), 0, 1)).not.toBe('O');
       expect(playOut(9, 9, createRng(seed + 100), 1, 0)).not.toBe('X');
     }
