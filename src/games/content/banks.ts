@@ -1,5 +1,6 @@
-import type { ValidationOptions } from '@/core/questions/validate';
+import type { ValidationOptions, WordRules } from '@/core/questions/validate';
 import type { BankDef } from './build';
+import { WORD_DICTIONARY } from './wordDictionary';
 
 export const TRIVIA_CATEGORIES = [
   'Animals',
@@ -32,6 +33,16 @@ export const SCIENCE_CATEGORIES = [
   'Earth',
   'Matter and energy',
 ] as const;
+
+// Word Scramble (Phase 11) ------------------------------------------------
+export const WORD_CATEGORIES = ['Animals', 'Food', 'Nature', 'Home', 'School and play'] as const;
+
+/** Age group -> difficulty -> word length: easy (ages 4-9) 3-5 letters, medium 5-7, hard 7-10. */
+export const WORD_RULES: WordRules = {
+  length: { easy: [3, 5], medium: [5, 7], hard: [7, 10] },
+  dictionary: WORD_DICTIONARY,
+};
+// -------------------------------------------------------------------------
 
 export interface BankConfig extends BankDef {
   /** Per-bank question rules, checked by the validator on top of the schema. */
@@ -106,6 +117,19 @@ export const BANK_CONFIGS: BankConfig[] = [
     },
   },
   // ---------------------------------------------------------------- end of Phase 9 banks
+  // Word Scramble (Phase 11)
+  {
+    id: 'word-scramble',
+    kind: 'word',
+    order: 'id',
+    idPrefix: 'word',
+    rules: {
+      minPerDifficulty: 30,
+      categories: WORD_CATEGORIES,
+      minPerCategory: 6,
+      words: WORD_RULES,
+    },
+  },
 ];
 
 export const bankConfig = (id: string): BankConfig | undefined =>

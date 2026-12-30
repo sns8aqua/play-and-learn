@@ -25,6 +25,8 @@ describe('content check', () => {
     expect(total('capital-cities')).toBe(108);
     expect(total('continents-quiz')).toBe(96);
     expect(total('science-quiz')).toBe(90);
+    // Phase 11
+    expect(total('word-scramble')).toBe(90);
   });
 
   it('release mode fails on drafts, and passes once everything is reviewed', () => {

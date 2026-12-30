@@ -7,7 +7,7 @@ export function TypedAnswer({
   label = 'Or type the country',
 }: {
   onSubmit: (text: string) => void;
-  /** Visible label of the text box (Capital Cities: "Type the capital"). */
+  /** Visible label of the text box (Capital Cities: "Type the capital", Word Scramble: "Type the word"). */
   label?: string;
 }) {
   const [text, setText] = useState('');

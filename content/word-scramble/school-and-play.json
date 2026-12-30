@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "bank": "word-scramble",
+  "items": [
+    {
+      "id": "word-easy-25",
+      "category": "School and play",
+      "difficulty": "easy",
+      "word": "ball",
+      "clue": "A round toy that you kick, throw or bounce.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-26",
+      "category": "School and play",
+      "difficulty": "easy",
+      "word": "kite",
+      "clue": "A toy that flies in the wind on a long string.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-27",
+      "category": "School and play",
+      "difficulty": "easy",
+      "word": "book",
+      "clue": "Pages with words and pictures to read.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-28",
+      "category": "School and play",
+      "difficulty": "easy",
+      "word": "pen",
+      "clue": "You write with it in ink.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-29",
+      "category": "School and play",
+      "difficulty": "easy",
+      "word": "drum",
+      "clue": "A musical instrument that you hit to make a beat.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-30",
+      "category": "School and play",
+      "difficulty": "easy",
+      "word": "doll",
+      "clue": "A toy that looks like a small person.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-25",
+      "category": "School and play",
+      "difficulty": "medium",
+      "word": "pencil",
+      "clue": "You write or draw with it, and you can rub it out.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-26",
+      "category": "School and play",
+      "difficulty": "medium",
+      "word": "puzzle",
+      "clue": "A game of pieces that fit together to make a picture.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-27",
+      "category": "School and play",
+      "difficulty": "medium",
+      "word": "crayon",
+      "clue": "A stick of coloured wax for drawing.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-28",
+      "category": "School and play",
+      "difficulty": "medium",
+      "word": "ruler",
+      "clue": "A straight strip for measuring and drawing lines.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-29",
+      "category": "School and play",
+      "difficulty": "medium",
+      "word": "robot",
+      "clue": "A machine that can be programmed to do jobs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-30",
+      "category": "School and play",
+      "difficulty": "medium",
+      "word": "scooter",
+      "clue": "You stand on it and push with one foot to ride along.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-25",
+      "category": "School and play",
+      "difficulty": "hard",
+      "word": "homework",
+      "clue": "School work that you do at home.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-26",
+      "category": "School and play",
+      "difficulty": "hard",
+      "word": "notebook",
+      "clue": "A book of blank pages to write in.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-27",
+      "category": "School and play",
+      "difficulty": "hard",
+      "word": "alphabet",
+      "clue": "All the letters from A to Z.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-28",
+      "category": "School and play",
+      "difficulty": "hard",
+      "word": "classroom",
+      "clue": "The room where a class has its lessons.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-29",
+      "category": "School and play",
+      "difficulty": "hard",
+      "word": "playground",
+      "clue": "An outdoor place with swings and slides.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-30",
+      "category": "School and play",
+      "difficulty": "hard",
+      "word": "scissors",
+      "clue": "A tool with two blades for cutting paper.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    }
+  ]
+}

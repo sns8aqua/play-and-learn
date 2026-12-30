@@ -1,3 +1,5 @@
+import type { Difficulty } from '../types';
+import { arrangements, letterKey } from './scramble';
 import { QUESTION_TYPES, type Question } from './types';
 
 const DIFFS = ['easy', 'medium', 'hard'] as const;
@@ -12,6 +14,19 @@ export interface ValidationOptions {
   trueFalseBalance?: boolean;
   /** Questions that accept typed answers must carry at least this many hints. */
   minHints?: number;
+  /** Word banks (Word Scramble): one typed word per question, shown scrambled. */
+  words?: WordRules;
+}
+
+/** Rules for word banks. The single option is the answer; the prompt is a scramble of it. */
+export interface WordRules {
+  /** Inclusive answer length (letters) per difficulty. */
+  length: Record<Difficulty, readonly [number, number]>;
+  /**
+   * Other real words checked for anagram collisions on top of the bank's own answers: when an
+   * answer's letters also spell one of these, it must be listed in `acceptedAnswers`.
+   */
+  dictionary?: readonly string[];
 }
 
 /** Returns a list of human-readable problems; empty means valid. */
@@ -23,6 +38,7 @@ export function validateQuestions(
     minPerCategory = 1,
     trueFalseBalance = false,
     minHints = 0,
+    words,
   }: ValidationOptions = {},
 ): string[] {
   const errors: string[] = [];
@@ -36,7 +52,10 @@ export function validateQuestions(
     if (!DIFFS.includes(q.difficulty)) errors.push(`${at}: bad difficulty`);
     if (!q.prompt?.trim()) errors.push(`${at}: empty prompt`);
     if (!q.explanation?.trim()) errors.push(`${at}: empty explanation`);
-    if (q.options.length < 2) errors.push(`${at}: needs at least 2 options`);
+    if (words) {
+      if (q.options.length !== 1)
+        errors.push(`${at}: a word question has exactly 1 option (the answer)`);
+    } else if (q.options.length < 2) errors.push(`${at}: needs at least 2 options`);
     const optIds = q.options.map((o) => o.id);
     if (new Set(optIds).size !== optIds.length) errors.push(`${at}: duplicate option ids`);
     const labels = q.options.map((o) => o.label.trim().toLowerCase());
@@ -85,6 +104,66 @@ export function validateQuestions(
         d,
         tfs.filter((q) => q.difficulty === d),
       );
+    }
+  }
+  if (words) errors.push(...checkWords(questions, words));
+  return errors;
+}
+
+const WORD = /^[a-z]+$/;
+
+/**
+ * Word bank rules: lower-case single words, length by difficulty, no duplicate answers, accepted
+ * answers are other words with the same letters, every anagram collision with another known word is
+ * accepted, the word can be scrambled, and the prompt is a valid scramble.
+ */
+function checkWords(questions: readonly Question[], rules: WordRules): string[] {
+  const errors: string[] = [];
+  const answerOf = (q: Question) => q.options[0]?.label ?? '';
+  const known = new Map<string, Set<string>>();
+  for (const w of [...questions.map(answerOf), ...(rules.dictionary ?? [])]) {
+    const word = w.toLowerCase();
+    known.set(letterKey(word), (known.get(letterKey(word)) ?? new Set()).add(word));
+  }
+  const seen = new Set<string>();
+  for (const q of questions) {
+    const word = answerOf(q);
+    const at = `question "${q.id}"`;
+    if (!WORD.test(word)) {
+      errors.push(`${at}: the answer must be one word in lower-case letters a-z`);
+      continue;
+    }
+    if (seen.has(word)) errors.push(`${at}: the word "${word}" is already in the bank`);
+    seen.add(word);
+    const [min, max] = rules.length[q.difficulty] ?? [0, Infinity];
+    if (word.length < min || word.length > max) {
+      errors.push(
+        `${at}: "${word}" has ${word.length} letters (${q.difficulty} needs ${min}-${max})`,
+      );
+    }
+    if (!q.acceptedAnswers) {
+      errors.push(`${at}: a word question needs acceptedAnswers (may be empty)`);
+      continue;
+    }
+    const accepted = q.acceptedAnswers.map((a) => a.toLowerCase());
+    for (const a of accepted) {
+      if (a === word || letterKey(a) !== letterKey(word)) {
+        errors.push(`${at}: accepted answer "${a}" must be a different word with the same letters`);
+      }
+    }
+    for (const other of known.get(letterKey(word)) ?? []) {
+      if (other !== word && !accepted.includes(other)) {
+        errors.push(
+          `${at}: "${word}" can also be unscrambled to "${other}": accept it or choose another word`,
+        );
+      }
+    }
+    if (arrangements(word) <= 1 + new Set(accepted).size) {
+      errors.push(`${at}: "${word}" cannot be scrambled into something that is not an answer`);
+    }
+    const shown = q.prompt;
+    if (letterKey(shown) !== letterKey(word) || shown === word || accepted.includes(shown)) {
+      errors.push(`${at}: the prompt must be a scramble of the answer`);
     }
   }
   return errors;

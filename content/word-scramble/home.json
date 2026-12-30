@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "bank": "word-scramble",
+  "items": [
+    {
+      "id": "word-easy-19",
+      "category": "Home",
+      "difficulty": "easy",
+      "word": "bed",
+      "clue": "You sleep in it at night.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-20",
+      "category": "Home",
+      "difficulty": "easy",
+      "word": "cup",
+      "clue": "You drink from it.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-21",
+      "category": "Home",
+      "difficulty": "easy",
+      "word": "bath",
+      "clue": "A big tub that you fill with water to wash in.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-22",
+      "category": "Home",
+      "difficulty": "easy",
+      "word": "chair",
+      "clue": "A seat with a back, for one person.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-23",
+      "category": "Home",
+      "difficulty": "easy",
+      "word": "clock",
+      "clue": "It shows you the time.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-easy-24",
+      "category": "Home",
+      "difficulty": "easy",
+      "word": "fork",
+      "clue": "You eat with it. It has prongs.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-19",
+      "category": "Home",
+      "difficulty": "medium",
+      "word": "window",
+      "clue": "Glass in a wall that lets the light in.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-20",
+      "category": "Home",
+      "difficulty": "medium",
+      "word": "pillow",
+      "clue": "A soft cushion for your head in bed.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-21",
+      "category": "Home",
+      "difficulty": "medium",
+      "word": "kettle",
+      "clue": "You boil water in it.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-22",
+      "category": "Home",
+      "difficulty": "medium",
+      "word": "mirror",
+      "clue": "Glass that shows your reflection.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-23",
+      "category": "Home",
+      "difficulty": "medium",
+      "word": "blanket",
+      "clue": "A warm cover for your bed.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-medium-24",
+      "category": "Home",
+      "difficulty": "medium",
+      "word": "teapot",
+      "clue": "A pot with a spout for pouring tea.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-19",
+      "category": "Home",
+      "difficulty": "hard",
+      "word": "cupboard",
+      "clue": "A cabinet with doors for storing things.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-20",
+      "category": "Home",
+      "difficulty": "hard",
+      "word": "staircase",
+      "clue": "A set of steps that goes up to another floor.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-21",
+      "category": "Home",
+      "difficulty": "hard",
+      "word": "kitchen",
+      "clue": "The room where food is cooked.",
+      "acceptedAnswers": ["thicken"],
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-22",
+      "category": "Home",
+      "difficulty": "hard",
+      "word": "toothbrush",
+      "clue": "You use it to clean your teeth.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-23",
+      "category": "Home",
+      "difficulty": "hard",
+      "word": "umbrella",
+      "clue": "It keeps you dry in the rain.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    },
+    {
+      "id": "word-hard-24",
+      "category": "Home",
+      "difficulty": "hard",
+      "word": "wardrobe",
+      "clue": "A tall cupboard where you hang your clothes.",
+      "review": { "status": "draft", "by": "", "on": "", "source": "authored for Play & Learn" },
+      "volatile": false
+    }
+  ]
+}

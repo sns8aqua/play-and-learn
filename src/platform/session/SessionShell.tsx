@@ -74,6 +74,7 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
         settings={settings}
         currentPlayerId={currentId}
         dispatch={dispatch}
+        paused={dialog !== null}
       />
 
       <Modal open={dialog === 'pause'} title="Game paused" onClose={() => setDialog(null)}>

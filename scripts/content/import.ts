@@ -12,11 +12,12 @@ import {
   type McqItem,
   type OddItem,
   type TfItem,
+  type WordItem,
 } from '../../src/games/content/schema.ts';
 import { parseCsv } from './csv.ts';
 
 /** Bank kinds that can be imported from a CSV (the Phase 9 kinds are edited as JSON only). */
-type ImportableKind = Extract<BankKind, 'mcq' | 'tf' | 'flag' | 'odd' | 'guess'>;
+type ImportableKind = Extract<BankKind, 'mcq' | 'tf' | 'flag' | 'odd' | 'guess' | 'word'>;
 const isImportable = (kind: BankKind): kind is ImportableKind => kind in CSV_LAYOUTS;
 
 /** Column layout per bank kind. `required` columns must be present and non-empty. */
@@ -40,6 +41,11 @@ export const CSV_LAYOUTS: Record<ImportableKind, { required: string[]; optional:
   guess: {
     required: ['code', 'difficulty', 'clue1', 'clue2', 'clue3', 'clue4'],
     optional: ['aliases', 'source', 'volatile', 'recheck_by'],
+  },
+  // Word Scramble (Phase 11): `accepted` lists other words with the same letters, separated by |.
+  word: {
+    required: ['category', 'difficulty', 'word'],
+    optional: ['clue', 'accepted', 'source', 'volatile', 'recheck_by'],
   },
 };
 
@@ -117,6 +123,9 @@ export function importCsv(
   const setKey = (items: readonly string[]) => items.map(norm).sort().join('|');
   const usedSets = new Set(
     existingItems.flatMap((i) => ((i as OddItem).items ? [setKey((i as OddItem).items)] : [])),
+  );
+  const usedWords = new Set(
+    existingItems.flatMap((i) => ((i as WordItem).word ? [(i as WordItem).word] : [])),
   );
   const flagCodes = new Set(
     existing
@@ -236,6 +245,36 @@ export function importCsv(
         explanation: cell('explanation'),
         ...meta,
       };
+    } else if (config.kind === 'word') {
+      const category = cell('category');
+      const allowed = config.rules.categories;
+      if (allowed && !allowed.includes(category)) {
+        errors.push(`${at}: category "${category}" is not one of: ${allowed.join(', ')}`);
+        continue;
+      }
+      if (!['easy', 'medium', 'hard'].includes(difficulty)) {
+        errors.push(`${at}: difficulty must be easy, medium or hard`);
+        continue;
+      }
+      const word = cell('word').toLowerCase();
+      if (usedWords.has(word)) {
+        errors.push(`${at}: the word "${word}" already exists`);
+        continue;
+      }
+      usedWords.add(word);
+      const accepted = cell('accepted')
+        .split('|')
+        .map((a) => a.trim().toLowerCase())
+        .filter(Boolean);
+      item = {
+        id: nextId?.(difficulty) ?? '',
+        category,
+        difficulty: difficulty as WordItem['difficulty'],
+        word,
+        ...(cell('clue') ? { clue: cell('clue') } : {}),
+        ...(accepted.length ? { acceptedAnswers: accepted } : {}),
+        ...meta,
+      };
     } else if (config.kind === 'flag') {
       const code = cell('code').toLowerCase();
       if (flagCodes.has(code)) {
@@ -307,8 +346,8 @@ export function importCsv(
   for (const { item } of added) {
     const dir = `content/${bankId}`;
     const fileName =
-      config.kind === 'mcq' || config.kind === 'odd'
-        ? `${slug((item as McqItem | OddItem).category)}.json` : (config.defaultFile ?? 'items.json');
+      config.kind === 'mcq' || config.kind === 'odd' || config.kind === 'word'
+        ? `${slug((item as McqItem | OddItem | WordItem).category)}.json` : (config.defaultFile ?? 'items.json');
     const path = `${dir}/${fileName}`;
     const target = next.get(path) ?? { schema: CONTENT_SCHEMA_VERSION, bank: bankId, items: [] };
     target.items.push(item);

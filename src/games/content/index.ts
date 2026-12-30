@@ -10,6 +10,8 @@ import { TF_QUESTIONS } from './trueFalse';
 import { CAPITAL_QUESTIONS } from './capitalCities';
 import { CONTINENT_QUESTIONS } from './continentsQuiz';
 import { SCIENCE_QUESTIONS } from './scienceQuiz';
+  // Phase 11 banks
+import { WORD_QUESTIONS } from './wordScramble';
 
 export interface QuestionBank {
   gameId: string;
@@ -30,4 +32,6 @@ export const QUESTION_BANKS: QuestionBank[] = [
   { gameId: 'capital-cities', rules: rulesOf('capital-cities'), questions: CAPITAL_QUESTIONS },
   { gameId: 'continents-quiz', rules: rulesOf('continents-quiz'), questions: CONTINENT_QUESTIONS },
   { gameId: 'science-quiz', rules: rulesOf('science-quiz'), questions: SCIENCE_QUESTIONS },
+  // Phase 11
+  { gameId: 'word-scramble', rules: rulesOf('word-scramble'), questions: WORD_QUESTIONS },
 ];

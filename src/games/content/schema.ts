@@ -34,7 +34,9 @@ export type BankKind =
   // Phase 9 kinds
   | 'capital'
   | 'continent'
-  | 'mixed';
+  | 'mixed'
+  // Phase 11 kinds
+  | 'word';
 
 export type Continent =
   | 'Europe'
@@ -153,6 +155,19 @@ export type MixedItem = McqItem | MixedTfItem;
 
 // ---------------------------------------------------------------- end of Phase 9 kinds
 
+/** Word Scramble (Phase 11): one word, shown scrambled; the player types it. The question is generated. */
+export interface WordItem extends ItemMeta {
+  id: string;
+  category: string;
+  difficulty: Difficulty;
+  /** The answer: one word, lower-case letters a-z. */
+  word: string;
+  /** Second hint (after the first letter) and the explanation. */
+  clue?: string;
+  /** Other real words with the same letters, also accepted when typed. */
+  acceptedAnswers?: string[];
+}
+
 export type ContentItem =
   | FlagItem
   | GuessItem
@@ -162,7 +177,9 @@ export type ContentItem =
   // Phase 9
   | CapitalItem
   | ContinentItem
-  | MixedTfItem;
+  | MixedTfItem
+  // Phase 11
+  | WordItem;
 
 export interface ContentFile<T extends ContentItem = ContentItem> {
   schema: number;
@@ -283,6 +300,11 @@ function checkFields(kind: BankKind, item: Rec, at: string, errors: string[]): v
     );
     need('odd', (v) => isNonEmpty(v) && isStrArray(item.items) && item.items.includes(v), 'one of the items');
     need('explanation', isNonEmpty, 'a non-empty string');
+  } else if (kind === 'word') {
+    need('category', isNonEmpty, 'a non-empty string');
+    need('word', (v) => isStr(v) && /^[a-z]+$/.test(v), 'one word in lower-case letters a-z');
+    if (item.clue !== undefined) need('clue', isNonEmpty, 'a non-empty string');
+    if (item.acceptedAnswers !== undefined) need('acceptedAnswers', isStrArray, 'an array of strings');
   } else {
     need('category', isNonEmpty, 'a non-empty string');
     need('prompt', isNonEmpty, 'a non-empty string');
