@@ -5,12 +5,25 @@ const DIFFS = ['easy', 'medium', 'hard'] as const;
 export interface ValidationOptions {
   /** Minimum questions required per difficulty. */
   minPerDifficulty?: number;
+  /** Every listed category must appear at least `minPerCategory` times in every difficulty. */
+  categories?: readonly string[];
+  minPerCategory?: number;
+  /** True/false banks: share of TRUE answers must be within 40-60% overall and per difficulty. */
+  trueFalseBalance?: boolean;
+  /** Questions that accept typed answers must carry at least this many hints. */
+  minHints?: number;
 }
 
 /** Returns a list of human-readable problems; empty means valid. */
 export function validateQuestions(
   questions: readonly Question[],
-  { minPerDifficulty = 0 }: ValidationOptions = {},
+  {
+    minPerDifficulty = 0,
+    categories,
+    minPerCategory = 1,
+    trueFalseBalance = false,
+    minHints = 0,
+  }: ValidationOptions = {},
 ): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
@@ -32,11 +45,45 @@ export function validateQuestions(
     if (correct.length === 0 || correct.some((c) => !optIds.includes(c))) {
       errors.push(`${at}: correct answer not in options`);
     }
+    if (minHints > 0 && (q.hints?.length ?? 0) < minHints) {
+      errors.push(`${at}: needs at least ${minHints} hints`);
+    }
+    if (q.type === 'tf' && (optIds.length !== 2 || !optIds.includes('true'))) {
+      errors.push(`${at}: true/false question must have options "true" and "false"`);
+    }
+    if (categories && !categories.includes(q.category)) {
+      errors.push(`${at}: unexpected category "${q.category}"`);
+    }
     if (q.type === 'picture' && !q.image) errors.push(`${at}: picture question without image`);
   }
   for (const d of DIFFS) {
     const n = questions.filter((q) => q.difficulty === d).length;
     if (n < minPerDifficulty) errors.push(`only ${n} ${d} questions (need ${minPerDifficulty})`);
+  }
+  if (categories) {
+    for (const d of DIFFS) {
+      for (const c of categories) {
+        const n = questions.filter((q) => q.difficulty === d && q.category === c).length;
+        if (n < minPerCategory)
+          errors.push(`only ${n} ${d} "${c}" questions (need ${minPerCategory})`);
+      }
+    }
+  }
+  if (trueFalseBalance) {
+    const check = (label: string, list: readonly Question[]) => {
+      if (list.length === 0) return;
+      const share = list.filter((q) => q.correct === 'true').length / list.length;
+      if (share < 0.4 || share > 0.6) {
+        errors.push(`${label}: ${Math.round(share * 100)}% of answers are TRUE (need 40-60%)`);
+      }
+    };
+    check('overall', questions);
+    for (const d of DIFFS) {
+      check(
+        d,
+        questions.filter((q) => q.difficulty === d),
+      );
+    }
   }
   return errors;
 }

@@ -31,6 +31,8 @@ export interface Question {
   /** Optional override of the difficulty base points. */
   points?: number;
   hints?: string[];
+  /** Typed-answer questions: extra accepted spellings/aliases (the correct option label always counts). */
+  acceptedAnswers?: string[];
 }
 
 /** Types the shared quiz UI can render today. */

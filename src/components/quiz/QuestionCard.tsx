@@ -17,6 +17,8 @@ interface Props {
   nextLabel?: string;
   /** Resolves `question.image` to something visible (e.g. a flag). */
   renderImage?: (image: string) => ReactNode;
+  /** Extra controls shown under the options while the question is open (e.g. a typed-answer box). */
+  answerSlot?: ReactNode;
   onAnswer: (optionId: string) => void;
   onHint: () => void;
   onNext: () => void;
@@ -30,6 +32,7 @@ export function QuestionCard({
   answer,
   nextLabel = 'Next',
   renderImage,
+  answerSlot,
   onAnswer,
   onHint,
   onNext,
@@ -71,6 +74,7 @@ export function QuestionCard({
           />
         ))}
       </div>
+      {!answered && answerSlot}
       {!answered && hints.length > hintsUsed && (
         <Button variant="secondary" className="self-start" onClick={onHint}>
           <Lightbulb aria-hidden /> Hint (−5 points)

@@ -1,6 +1,7 @@
 import { advanceTurn } from '../turns';
 import type { Difficulty, GameOutcome, GameSettings, Player, Rng } from '../types';
 import { difficultyFor, emptyPicker, isCorrect, pickQuestion, pointsFor } from './engine';
+import { matchesTypedAnswer, TYPED_WRONG } from './text';
 import type { PickerState } from './engine';
 import type { Question } from './types';
 
@@ -39,7 +40,12 @@ export interface QuizState {
   finished: boolean;
 }
 
-export type QuizAction = { type: 'answer'; optionId: string } | { type: 'hint' } | { type: 'next' };
+export type QuizAction =
+  | { type: 'answer'; optionId: string }
+  /** Typed answer (only for questions with `acceptedAnswers`). */
+  | { type: 'text'; text: string }
+  | { type: 'hint' }
+  | { type: 'next' };
 
 export function createQuizEngine(config: QuizConfig) {
   function ask(state: QuizState, rng: Rng): QuizState {
@@ -87,10 +93,20 @@ export function createQuizEngine(config: QuizConfig) {
         if (cur.answer !== null || cur.hintsUsed >= (cur.question.hints?.length ?? 0)) return state;
         return { ...state, current: { ...cur, hintsUsed: cur.hintsUsed + 1 } };
       }
-      case 'answer': {
+      case 'answer':
+      case 'text': {
         if (cur.answer !== null) return state;
-        if (!cur.question.options.some((o) => o.id === action.optionId)) return state;
-        const ok = isCorrect(cur.question, action.optionId);
+        let answer: string;
+        if (action.type === 'answer') {
+          if (!cur.question.options.some((o) => o.id === action.optionId)) return state;
+          answer = action.optionId;
+        } else {
+          if (!cur.question.acceptedAnswers || !action.text.trim()) return state;
+          answer = matchesTypedAnswer(cur.question, action.text)
+            ? [cur.question.correct].flat()[0]!
+            : TYPED_WRONG;
+        }
+        const ok = isCorrect(cur.question, answer);
         const points = pointsFor(cur.question, ok, cur.hintsUsed);
         const t = state.tally[id]!;
         return {
@@ -100,7 +116,7 @@ export function createQuizEngine(config: QuizConfig) {
             ...state.tally,
             [id]: { correct: t.correct + (ok ? 1 : 0), total: t.total + 1 },
           },
-          current: { ...cur, answer: action.optionId, points },
+          current: { ...cur, answer, points },
         };
       }
       case 'next': {

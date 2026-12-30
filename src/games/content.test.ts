@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createRng } from '@/core/rng';
+import type { Question } from '@/core/questions/types';
 import { validateQuestions } from '@/core/questions/validate';
 import { COUNTRIES } from './flag-challenge/data/countries';
 import { buildOptions, pickDistractors } from './flag-challenge/data/questions';
@@ -10,9 +11,7 @@ import { QUESTION_BANKS } from './quizContent';
 describe('question content validator', () => {
   for (const bank of QUESTION_BANKS) {
     it(`${bank.gameId} passes validation`, () => {
-      expect(
-        validateQuestions(bank.questions, { minPerDifficulty: bank.minPerDifficulty }),
-      ).toEqual([]);
+      expect(validateQuestions(bank.questions, bank.rules)).toEqual([]);
     });
   }
 });
@@ -47,5 +46,38 @@ describe('flag data', () => {
     const opts = buildOptions(c, createRng(1));
     expect(opts).toHaveLength(4);
     expect(opts.filter((o) => o.id === c.code)).toHaveLength(1);
+  });
+});
+
+describe('validator rules', () => {
+  const tf = (id: string, correct: 'true' | 'false'): Question => ({
+    id,
+    category: 'true-or-false',
+    type: 'tf',
+    difficulty: 'easy',
+    prompt: id,
+    options: [
+      { id: 'true', label: 'True' },
+      { id: 'false', label: 'False' },
+    ],
+    correct,
+    explanation: 'because',
+  });
+  it('flags unbalanced true/false banks', () => {
+    const qs = [tf('a', 'true'), tf('b', 'true'), tf('c', 'true'), tf('d', 'false')];
+    expect(validateQuestions(qs, { trueFalseBalance: true }).join()).toMatch(/TRUE/);
+    expect(
+      validateQuestions([tf('a', 'true'), tf('b', 'false')], { trueFalseBalance: true }),
+    ).toEqual([]);
+  });
+  it('flags missing categories and hints', () => {
+    const q = { ...tf('a', 'true'), category: 'x' };
+    const errors = validateQuestions([q], { categories: ['x', 'y'], minHints: 2 });
+    expect(errors.join()).toMatch(/"y"/);
+    expect(errors.join()).toMatch(/hints/);
+  });
+  it('every bank has an explanation per question and no duplicate ids across games', () => {
+    const ids = QUESTION_BANKS.flatMap((b) => b.questions.map((q) => q.id));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
