@@ -75,6 +75,6 @@ test('guests are not recorded; settings reset clears saved data', async ({ page 
 });
 
 test('unavailable game route shows a friendly message', async ({ page }) => {
-  await page.goto('/play/flag-challenge');
+  await page.goto('/play/ludo');
   await expect(page.getByText("This game isn't available")).toBeVisible();
 });
