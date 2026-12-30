@@ -18,7 +18,8 @@
     "content:export": "node scripts/content-cli.ts export",
     "content:import": "node scripts/content-cli.ts import",
     "shots": "node scripts/responsive-shots.mjs",
-    "pwa:audit": "node scripts/pwa-audit.mjs"
+    "pwa:audit": "node scripts/pwa-audit.mjs",
+    "test:devices": "playwright test -c playwright.devices.config.ts"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^6.0.1",
