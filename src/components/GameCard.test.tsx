@@ -27,7 +27,7 @@ describe('GameCard', () => {
 
   it('playable game shows Play and calls onPlay', async () => {
     const onPlay = vi.fn();
-    const game = { ...base, status: 'playable' as const, load: async () => ({}) };
+    const game = { ...base, status: 'playable' as const, load: () => new Promise<never>(() => {}) };
     render(<GameCard game={game} onPlay={onPlay} />);
     await userEvent.click(screen.getByRole('button', { name: 'Play' }));
     expect(onPlay).toHaveBeenCalledWith(game);
