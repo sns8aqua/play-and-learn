@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "review": { "status": "draft", "note": "Written by an AI assistant. A family elder or priest should check stories, spellings and mantras before release." },
+  "items": [
+    {
+      "id": "ganesha", "name": "Ganesha", "tamilName": "விநாயகர் (Vinayagar)", "tradition": "both",
+      "title": "Remover of obstacles",
+      "about": "Ganesha has an elephant head and a round belly. People pray to him first, before starting anything new such as a journey, a school year or a festival.",
+      "story": "Parvati made a boy from clay and asked him to guard her door while she bathed. When Shiva came home, the boy did not know him and would not let him in. In the fight that followed, the boy lost his head. Parvati was heartbroken, so Shiva promised to bring him back. He gave the boy the head of the first creature he found, a young elephant. Shiva also blessed him to be honoured before every other god.",
+      "lesson": "Be wise and patient, and start every task with a clear mind.",
+      "symbols": ["Elephant head", "Modak sweet", "Broken tusk", "Mouse (Mushika)"],
+      "visual": "Lord Ganesha seated, elephant head with one tusk, holding a modak sweet, a small mouse at his feet, warm golden light",
+      "mantras": [
+        { "id": "ganesha-1", "lang": "sa", "text": "ॐ गं गणपतये नमः", "transliteration": "Om Gam Ganapataye Namaha", "meaning": "I bow to Ganapati, the lord of the groups.", "when": "Before starting any new task or lesson." },
+        { "id": "ganesha-2", "lang": "sa", "text": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥", "transliteration": "Vakratunda Mahakaya Suryakoti Samaprabha, Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada", "meaning": "O Lord with the curved trunk and mighty body, shining like a million suns, please remove all obstacles from my work, always.", "when": "Before exams, trips and new beginnings." }
+      ]
+    },
+    {
+      "id": "murugan", "name": "Murugan", "tamilName": "முருகன்", "tradition": "tamil",
+      "title": "The beloved god of the Tamil land",
+      "about": "Murugan is also called Karthikeya, Subramanya, Kumaran and Saravanan. He is young and brave, and he carries a spear called the Vel. His vehicle is the peacock. Tamil people have loved him for thousands of years. His six main temples are called Arupadai Veedu.",
+      "story": "A demon named Surapadman became so powerful that he troubled the gods. Shiva's divine spark became six flames, and those flames became six babies who were cared for in a lake of lotuses. Parvati joined them into one child with six faces. Parvati gave him the Vel, a spear of wisdom and courage. Murugan led the army of the gods and defeated Surapadman. The demon then turned into a peacock and a rooster, and Murugan accepted them as his vehicle and his flag.",
+      "lesson": "Courage and wisdom together can overcome any enemy, even the one inside us.",
+      "symbols": ["Vel (spear)", "Peacock", "Rooster flag", "Six faces"],
+      "visual": "Lord Murugan as a radiant young god holding the golden Vel spear, a blue peacock beside him, South Indian temple style, warm light",
+      "mantras": [
+        { "id": "murugan-1", "lang": "ta", "text": "ஓம் சரவண பவ", "transliteration": "Om Saravana Bhava", "meaning": "A six-syllable name of Murugan, born in the Saravana lake of reeds.", "when": "A daily prayer for strength and focus." },
+        { "id": "murugan-2", "lang": "ta", "text": "வேலுண்டு வினையில்லை, மயிலுண்டு பயமில்லை", "transliteration": "Velundu vinaiyillai, mayilundu bayamillai", "meaning": "With the Vel there is no trouble, and with the peacock there is no fear.", "when": "A Tamil saying of faith when you feel afraid." }
+      ]
+    },
+    {
+      "id": "shiva", "name": "Shiva", "tamilName": "சிவன்", "tradition": "both",
+      "title": "The great yogi and destroyer of evil",
+      "about": "Shiva sits in meditation on Mount Kailash with the river Ganga flowing from his hair. He wears the crescent moon and a snake around his neck, and he holds the trident (Trishula). His bull is Nandi. He is called Mahadeva, the greatest god.",
+      "story": "When the gods and demons churned the ocean for the nectar of life, a deadly poison called Halahala rose up. It could have destroyed the whole world. Everyone was afraid, and they asked Shiva for help. He drank the poison to protect all beings. Parvati pressed his throat so that it stayed there, and it turned blue. This is why Shiva is also called Neelakantha, the blue-throated one.",
+      "lesson": "A good heart takes on difficulty so that others stay safe.",
+      "symbols": ["Trident", "Third eye", "Crescent moon", "Ganga", "Nandi the bull"],
+      "visual": "Lord Shiva meditating on Mount Kailash, blue throat, crescent moon, Ganga flowing from his hair, calm snowy mountains at dawn",
+      "mantras": [
+        { "id": "shiva-1", "lang": "sa", "text": "ॐ नमः शिवाय", "transliteration": "Om Namah Shivaya", "meaning": "I bow to Shiva. This is the five-syllable (Panchakshara) mantra.", "when": "Every day, and on Mondays and Maha Shivaratri." },
+        { "id": "shiva-2", "lang": "sa", "text": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय माऽमृतात् ॥", "transliteration": "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan Mrityor Mukshiya Mamritat", "meaning": "We pray to the three-eyed one who is fragrant and nourishes all. May he free us from fear and sorrow, like a ripe cucumber falling from its vine.", "when": "For health and peace." }
+      ]
+    },
+    {
+      "id": "parvati", "name": "Parvati", "tamilName": "பார்வதி", "tradition": "both",
+      "title": "Mother goddess of love and strength",
+      "about": "Parvati is the daughter of the Himalayas and the wife of Shiva. She is the mother of Ganesha and Murugan. She is gentle as a mother and fierce when she needs to protect.",
+      "story": "Parvati loved Shiva and wanted to marry him, but he was deep in meditation. She did not give up. She did tapas, which means long and patient prayer, for many years in the forest. In the end, Shiva was moved by her devotion and agreed to marry her. Their family on Mount Kailash is a model of a happy home.",
+      "lesson": "Patience and sincere effort bring great things.",
+      "symbols": ["Lotus", "Lion or tiger", "Her family"],
+      "visual": "Goddess Parvati in a red and gold sari, gentle smile, lotus in her hand, snowy Himalayan background",
+      "mantras": [
+        { "id": "parvati-1", "lang": "sa", "text": "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥", "transliteration": "Sarva Mangala Mangalye Shive Sarvartha Sadhike, Sharanye Tryambake Gauri Narayani Namostute", "meaning": "O Goddess who brings all good things, who fulfils every need, who gives shelter, I bow to you.", "when": "A prayer for family wellbeing." }
+      ]
+    },
+    {
+      "id": "vishnu", "name": "Vishnu", "tamilName": "விஷ்ணு (Perumal)", "tradition": "both",
+      "title": "Preserver of the world",
+      "about": "Vishnu rests on the serpent Adishesha in the cosmic ocean. He holds a conch (Shankha), a discus (Chakra), a mace and a lotus. In Tamil Nadu he is lovingly called Perumal. Whenever the world falls into danger, he comes down as an avatar. The best known are Rama and Krishna.",
+      "story": "The demon king Hiranyakashipu wanted everyone to worship only him. His son Prahlada loved Vishnu with his whole heart and refused. The king tried many ways to stop him, but Vishnu protected the boy each time. At last Vishnu appeared from a pillar as Narasimha, half man and half lion, and ended the demon's tyranny.",
+      "lesson": "Faith and goodness are stronger than pride and power.",
+      "symbols": ["Conch", "Chakra", "Mace", "Lotus", "Garuda the eagle"],
+      "visual": "Lord Vishnu with blue skin holding conch and chakra, resting on the serpent Adishesha in a calm ocean, golden lotus, divine glow",
+      "mantras": [
+        { "id": "vishnu-1", "lang": "sa", "text": "ॐ नमो नारायणाय", "transliteration": "Om Namo Narayanaya", "meaning": "I bow to Narayana, the one who lives in all beings.", "when": "A daily prayer, and on Ekadashi days." },
+        { "id": "vishnu-2", "lang": "sa", "text": "ॐ नमो भगवते वासुदेवाय", "transliteration": "Om Namo Bhagavate Vasudevaya", "meaning": "I bow to the Lord Vasudeva, who is within everything.", "when": "For calm and steady faith." }
+      ]
+    },
+    {
+      "id": "lakshmi", "name": "Lakshmi", "tamilName": "லட்சுமி (Thirumagal)", "tradition": "both",
+      "title": "Goddess of wealth and good fortune",
+      "about": "Lakshmi sits on a lotus with golden coins flowing from her hand. She is the wife of Vishnu. She stands for prosperity of every kind: health, food, knowledge and kindness, as well as money.",
+      "story": "During the churning of the ocean, Lakshmi rose from the waves holding a lotus. All the gods wanted her blessing, but she chose Vishnu because he was steady and humble. Families clean and light their homes on Diwali night to welcome her.",
+      "lesson": "Real wealth lives in hard work, honesty and sharing.",
+      "symbols": ["Lotus", "Gold coins", "Elephants", "Owl"],
+      "visual": "Goddess Lakshmi seated on a pink lotus, gold coins falling from her hand, two elephants pouring water, rich red and gold sari, glowing diyas",
+      "mantras": [
+        { "id": "lakshmi-1", "lang": "sa", "text": "ॐ श्रीं महालक्ष्म्यै नमः", "transliteration": "Om Shreem Mahalakshmyai Namaha", "meaning": "I bow to the great Goddess Lakshmi.", "when": "Fridays and Diwali." }
+      ]
+    },
+    {
+      "id": "saraswati", "name": "Saraswati", "tamilName": "சரஸ்வதி (Kalaimagal)", "tradition": "both",
+      "title": "Goddess of knowledge, music and arts",
+      "about": "Saraswati wears white and sits on a white lotus, playing the veena. She has books in her hand and is accompanied by a swan. Students pray to her before studying.",
+      "story": "Saraswati is said to flow like a river of wisdom. The swan beside her can separate milk from water, which means it can tell what is true and useful from what is not. In Tamil Nadu, children place their books and instruments before her on Ayudha Puja and Saraswati Puja, and they start learning with her blessing.",
+      "lesson": "Learning is a lifelong joy. Seek what is true and useful.",
+      "symbols": ["Veena", "Book", "Swan", "White lotus"],
+      "visual": "Goddess Saraswati in a white sari seated on a white lotus, playing a veena, a swan beside her, soft morning light",
+      "mantras": [
+        { "id": "saraswati-1", "lang": "sa", "text": "सरस्वति नमस्तुभ्यं वरदे कामरूपिणि । विद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा ॥", "transliteration": "Saraswati Namastubhyam Varade Kamarupini, Vidyarambham Karishyami Siddhir Bhavatu Me Sada", "meaning": "O Saraswati, giver of boons, I bow to you. As I begin my studies, may I always succeed.", "when": "Before studying or an exam." }
+      ]
+    },
+    {
+      "id": "hanuman", "name": "Hanuman", "tamilName": "அனுமன் (Anjaneyar)", "tradition": "both",
+      "title": "The mighty and faithful devotee",
+      "about": "Hanuman is the son of Anjana and the wind god Vayu. He is strong, humble and utterly devoted to Rama. He can fly and can change his size.",
+      "story": "In the war in Lanka, Lakshmana was badly wounded, and only the Sanjeevani herb that grows far away in the Himalayas could save him. Hanuman could not tell which plant it was, so he lifted the whole mountain and flew it back. The herb was found and Lakshmana lived. Hanuman never boasts of his deeds. He says he is simply Rama's servant.",
+      "lesson": "Great strength is best used with humility and loyalty.",
+      "symbols": ["Mace (Gada)", "Mountain", "Rama's name"],
+      "visual": "Lord Hanuman with a golden mace flying through the sky carrying a glowing mountain, saffron colours, dramatic clouds",
+      "mantras": [
+        { "id": "hanuman-1", "lang": "sa", "text": "मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम् । वातात्मजं वानरयूथमुख्यं श्रीरामदूतं शिरसा नमामि ॥", "transliteration": "Manojavam Maruta Tulya Vegam Jitendriyam Buddhimatam Varishtham, Vatatmajam Vanara Yutha Mukhyam Sri Rama Dutam Shirasa Namami", "meaning": "I bow to the son of the wind, swift as the mind, master of his senses, best of the wise, leader of the monkeys, and messenger of Rama.", "when": "For courage and wisdom." },
+        { "id": "hanuman-2", "lang": "sa", "text": "ॐ हनुमते नमः", "transliteration": "Om Hanumate Namaha", "meaning": "I bow to Hanuman.", "when": "Tuesdays and Saturdays." }
+      ]
+    },
+    {
+      "id": "rama", "name": "Rama", "tamilName": "ராமர்", "tradition": "both",
+      "title": "The ideal king who keeps his word",
+      "about": "Rama is the seventh avatar of Vishnu and the hero of the Ramayana. He is known for dharma, which means doing the right thing, and for always keeping his promises.",
+      "story": "On the day Rama was to become king, his father had to keep an old promise, and Rama was sent to the forest for fourteen years. Rama accepted calmly and left with his wife Sita and brother Lakshmana. In the forest the demon king Ravana took Sita away. With Hanuman and the monkey army, Rama built a bridge to Lanka and brought Sita back. Diwali remembers his return home.",
+      "lesson": "Keep your word and do your duty, even when it is hard.",
+      "symbols": ["Bow and arrow", "Crown", "Sita and Lakshmana"],
+      "visual": "Lord Rama with a bow, calm dignified face, blue skin, golden crown, standing in a green forest with sunrise behind him",
+      "mantras": [
+        { "id": "rama-1", "lang": "sa", "text": "श्री राम जय राम जय जय राम", "transliteration": "Sri Rama Jaya Rama Jaya Jaya Rama", "meaning": "Glory to Lord Rama. A simple chant of victory.", "when": "Any time, and on Rama Navami." },
+        { "id": "rama-2", "lang": "sa", "text": "राम रामेति रामेति रमे रामे मनोरमे । सहस्रनाम तत्तुल्यं रामनाम वरानने ॥", "transliteration": "Rama Rameti Rameti Rame Rame Manorame, Sahasranama Tattulyam Rama Nama Varanane", "meaning": "Saying the name of Rama once is equal to saying the thousand names of Vishnu.", "when": "For peace of mind." }
+      ]
+    },
+    {
+      "id": "krishna", "name": "Krishna", "tamilName": "கிருஷ்ணன் (Kannan)", "tradition": "both",
+      "title": "The playful god with the flute",
+      "about": "Krishna is the eighth avatar of Vishnu. He has blue skin, a peacock feather in his crown and a flute. As a child he was mischievous and loved butter. As a grown man he guided Arjuna in the Mahabharata and shared the Bhagavad Gita.",
+      "story": "Little Krishna loved butter and would sneak into the neighbours' houses to steal it. The women of Gokul complained to his mother Yashoda. When she asked him if he had eaten mud, he opened his mouth and she saw the whole universe inside. Years later, on the battlefield, Krishna told Arjuna to do his duty without worrying about the reward.",
+      "lesson": "Do your best, stay joyful, and do not worry about the result.",
+      "symbols": ["Flute", "Peacock feather", "Butter", "Cow"],
+      "visual": "Lord Krishna playing a bamboo flute, peacock feather in his crown, blue skin, cows nearby, Vrindavan garden, soft golden evening",
+      "mantras": [
+        { "id": "krishna-1", "lang": "sa", "text": "हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे । हरे राम हरे राम राम राम हरे हरे ॥", "transliteration": "Hare Krishna Hare Krishna Krishna Krishna Hare Hare, Hare Rama Hare Rama Rama Rama Hare Hare", "meaning": "A call of love to Krishna and Rama. The Maha Mantra.", "when": "For joy. It is often sung in a group." },
+        { "id": "krishna-2", "lang": "sa", "text": "ॐ कृष्णाय नमः", "transliteration": "Om Krishnaya Namaha", "meaning": "I bow to Krishna.", "when": "Janmashtami and every day." }
+      ]
+    },
+    {
+      "id": "durga", "name": "Durga", "tamilName": "துர்க்கை", "tradition": "both",
+      "title": "The fearless mother who rides a lion",
+      "about": "Durga has ten arms, and each holds a weapon given by a god. She rides a lion or a tiger. She protects good people from harm and is worshipped for nine nights at Navaratri.",
+      "story": "The buffalo demon Mahishasura had received a boon that no man could defeat him, and he began to trouble the world. The gods joined their energies, and from that light came Durga. She fought him for nine days and nights and defeated him on the tenth day, which is celebrated as Vijayadashami.",
+      "lesson": "When we stand together, we can overcome any great problem.",
+      "symbols": ["Lion", "Trident", "Lotus", "Ten arms"],
+      "visual": "Goddess Durga with ten arms holding weapons, riding a lion, red sari and gold crown, fierce but kind face, glowing aura",
+      "mantras": [
+        { "id": "durga-1", "lang": "sa", "text": "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥", "transliteration": "Ya Devi Sarva Bhuteshu Shakti Rupena Samsthita, Namastasyai Namastasyai Namastasyai Namo Namah", "meaning": "To the Goddess who lives in all beings as strength, I bow again and again.", "when": "Navaratri and when you need courage." }
+      ]
+    },
+    {
+      "id": "meenakshi", "name": "Meenakshi", "tamilName": "மீனாட்சி அம்மன்", "tradition": "tamil",
+      "title": "The fish-eyed queen of Madurai",
+      "about": "Meenakshi is the goddess of the famous Madurai temple, with its tall colourful gopurams. She is a form of Parvati. Her name means the one with eyes shaped like fish, and in Tamil Nadu the fish is a symbol of grace and watchfulness.",
+      "story": "King Malayadhwaja prayed for a child, and a little girl appeared from the sacred fire. She grew up to be a brave warrior queen and won many lands. When she met Shiva on Mount Kailash, she knew he was the one she was meant to marry, and they were married in Madurai. The Chithirai festival still celebrates their wedding every year.",
+      "lesson": "A strong woman can rule with courage and grace.",
+      "symbols": ["Parrot", "Fish eyes", "Madurai temple towers"],
+      "visual": "Goddess Meenakshi in a green sari with a parrot on her hand, Madurai temple gopuram behind, jasmine garland, South Indian bronze style",
+      "mantras": [
+        { "id": "meenakshi-1", "lang": "sa", "text": "ॐ मीनाक्ष्यै नमः", "transliteration": "Om Meenakshyai Namaha", "meaning": "I bow to Goddess Meenakshi.", "when": "Fridays and Chithirai festival days." }
+      ]
+    },
+    {
+      "id": "ayyappan", "name": "Ayyappan", "tamilName": "ஐயப்பன்", "tradition": "both",
+      "title": "The lord of Sabarimala",
+      "about": "Ayyappan sits in a yogic pose in his hill temple at Sabarimala in Kerala, and he is much loved in Tamil Nadu too. Devotees wear a black or blue dress, keep a 41-day fast and climb the hill barefoot.",
+      "story": "Ayyappan is the son of Shiva and Mohini, who is a form of Vishnu. A childless king found the baby on the banks of a river with a bell around his neck and raised him as his own son. When he grew up, he defeated the demon Mahishi and then went to meditate on Sabarimala. His pilgrims treat each other as equals, and each is called Swami.",
+      "lesson": "Discipline, humility and equality make a pilgrimage meaningful.",
+      "symbols": ["Bell on the neck", "Tiger", "Eighteen steps"],
+      "visual": "Lord Ayyappan seated in yogic pose with a golden bell on his neck, Sabarimala hill temple, devotees in black clothes, warm lamp glow",
+      "mantras": [
+        { "id": "ayyappan-1", "lang": "ta", "text": "சுவாமியே சரணம் ஐயப்பா", "transliteration": "Swamiye Saranam Ayyappa", "meaning": "O Lord, I take refuge in you, Ayyappa.", "when": "During the pilgrimage season, from November to January." }
+      ]
+    },
+    {
+      "id": "venkateswara", "name": "Venkateswara", "tamilName": "வேங்கடேசன் (Balaji)", "tradition": "both",
+      "title": "Lord of the seven hills at Tirupati",
+      "about": "Venkateswara is a form of Vishnu who lives in the Tirumala temple on seven hills. It is one of the most visited temples in the world. Pilgrims call out his name together as they climb.",
+      "story": "The tradition says that Vishnu came to Earth in this age to help people in hard times. He took a loan from Kubera, the god of wealth, to pay for his wedding to Padmavati. Devotees give offerings, including donating their hair, to help repay the loan. They believe that giving to God means giving up pride.",
+      "lesson": "Giving is a joy, and humility is a strength.",
+      "symbols": ["Tall crown (Kireeta)", "Namam mark", "Seven hills"],
+      "visual": "Lord Venkateswara standing tall with a gold crown and namam mark, Tirumala temple, lotus petals and golden light",
+      "mantras": [
+        { "id": "venkateswara-1", "lang": "sa", "text": "ॐ नमो वेङ्कटेशाय", "transliteration": "Om Namo Venkatesaya", "meaning": "I bow to Lord Venkateswara.", "when": "Saturdays and on pilgrimage." },
+        { "id": "venkateswara-2", "lang": "sa", "text": "गोविन्दा गोविन्दा", "transliteration": "Govinda Govinda", "meaning": "A call to Govinda, a name of Vishnu, which pilgrims chant on the hill.", "when": "While walking, in a group." }
+      ]
+    },
+    {
+      "id": "mariamman", "name": "Mariamman", "tamilName": "மாரியம்மன்", "tradition": "tamil",
+      "title": "The village mother who protects and sends rain",
+      "about": "Mariamman is a village goddess of Tamil Nadu. She is believed to protect people from illness and to bring rain. Each village has its own Amman temple and its own festival. The word Mari means rain.",
+      "story": "Villagers say the goddess keeps a watch over the whole village, like a mother. In hot summers, people offer her neem leaves, porridge made from ragi and cool water in Aadi month. Many also tie yellow threads. They ask her to keep the village cool, healthy and green.",
+      "lesson": "A community that looks after one another stays strong.",
+      "symbols": ["Neem leaves", "Kumbham pot", "Margosa", "Red kumkum"],
+      "visual": "Goddess Mariamman in a red sari with neem leaves, village temple with a red and yellow gateway, women offering pots, bright afternoon light",
+      "mantras": [
+        { "id": "mariamman-1", "lang": "ta", "text": "ஓம் சக்தி பராசக்தி", "transliteration": "Om Shakti Parashakti", "meaning": "Om, the great divine power.", "when": "Fridays and in the month of Aadi." }
+      ]
+    },
+    {
+      "id": "ranganatha", "name": "Ranganatha", "tamilName": "ரங்கநாதர் (Namperumal)", "tradition": "tamil",
+      "title": "Vishnu resting at Srirangam",
+      "about": "Ranganatha is Vishnu lying on the serpent Adishesha in Srirangam, an island temple between the Kaveri and Kollidam rivers in Tamil Nadu. It is one of the largest working temple complexes in the world.",
+      "story": "The Alvars were twelve Tamil poet-saints who sang about Vishnu in a collection called the Divya Prabandham. Srirangam is the most revered of the 108 sacred Vishnu temples. The Vaikunta Ekadasi festival here brings thousands of devotees through the special northern gate known as Paramapada Vasal.",
+      "lesson": "Peace comes when we rest in trust.",
+      "symbols": ["Adishesha", "Reclining pose", "Kaveri river"],
+      "visual": "Lord Ranganatha reclining on the serpent Adishesha, Srirangam temple gopuram and the Kaveri river, soft evening light",
+      "mantras": [
+        { "id": "ranganatha-1", "lang": "sa", "text": "ॐ श्री रङ्गनाथाय नमः", "transliteration": "Om Sri Ranganathaya Namaha", "meaning": "I bow to Lord Ranganatha.", "when": "On Vaikunta Ekadasi." }
+      ]
+    },
+    {
+      "id": "brahma", "name": "Brahma", "tamilName": "பிரம்மா", "tradition": "hindu",
+      "title": "The creator",
+      "about": "Brahma has four faces looking in four directions, and he holds the Vedas. His vehicle is the swan. He is part of the Trimurti with Vishnu and Shiva. There are very few temples dedicated to him; the best known is in Pushkar, Rajasthan.",
+      "story": "Brahma is said to have been born from a lotus growing from Vishnu's navel. He created the world, the animals and people. His wife Saraswati, goddess of knowledge, helped him with wisdom.",
+      "lesson": "Creating something new takes imagination and careful thought.",
+      "symbols": ["Four faces", "Vedas", "Lotus", "Swan"],
+      "visual": "Lord Brahma with four faces seated on a lotus, holding the Vedas, swan beside him, cosmic starry background",
+      "mantras": [
+        { "id": "brahma-1", "lang": "sa", "text": "ॐ ब्रह्मणे नमः", "transliteration": "Om Brahmane Namaha", "meaning": "I bow to Brahma, the creator.", "when": "When starting something creative." }
+      ]
+    },
+    {
+      "id": "narasimha", "name": "Narasimha", "tamilName": "நரசிம்மர்", "tradition": "both",
+      "title": "The lion-man protector of devotees",
+      "about": "Narasimha is the fourth avatar of Vishnu. He has the head of a lion and the body of a man. He came to protect his young devotee Prahlada. Many South Indian temples, such as Singaperumal Koil and Namakkal, honour him.",
+      "story": "Hiranyakashipu had a boon that he could not be killed by a man or an animal, indoors or outdoors, by day or night, on land or in the sky. When he challenged Prahlada's faith, Vishnu came out of a pillar as a lion-man. At twilight, at the threshold of the palace, he placed the demon on his lap and ended his evil rule. Every condition of the boon had been respected.",
+      "lesson": "Evil may seem clever, but goodness always finds a way.",
+      "symbols": ["Lion head", "Pillar", "Claws"],
+      "visual": "Lord Narasimha with a golden lion face, calm Prahlada folding his hands beside him, stone palace pillar, warm dramatic light",
+      "mantras": [
+        { "id": "narasimha-1", "lang": "sa", "text": "ॐ उग्रं वीरं महाविष्णुं ज्वलन्तं सर्वतोमुखम् । नृसिंहं भीषणं भद्रं मृत्युमृत्युं नमाम्यहम् ॥", "transliteration": "Om Ugram Viram Maha Vishnum Jvalantam Sarvato Mukham, Nrisimham Bhishanam Bhadram Mrityu Mrityum Namamyaham", "meaning": "I bow to Narasimha, the fierce, brave and radiant form of Vishnu who ends fear.", "when": "When you feel afraid." }
+      ]
+    },
+    {
+      "id": "nataraja", "name": "Nataraja", "tamilName": "நடராஜர்", "tradition": "tamil",
+      "title": "Shiva, the king of dance",
+      "about": "Nataraja is Shiva dancing the cosmic dance, the Ananda Tandava, inside a ring of fire. The most famous Nataraja temple is in Chidambaram, Tamil Nadu. The bronze Chola statues of Nataraja are known as masterpieces of world art.",
+      "story": "In the pine forest, some sages became proud and sent a tiger, a snake and a dwarf demon named Apasmara to attack Shiva. He took the tiger's skin, wore the snake and danced on Apasmara, who stands for ignorance. This dance shows how the universe is created, kept and ended, and how it begins again.",
+      "lesson": "Joy, rhythm and balance are at the heart of the world.",
+      "symbols": ["Ring of fire", "Drum (Damaru)", "Raised foot", "Apasmara"],
+      "visual": "Lord Nataraja dancing in a ring of fire, one foot raised, holding a drum and flame, Chola bronze style, golden glow",
+      "mantras": [
+        { "id": "nataraja-1", "lang": "sa", "text": "ॐ नटराजाय नमः", "transliteration": "Om Natarajaya Namaha", "meaning": "I bow to Nataraja, the lord of dance.", "when": "Before dance and music practice." }
+      ]
+    },
+    {
+      "id": "kali", "name": "Kali", "tamilName": "காளி அம்மன்", "tradition": "both",
+      "title": "The fierce protector who destroys fear",
+      "about": "Kali has dark skin, a red tongue and a garland of skulls. Her look is scary, but she is a loving mother to her devotees. She destroys evil, ego and fear. She is especially loved in Bengal and in many Tamil villages.",
+      "story": "The demon Raktabija could create a new demon from every drop of his blood that fell. No god could defeat him. Kali opened her mouth wide and drank every drop before it reached the ground, and the demon was finally defeated. Her fierce form is meant to scare away our fears.",
+      "lesson": "Be brave. Fear is easier to face than we think.",
+      "symbols": ["Skull garland", "Sword", "Red tongue"],
+      "visual": "Goddess Kali with dark blue skin, flowing hair, a garland of flowers and a sword, protective expression, red and black background",
+      "mantras": [
+        { "id": "kali-1", "lang": "sa", "text": "ॐ क्रीं कालिकायै नमः", "transliteration": "Om Kreem Kalikayai Namaha", "meaning": "I bow to Kali, the goddess of time and courage.", "when": "When you need courage." }
+      ]
+    },
+    {
+      "id": "surya", "name": "Surya", "tamilName": "சூரியன் (Suriyan)", "tradition": "both",
+      "title": "The sun god who gives light to the world",
+      "about": "Surya rides a chariot pulled by seven horses, which stand for the seven colours of light or the seven days of the week. Without the sun there would be no life, and so people thank him each day.",
+      "story": "Every morning Surya's charioteer Aruna guides the chariot across the sky. Tamil families thank the sun on Pongal by cooking sweet rice in a new pot out in the open and letting it boil over, which is a sign of plenty. Many people also practise Surya Namaskar, the sun salutation.",
+      "lesson": "Be thankful for what gives us life each day.",
+      "symbols": ["Seven horses", "Chariot", "Lotus"],
+      "visual": "Lord Surya in a golden chariot drawn by seven horses at sunrise, lotus in his hands, radiant sun halo, orange sky",
+      "mantras": [
+        { "id": "surya-1", "lang": "sa", "text": "ॐ घृणिः सूर्याय नमः", "transliteration": "Om Ghrinih Suryaya Namaha", "meaning": "I bow to the radiant Sun.", "when": "At sunrise." },
+        { "id": "surya-2", "lang": "sa", "text": "ॐ भूर्भुवः स्वः । तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥", "transliteration": "Om Bhur Bhuvah Svah, Tat Savitur Varenyam Bhargo Devasya Dhimahi, Dhiyo Yo Nah Prachodayat", "meaning": "We meditate on the glory of the divine light. May it guide our thoughts. This is the Gayatri Mantra.", "when": "At sunrise or before studying." }
+      ]
+    },
+    {
+      "id": "sita", "name": "Sita", "tamilName": "சீதை", "tradition": "both",
+      "title": "The patient and courageous queen",
+      "about": "Sita is the wife of Rama and is seen as a form of Lakshmi. She is known for her courage, kindness and quiet strength. Her name means the furrow of a field, because she was found in the earth.",
+      "story": "King Janaka found baby Sita in a furrow while ploughing his field. When Rama was sent to the forest, Sita chose to go with him because she did not want him to be alone. When Ravana captured her, she stayed brave and calm in Lanka until Rama came. She is remembered as a model of patience and inner strength.",
+      "lesson": "Stay steady and kind even when times are hard.",
+      "symbols": ["Furrow of the earth", "Lotus", "Rama"],
+      "visual": "Goddess Sita in a saffron sari standing in a green forest, calm brave expression, lotus in hand, soft golden morning light",
+      "mantras": [
+        { "id": "sita-1", "lang": "sa", "text": "ॐ सीतायै नमः", "transliteration": "Om Sitayai Namaha", "meaning": "I bow to Sita.", "when": "On Rama Navami and Sita Navami." }
+      ]
+    },
+    {
+      "id": "dakshinamurthy", "name": "Dakshinamurthy", "tamilName": "தட்சிணாமூர்த்தி", "tradition": "tamil",
+      "title": "Shiva as the first teacher",
+      "about": "Dakshinamurthy is Shiva as the divine teacher. He sits under a banyan tree facing south and teaches in silence. You will find his shrine on the outer south wall of many Tamil Shiva temples. Students pray to him on Thursdays.",
+      "story": "Four young sages came to him asking for the highest knowledge. Shiva did not speak. He sat in silence, and the students understood everything in their hearts. The story shows that real understanding goes deeper than words.",
+      "lesson": "A good teacher teaches by being calm and a good example.",
+      "symbols": ["Banyan tree", "Chin mudra", "Four sages"],
+      "visual": "Lord Dakshinamurthy seated under a banyan tree, four young sages listening, serene face, South Indian temple wall relief style",
+      "mantras": [
+        { "id": "dakshinamurthy-1", "lang": "sa", "text": "ॐ नमः प्रणवार्थाय शुद्धज्ञानैकमूर्तये । निर्मलाय प्रशान्ताय दक्षिणामूर्तये नमः ॥", "transliteration": "Om Namah Pranavarthaya Shuddha Jnanaika Murtaye, Nirmalaya Prashantaya Dakshinamurtaye Namah", "meaning": "I bow to Dakshinamurthy, pure, peaceful and the embodiment of true knowledge.", "when": "Thursdays, before studying." }
+      ]
+    },
+    {
+      "id": "andal", "name": "Andal", "tamilName": "ஆண்டாள்", "tradition": "tamil",
+      "title": "The poet-saint who loved Vishnu",
+      "about": "Andal was a Tamil girl from Srivilliputhur who wrote Thiruppavai and Nachiyar Tirumozhi in the 8th century. She is the only woman among the twelve Alvar saints. People sing her Thiruppavai verses every morning in the Tamil month of Margazhi.",
+      "story": "Andal was found as a baby under a tulasi plant by the temple priest Periyalvar. She grew up listening to stories of Vishnu. Every day, she would wear the temple garland to see how it looked before it went to the temple. When her father learned, he was upset, but Vishnu said he loved the garland she had worn best. She is also called the one who gave her garland to God.",
+      "lesson": "A heart full of love can write beautiful songs.",
+      "symbols": ["Garland", "Parrot", "Tulasi"],
+      "visual": "Andal in a green silk sari with a flower garland and a parrot on her shoulder, Srivilliputhur temple in the background, soft dawn light",
+      "mantras": [
+        { "id": "andal-1", "lang": "ta", "text": "மார்கழித் திங்கள் மதிநிறைந்த நன்னாளால்", "transliteration": "Margazhit Thingal Madhi Niraindha Nannaalaal", "meaning": "The first line of Thiruppavai: this is the bright month of Margazhi, and it is a beautiful full-moon day.", "when": "At dawn during the month of Margazhi (mid-December to mid-January)." }
+      ]
+    }
+  ]
+}

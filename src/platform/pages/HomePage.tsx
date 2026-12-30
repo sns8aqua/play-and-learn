@@ -1,3 +1,4 @@
+import { Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CATEGORY_META } from '@/components/categories';
 import { GameIcon } from '@/components/GameIcon';
@@ -37,6 +38,16 @@ export function HomePage() {
           );
         })}
       </nav>
+      <Link
+        to="/spirituality"
+        className="flex min-h-touch items-center gap-3 rounded-card bg-spirit-100 p-4 font-display text-lg font-bold text-spirit-700 shadow-card"
+      >
+        <Sparkles size={28} aria-hidden />
+        <span>
+          Spirituality
+          <span className="block text-sm font-medium">Gods, mantras and festivals of India</span>
+        </span>
+      </Link>
       <GameBrowser games={GAMES} showCategoryFilter />
     </div>
   );

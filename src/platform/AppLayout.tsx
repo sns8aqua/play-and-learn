@@ -8,6 +8,7 @@ import {
   Lightbulb,
   PartyPopper,
   Settings,
+  Sparkles,
   Trophy,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -25,6 +26,7 @@ const NAV: { to: string; label: string; short: string; Icon: LucideIcon }[] = [
   { to: '/brain', label: 'Brain Games', short: 'Brain', Icon: Brain },
   { to: '/party', label: 'Party Games', short: 'Party', Icon: PartyPopper },
   { to: '/arcade', label: 'Arcade', short: 'Arcade', Icon: Gamepad2 },
+  { to: '/spirituality', label: 'Spirituality', short: 'Spirit', Icon: Sparkles },
   { to: '/leaderboard', label: 'Leaderboard', short: 'Leaders', Icon: Trophy },
   { to: '/settings', label: 'Settings', short: 'Settings', Icon: Settings },
 ];

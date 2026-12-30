@@ -63,7 +63,7 @@ export default defineConfig({
       },
       workbox: {
         // Precache the whole app shell, fonts, flag SVGs and lazy game chunks for offline play.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,json,ico,txt}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff,woff2,json,ico,txt}'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
