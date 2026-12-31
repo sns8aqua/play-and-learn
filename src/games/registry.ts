@@ -534,6 +534,38 @@ export const GAMES: GameDefinition[] = [
     },
     async () => (await import('./candy-drop')).candyDropModule,
   ),
+  playable(
+    {
+      id: 'dino-eggs',
+      name: 'Dino Eggs',
+      category: 'little',
+      icon: 'Egg',
+      description: 'Tap the eggs to crack them and meet the baby dinos.',
+      minPlayers: 1,
+      maxPlayers: 1,
+      estMinutes: 3,
+      difficulty: 1,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./dino-eggs')).dinoEggsModule,
+  ),
+  playable(
+    {
+      id: 'dino-match',
+      name: 'Dino Match',
+      category: 'little',
+      icon: 'Layers',
+      description: 'Flip the cards and find the matching dinos.',
+      minPlayers: 1,
+      maxPlayers: 1,
+      estMinutes: 3,
+      difficulty: 1,
+      playMode: 'turn',
+      usesEducationEngine: false,
+    },
+    async () => (await import('./dino-match')).dinoMatchModule,
+  ),
 ];
 
 export const gamesByCategory = (category: GameCategory) =>

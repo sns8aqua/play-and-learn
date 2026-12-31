@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Player } from '@/core/types';
 import { installFrames } from '@/test/frames';
 import { renderModule } from '@/test/renderModule';
@@ -7,6 +7,9 @@ import { bubblePopModule } from './bubble-pop';
 import { PER_ROUND, ROUNDS, type BubbleState } from './bubble-pop/engine';
 import { candyDropModule } from './candy-drop';
 import { colourDinoModule } from './colour-dino';
+import { dinoEggsModule } from './dino-eggs';
+import { dinoMatchModule } from './dino-match';
+import type { MatchState } from './dino-match/engine';
 import { dinoMazeModule } from './dino-maze';
 import { DIRS, canMove, type MazeState } from './dino-maze/engine';
 import { GAMES } from './registry';
@@ -27,12 +30,14 @@ beforeEach(() => {
 afterEach(() => frames.restore());
 
 describe('Little Ones registry', () => {
-  it('lists four solo games for small children, all playable', () => {
+  it('lists six solo games for small children, all playable', () => {
     const little = GAMES.filter((g) => g.category === 'little');
     expect(little.map((g) => g.id).sort()).toEqual([
       'bubble-pop',
       'candy-drop',
       'colour-dino',
+      'dino-eggs',
+      'dino-match',
       'dino-maze',
     ]);
     for (const g of little) {
@@ -132,5 +137,45 @@ describe('Candy Drop view', () => {
     act(() => frames.advance(100));
     fireEvent.click(screen.getByRole('button', { name: 'Cut the rope' }));
     expect(screen.getByText('Level 2 of 3')).toBeInTheDocument();
+  });
+});
+
+describe('Dino Eggs view', () => {
+  it('cracks an egg with taps and hatches a baby dino', () => {
+    const view = renderModule(dinoEggsModule, [kid], { seed: 2 });
+    const egg = () => screen.getByRole('button', { name: /^Egg 1/ });
+    fireEvent.click(egg());
+    fireEvent.click(egg());
+    fireEvent.click(egg());
+    expect(screen.getByRole('button', { name: 'Baby dino 1' })).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent('It hatched!');
+    for (const n of [2, 3, 4]) {
+      for (let i = 0; i < 3; i++)
+        fireEvent.click(screen.getByRole('button', { name: new RegExp(`^Egg ${n}`) }));
+    }
+    expect(view.result()).toEqual({ winnerIds: [], scores: { kid: 4 } });
+  });
+});
+
+describe('Dino Match view', () => {
+  it('flips cards, shows a mismatch, then turns it back on its own', () => {
+    vi.useFakeTimers();
+    try {
+      const view = renderModule(dinoMatchModule, [kid], { seed: 1 });
+      const s = () => view.state() as MatchState;
+      const first = s().cards[0]!;
+      const other = s().cards.find((c) => c.face !== first.face)!;
+      const hidden = () => screen.getAllByRole('button', { name: 'Hidden card' });
+      expect(hidden()).toHaveLength(6);
+      fireEvent.click(hidden()[first.id]!);
+      fireEvent.click(screen.getAllByRole('button')[other.id]!);
+      expect(s().up).toHaveLength(2);
+      act(() => {
+        vi.advanceTimersByTime(1200);
+      });
+      expect(s().up).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
