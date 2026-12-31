@@ -286,12 +286,27 @@ html[data-theme='minimal'] {
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
 }
+/* Smaller, lighter type than the other themes: easier on the eyes, less bulky. */
+html[data-theme='minimal'] {
+  font-size: 93.75%;
+}
+@media (min-width: 640px) {
+  html[data-theme='minimal'] {
+    font-size: 100%;
+  }
+}
 html[data-theme='minimal'] h1,
 html[data-theme='minimal'] h2,
 html[data-theme='minimal'] h3,
 html[data-theme='minimal'] .pal-brand-title {
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+html[data-theme='minimal'] .font-bold {
+  font-weight: 500;
+}
+html[data-theme='minimal'] body {
+  line-height: 1.55;
 }
 html[data-theme='minimal'] .pal-game-card,
 html[data-theme='minimal'] .pal-settings-card {
@@ -299,8 +314,7 @@ html[data-theme='minimal'] .pal-settings-card {
   border-radius: 1.25rem;
 }
 html[data-theme='minimal'] button {
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 500;
 }
 html[data-theme='minimal'] button[data-variant] {
   border-radius: 9999px;

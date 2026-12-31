@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import '@fontsource/baloo-2/latin-500.css';
 @import '@fontsource/baloo-2/latin-700.css';
+@import '@fontsource/lexend/latin-400.css';
+@import '@fontsource/lexend/latin-500.css';
+@import '@fontsource/lexend/latin-600.css';
 @import './themes.css';
 
 @theme {
