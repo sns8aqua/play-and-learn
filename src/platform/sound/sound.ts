@@ -12,6 +12,10 @@ interface Options {
 let context: AudioContext | null = null;
 let synth: Promise<typeof import('./synth')> | null = null;
 let activated = false;
+let idleTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** An open audio output keeps the phone's audio hardware awake; sleep it once cues have finished. */
+const IDLE_SUSPEND_MS = 3000;
 
 /** Browsers block audio until the user has interacted; we also never start earlier ourselves. */
 function markActivated() {
@@ -41,6 +45,15 @@ export async function playCue(cue: Cue, { enabled, volume }: Options): Promise<v
     if (context.state === 'suspended') await context.resume();
     synth ??= import('./synth'); // lazy: the synth code only loads when a sound is first needed
     (await synth).playCue(context, cue, volume);
+    clearTimeout(idleTimer);
+    const ctx = context;
+    idleTimer = setTimeout(() => {
+      try {
+        if (ctx.state === 'running') void ctx.suspend().catch(() => undefined);
+      } catch {
+        // Nothing to do: a context that cannot sleep just stays open.
+      }
+    }, IDLE_SUSPEND_MS);
   } catch {
     // Audio is a nicety: never let it interrupt play.
   }
@@ -48,6 +61,7 @@ export async function playCue(cue: Cue, { enabled, volume }: Options): Promise<v
 
 /** Test helper: forget the context and the gesture state. */
 export function resetSoundForTests() {
+  clearTimeout(idleTimer);
   context = null;
   synth = null;
   activated = false;

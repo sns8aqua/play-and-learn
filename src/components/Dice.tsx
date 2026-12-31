@@ -127,7 +127,7 @@ export function Dice({ value, disabled, onRoll, onRollingChange, label = 'Roll d
               height: SIZE,
               transformStyle: 'preserve-3d',
               WebkitTransformStyle: 'preserve-3d',
-              willChange: 'transform',
+              willChange: rolling ? 'transform' : 'auto',
               position: 'relative',
             }}
           >

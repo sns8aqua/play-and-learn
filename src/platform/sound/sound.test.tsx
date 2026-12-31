@@ -5,7 +5,7 @@ import { Dice } from '@/components/Dice';
 import { SettingsPage } from '@/platform/pages/SettingsPage';
 import { useSettingsStore } from '@/platform/stores/settingsStore';
 import { resetStores } from '@/test/fixtures';
-import { playCue, resetSoundForTests } from './sound';
+import { markActivatedForTests, playCue, resetSoundForTests } from './sound';
 
 const created: FakeContext[] = [];
 class FakeContext {
@@ -18,6 +18,12 @@ class FakeContext {
     created.push(this);
   }
   resume = () => Promise.resolve();
+  suspendCalls = 0;
+  suspend = () => {
+    this.suspendCalls += 1;
+    this.state = 'suspended';
+    return Promise.resolve();
+  };
   createOscillator = () => {
     this.oscillators += 1;
     const o = {
@@ -101,5 +107,23 @@ describe('sound', () => {
     expect(stored?.[1]).toContain('"soundOn":true');
     await userEvent.click(screen.getByRole('switch', { name: /Sound/ }));
     expect(useSettingsStore.getState().settings.soundOn).toBe(false);
+  });
+});
+
+describe('idle audio', () => {
+  it('suspends the audio context a few seconds after the last cue', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubGlobal('AudioContext', FakeContext);
+      markActivatedForTests();
+      await playCue('tap', { enabled: true, volume: 0.5 });
+      const ctx = created.at(-1)!;
+      expect(ctx.suspendCalls).toBe(0);
+      await vi.advanceTimersByTimeAsync(3100);
+      expect(ctx.suspendCalls).toBe(1);
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
   });
 });

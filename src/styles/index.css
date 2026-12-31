@@ -88,11 +88,17 @@ html {
   animation: pal-drawer-in 200ms ease-out;
 }
 
+/* A fixed background repaints on every scroll frame on phones; keep it for mouse devices only. */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
 body {
   margin: 0;
   background-color: var(--color-canvas);
   background-image: var(--pal-canvas-art, none);
-  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
   line-height: 1.6;

@@ -330,10 +330,17 @@ html[data-theme='minimal'] button[data-variant='secondary']:enabled:hover {
 }
 html[data-theme='minimal'] .pal-mobile-bar,
 html[data-theme='minimal'] .pal-sidebar {
-  background: rgb(255 255 255 / 0.72);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  background: rgb(255 255 255 / 0.96);
   border-color: var(--color-edge);
+}
+/* Frosted glass is a live blur of everything behind it: desktop only, never on phones. */
+@media (min-width: 768px) and (hover: hover) {
+  html[data-theme='minimal'] .pal-mobile-bar,
+  html[data-theme='minimal'] .pal-sidebar {
+    background: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
 }
 html[data-theme='minimal'] .pal-nav-item {
   border-radius: 0.75rem;
