@@ -26,6 +26,8 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
   const currentId = module.selectCurrentPlayerId(state);
   const current = players.find((p) => p.id === currentId) ?? null;
   const View = module.Component;
+  // Little Ones (ages 3 to 5): no turn banner or scores, just the game.
+  const littleOnes = game.category === 'little';
 
   if (outcome) {
     return (
@@ -73,17 +75,19 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
           </Button>
         </div>
       </header>
-      <TurnIndicator player={current} />
+      {!littleOnes && <TurnIndicator player={current} />}
       {botTurn && (
         <p role="status" className="font-bold text-muted">
           {current?.name} is thinking…
         </p>
       )}
-      <Scoreboard
-        players={players}
-        scores={module.selectScores(state)}
-        currentPlayerId={currentId}
-      />
+      {!littleOnes && (
+        <Scoreboard
+          players={players}
+          scores={module.selectScores(state)}
+          currentPlayerId={currentId}
+        />
+      )}
       {rejection && (
         <p role="alert" className="rounded-2xl bg-amber-100 px-4 py-2 font-bold text-amber-900">
           {rejection}

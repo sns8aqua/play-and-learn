@@ -3,7 +3,7 @@ import type { ComponentType } from 'react';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type AgeGroup = '4-6' | '7-9' | '10-12' | '13+' | 'adult';
 
-export type GameCategory = 'geography' | 'general' | 'board' | 'brain' | 'party' | 'arcade';
+export type GameCategory = 'geography' | 'general' | 'board' | 'brain' | 'party' | 'arcade' | 'little';
 
 export const GAME_CATEGORIES: readonly GameCategory[] = [
   'geography',
@@ -12,6 +12,7 @@ export const GAME_CATEGORIES: readonly GameCategory[] = [
   'brain',
   'party',
   'arcade',
+  'little',
 ];
 
 export interface GameDefinition {

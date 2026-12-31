@@ -51,6 +51,14 @@ export const CATEGORY_META: Record<GameCategory, CategoryMeta> = {
     text: 'text-party-700',
     ring: 'ring-party-500',
   },
+  little: {
+    label: 'Little Ones',
+    path: '/little',
+    soft: 'bg-little-100',
+    solid: 'bg-little-500',
+    text: 'text-little-700',
+    ring: 'ring-little-500',
+  },
   arcade: {
     label: 'Arcade',
     path: '/arcade',

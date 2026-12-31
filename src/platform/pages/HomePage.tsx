@@ -13,6 +13,7 @@ const CATEGORY_ICON = {
   brain: 'Brain',
   party: 'Hand',
   arcade: 'Rocket',
+  little: 'Baby',
 } as const;
 
 export function HomePage() {
@@ -30,7 +31,7 @@ export function HomePage() {
           🦄<span className="hidden sm:inline">🌈</span>
         </span>
       </header>
-      <nav aria-label="Categories" className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
+      <nav aria-label="Categories" className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-7">
         {GAME_CATEGORIES.map((c) => {
           const m = CATEGORY_META[c];
           return (

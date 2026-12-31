@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import {
+  Baby,
   Brain,
   Dices,
   Gamepad2,
@@ -21,6 +22,7 @@ const NAV: { to: string; label: string; Icon: LucideIcon }[] = [
   { to: '/brain', label: 'Brain Games', Icon: Brain },
   { to: '/party', label: 'Party Games', Icon: PartyPopper },
   { to: '/arcade', label: 'Arcade', Icon: Gamepad2 },
+  { to: '/little', label: 'Little Ones', Icon: Baby },
   { to: '/spirituality', label: 'Spirituality', Icon: Sparkles },
   { to: '/leaderboard', label: 'Leaderboard', Icon: Trophy },
   { to: '/settings', label: 'Settings', Icon: Settings },

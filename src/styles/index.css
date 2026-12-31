@@ -40,6 +40,9 @@
   --color-arcade-100: #cffafe;
   --color-arcade-500: #06b6d4;
   --color-arcade-700: #155e75;
+  --color-little-100: #fef9c3;
+  --color-little-500: #eab308;
+  --color-little-700: #854d0e;
 
   --color-spirit-100: #ffedd5;
   --color-spirit-500: #f97316;
@@ -161,6 +164,35 @@ a.pal-lift:active {
 }
 .pal-flip-in {
   animation: pal-flip-in 280ms ease-out;
+}
+/* Little Ones: a popped bubble bursts, a wrong tap wobbles (never a buzzer, never a penalty). */
+@keyframes pal-burst {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.pal-burst {
+  animation: pal-burst 320ms ease-out forwards;
+}
+@keyframes pal-wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+.pal-wobble {
+  animation: pal-wobble 380ms ease-in-out;
 }
 html[data-reduce-motion='true'] *,
 html[data-reduce-motion='true'] *::before,

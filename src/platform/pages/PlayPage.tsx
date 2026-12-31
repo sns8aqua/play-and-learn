@@ -7,6 +7,7 @@ import { GAMES } from '@/games/registry';
 import type { GameSettings, Player } from '@/core/types';
 import { SessionEffects } from '@/platform/session/SessionEffects';
 import { SessionShell } from '@/platform/session/SessionShell';
+import { LittleStart } from '@/platform/setup/LittleStart';
 import { PlayerSetup } from '@/platform/setup/PlayerSetup';
 import { useSessionStore } from '@/platform/stores/sessionStore';
 import { useSettingsStore } from '@/platform/stores/settingsStore';
@@ -62,8 +63,9 @@ export function PlayPage() {
     }
   }
 
+  const Setup = game.category === 'little' ? LittleStart : PlayerSetup;
   return (
-    <PlayerSetup
+    <Setup
       game={game}
       starting={starting}
       error={error}
