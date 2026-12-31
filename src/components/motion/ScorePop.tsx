@@ -19,7 +19,7 @@ export function ScorePop({ value, label }: { value: number; label: string }) {
       ref={scope}
       data-motion={reduce ? 'reduced' : 'full'}
       aria-live="polite"
-      className="inline-block font-display text-2xl font-bold"
+      className="inline-block font-display text-xl font-bold sm:text-2xl"
     >
       <span aria-hidden>{value}</span>
       {/* Announced politely when the score changes; a bare number would be meaningless. */}

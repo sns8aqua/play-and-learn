@@ -9,7 +9,8 @@ function Flag({ code }: { code: string }) {
       role="img"
       aria-label="Flag to identify"
       className={`fi fi-${code} rounded-xl shadow-card`}
-      style={{ width: 'min(20rem, 80vw)', aspectRatio: '4 / 3', display: 'inline-block' }}
+      // Capped by screen height too, so the four answers stay in view on a phone.
+      style={{ width: 'min(20rem, 80vw, 26dvh)', aspectRatio: '4 / 3', display: 'inline-block' }}
     />
   );
 }

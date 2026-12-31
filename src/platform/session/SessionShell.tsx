@@ -7,6 +7,7 @@ import { Scoreboard } from '@/components/Scoreboard';
 import { TurnIndicator } from '@/components/TurnIndicator';
 import { useSessionStore, type Session } from '@/platform/stores/sessionStore';
 import { GameResult } from './GameResult';
+import { useScrollToTop } from '@/platform/useScrollToTop';
 import { useBotTurns } from './useBotTurns';
 
 type Dialog = 'pause' | 'restart' | 'exit' | null;
@@ -19,6 +20,8 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
   const [dialog, setDialog] = useState<Dialog>(null);
   const { module, state, players, settings, outcome, game, personalBests } = session;
   const botTurn = useBotTurns(session, dialog !== null);
+  // Start (and the result screen) open at the top, with the title and Pause/Exit in view.
+  useScrollToTop(outcome ? 'result' : 'play');
 
   const currentId = module.selectCurrentPlayerId(state);
   const current = players.find((p) => p.id === currentId) ?? null;
@@ -37,7 +40,7 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-2 sm:gap-4">
       <header className="flex items-center justify-between gap-2">
         <h1 className="min-w-0 truncate text-xl font-bold sm:text-3xl">{game.name}</h1>
         <div className="flex shrink-0 gap-1.5 sm:gap-2">

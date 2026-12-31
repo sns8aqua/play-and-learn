@@ -10,7 +10,7 @@ function Flag({ code }: { code: string }) {
       role="img"
       aria-label="Flag of the country in the question"
       className={`fi fi-${code} rounded-xl shadow-card`}
-      style={{ width: 'min(14rem, 60vw)', aspectRatio: '4 / 3', display: 'inline-block' }}
+      style={{ width: 'min(14rem, 60vw, 24dvh)', aspectRatio: '4 / 3', display: 'inline-block' }}
     />
   );
 }

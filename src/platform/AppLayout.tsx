@@ -8,6 +8,7 @@ import { MainNav } from './MainNav';
 import { MobileMenu } from './MobileMenu';
 import { NoticeBanner } from './NoticeBanner';
 import { PwaStatus } from './pwa/PwaStatus';
+import { useScrollToTop } from './useScrollToTop';
 import { useUsageTracker } from './useUsageTracker';
 
 export function AppLayout() {
@@ -15,6 +16,7 @@ export function AppLayout() {
   useSyncThemeAttribute();
   useUsageTracker();
   const { pathname } = useLocation();
+  useScrollToTop(pathname);
   return (
     <div className="min-h-dvh md:flex">
       <a

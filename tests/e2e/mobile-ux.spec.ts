@@ -1,0 +1,52 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+// iPhone 13 viewport: the game screen must work without scrolling (R2-UX-3).
+const PHONE = { width: 390, height: 664 };
+
+async function inViewport(el: Locator) {
+  const box = (await el.boundingBox())!;
+  return box.y >= 0 && box.y + box.height <= PHONE.height;
+}
+
+async function startFlagChallenge(page: Page, names: string[]) {
+  await page.setViewportSize(PHONE);
+  await page.goto('/play/flag-challenge');
+  for (const name of names) {
+    await page.getByRole('button', { name: /Add new player/ }).click();
+    await page.getByLabel('Name').fill(name);
+    await page.getByRole('button', { name: 'Save profile & add' }).click();
+  }
+  // Start sits at the bottom of a long setup page, so the page is scrolled when it is pressed.
+  await page.getByRole('button', { name: 'Start game' }).click();
+  await expect(page.getByRole('list', { name: 'Scoreboard' })).toBeVisible();
+}
+
+test('a 4-player game fits a phone: controls and all four answers without scrolling', async ({
+  page,
+}) => {
+  await startFlagChallenge(page, ['Alexandrina Wolf', 'Maximilian Stone', 'Mia', 'Leo']);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  // The app bar gives way to the game's own controls.
+  await expect(page.getByRole('button', { name: 'Open menu' })).toHaveCount(0);
+  for (const name of ['Pause', 'Restart', 'Exit']) {
+    expect(await inViewport(page.getByRole('button', { name, exact: true }))).toBe(true);
+  }
+  const answers = page.getByRole('group', { name: 'Answers' }).getByRole('button');
+  await expect(answers).toHaveCount(4);
+  for (const a of await answers.all()) expect(await inViewport(a)).toBe(true);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  // After answering, the verdict's Next button is brought into view.
+  await answers.first().click();
+  const next = page.getByRole('button', { name: 'Next player' });
+  await expect(next).toBeVisible();
+  await expect.poll(() => inViewport(next)).toBe(true);
+
+  // Leaving the game brings the app bar back.
+  await page.getByRole('button', { name: 'Exit', exact: true }).click();
+  await page.getByRole('button', { name: 'Leave game' }).click();
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
+});

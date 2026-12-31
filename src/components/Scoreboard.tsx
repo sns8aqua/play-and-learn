@@ -10,10 +10,15 @@ interface Props {
 
 export function Scoreboard({ players, scores, currentPlayerId }: Props) {
   return (
-    <ul aria-label="Scoreboard" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+    <ul
+      aria-label="Scoreboard"
+      // Two across even on phones, so four players take two short rows instead of four tall ones.
+      className={`grid gap-2 ${players.length > 1 ? 'grid-cols-2' : ''} lg:grid-cols-4`}
+    >
       {players.map((p) => (
         <li key={p.id}>
           <PlayerCard
+            compact
             player={p}
             highlight={p.id === currentPlayerId}
             subtitle={p.profileId ? undefined : 'Guest'}

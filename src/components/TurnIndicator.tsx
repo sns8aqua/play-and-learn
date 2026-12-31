@@ -15,10 +15,10 @@ export function TurnIndicator({ player }: { player: Player | null }) {
       initial={reduce ? false : { opacity: 0, x: -24 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: reduce ? 0 : 0.25, ease: 'easeOut' }}
-      className="flex items-center justify-center gap-3 rounded-card px-4 py-3 text-xl font-bold shadow-card"
+      className="flex items-center justify-center gap-3 rounded-card px-3 py-1 text-base font-bold shadow-card sm:px-4 sm:py-3 sm:text-xl"
       style={{ backgroundColor: player.colour }}
     >
-      <span className="shrink-0 text-3xl" aria-hidden>
+      <span className="shrink-0 text-2xl sm:text-3xl" aria-hidden>
         {player.avatar}
       </span>
       {/* Dark pill: white text on the player colour fails WCAG AA for several palette colours. */}

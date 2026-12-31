@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useFocusTrap } from '@/components/useFocusTrap';
+import { useSessionStore } from '@/platform/stores/sessionStore';
 import { ThemeQuickSwitch } from '@/platform/theme/ThemeQuickSwitch';
 import { MainNav } from './MainNav';
 
@@ -21,6 +22,10 @@ export function MobileMenu() {
   const panel = useRef<HTMLDivElement>(null);
   const panelId = useId();
   useFocusTrap(open, panel, close);
+  // During a game the screen belongs to the game: it has its own Pause and Exit, so the bar hides.
+  const inGame = useSessionStore(
+    (s) => !!s.session && !s.session.outcome && pathname === `/play/${s.session.game.id}`,
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -35,6 +40,7 @@ export function MobileMenu() {
     };
   }, [open]);
 
+  if (inGame) return null;
   return (
     <>
       <header className="pal-mobile-bar sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-edge bg-surface pt-[env(safe-area-inset-top)] pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] md:hidden">

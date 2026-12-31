@@ -57,11 +57,11 @@ export function QuestionCard({
   const readAloud = useReadAloud(spoken, !answered);
   const ok = answered && isCorrect(question, answer);
   return (
-    <article aria-label="Question" className="flex flex-col gap-4">
+    <article aria-label="Question" className="flex flex-col gap-2 sm:gap-4">
       {question.image && renderImage && (
         <div className="flex justify-center">{renderImage(question.image)}</div>
       )}
-      <h2 className="text-2xl font-bold">{question.prompt}</h2>
+      <h2 className="text-xl leading-snug font-bold sm:text-2xl">{question.prompt}</h2>
       {readAloud.available && <ReadAloudButton onRead={readAloud.read} />}
       {shownHints.length > 0 && (
         <ul aria-label="Hints" className="flex flex-col gap-1 rounded-2xl bg-sky-50 p-3">
@@ -72,7 +72,7 @@ export function QuestionCard({
           ))}
         </ul>
       )}
-      <div role="group" aria-label="Answers" className="grid gap-3 sm:grid-cols-2">
+      <div role="group" aria-label="Answers" className="grid gap-2 sm:grid-cols-2 sm:gap-3">
         {question.options.map((o, i) => (
           <AnswerOption
             key={o.id}

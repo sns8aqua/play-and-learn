@@ -24,11 +24,11 @@ export function AnswerOption({ letter, label, state, disabled, onSelect }: Props
       type="button"
       disabled={disabled}
       onClick={onSelect}
-      className={`flex min-h-16 w-full items-center gap-3 rounded-2xl px-4 py-3 text-left font-display text-xl font-bold shadow-card pal-lift transition-colors disabled:cursor-default ${STYLES[state]}`}
+      className={`flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 py-1.5 text-left font-display text-lg font-bold sm:min-h-16 sm:px-4 sm:py-3 sm:text-xl shadow-card pal-lift transition-colors disabled:cursor-default ${STYLES[state]}`}
     >
       <span
         aria-hidden
-        className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white"
+        className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white sm:size-10"
       >
         {letter}
       </span>
