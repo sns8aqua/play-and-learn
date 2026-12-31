@@ -101,6 +101,21 @@ describe('PlayerSetup', () => {
     expect(useProfilesStore.getState().profiles.map((p) => p.name)).toContain('Newbie');
   });
 
+  it('folds avatar and colour away for a new player, with a free pick shown and changeable', async () => {
+    setup();
+    await userEvent.click(screen.getByRole('button', { name: /Add new player/ }));
+    const look = screen.getByText('Avatar and colour').closest('details')!;
+    expect(look.open).toBe(false);
+    await userEvent.click(screen.getByText('Avatar and colour'));
+    expect(look.open).toBe(true);
+    await userEvent.click(screen.getByRole('radio', { name: 'Avatar 🐼' }));
+    await userEvent.click(screen.getByRole('radio', { name: 'Blue' }));
+    await userEvent.type(screen.getByLabelText('Name'), 'Pia');
+    await userEvent.click(screen.getByRole('button', { name: 'Save profile & add' }));
+    const pia = useProfilesStore.getState().profiles.find((p) => p.name === 'Pia')!;
+    expect(pia).toMatchObject({ avatar: '🐼', colour: '#3b82f6' });
+  });
+
   it('shows difficulty controls only for education games and honours shared mode', async () => {
     const onStart = setup({ ...testGame, usesEducationEngine: true });
     await addGuest('Ann');

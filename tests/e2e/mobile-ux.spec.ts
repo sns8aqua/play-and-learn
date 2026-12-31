@@ -100,3 +100,16 @@ test('Smaller text shrinks the page but keeps 16px text boxes and 44px targets',
   await page.getByText('Bigger', { exact: true }).click();
   expect(await rootPx()).toBe(18);
 });
+
+test('the add-player form fits a phone with Save in view', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/play/flag-challenge');
+  await page.getByRole('button', { name: /Add new player/ }).click();
+  await page.getByLabel('Name').fill('Pia');
+  expect(await inViewport(page.getByRole('button', { name: 'Save profile & add' }))).toBe(true);
+  // Avatar and colour are one tap away.
+  await expect(page.getByRole('radiogroup', { name: 'Avatar' })).toBeHidden();
+  await page.getByText('Avatar and colour').click();
+  await expect(page.getByRole('radiogroup', { name: 'Avatar' })).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'Colour' })).toBeVisible();
+});
