@@ -5,6 +5,7 @@ import { GameIcon } from '@/components/GameIcon';
 import { GAME_CATEGORIES } from '@/core/types';
 import { GAMES, gamesByCategory } from '@/games/registry';
 import { GameBrowser } from '../GameBrowser';
+import { PlayAgain } from './PlayAgain';
 
 const CATEGORY_ICON = {
   geography: 'Globe',
@@ -31,6 +32,7 @@ export function HomePage() {
           🦄<span className="hidden sm:inline">🌈</span>
         </span>
       </header>
+      <PlayAgain />
       <nav aria-label="Categories" className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
         {GAME_CATEGORIES.map((c) => {
           const m = CATEGORY_META[c];

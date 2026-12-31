@@ -113,3 +113,19 @@ test('the add-player form fits a phone with Save in view', async ({ page }) => {
   await expect(page.getByRole('radiogroup', { name: 'Avatar' })).toBeVisible();
   await expect(page.getByRole('radiogroup', { name: 'Colour' })).toBeVisible();
 });
+
+test('Home offers Play again for a game just played', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/');
+  await expect(page.getByRole('region', { name: 'Play again' })).toHaveCount(0);
+  await startFlagChallenge(page, ['Pia']);
+  await page.getByRole('button', { name: 'Exit', exact: true }).click();
+  await page.getByRole('button', { name: 'Leave game' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  const again = page.getByRole('link', { name: 'Play Flag Challenge again' });
+  await expect(again).toBeVisible();
+  await page.screenshot({ path: 'test-results/play-again.png' });
+  await again.click();
+  await expect(page).toHaveURL(/\/play\/flag-challenge$/);
+  await expect(page.getByRole('button', { name: /Add new player/ })).toBeVisible();
+});
