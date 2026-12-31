@@ -17,14 +17,24 @@ export function ToggleRow({ label, hint, checked, disabled = false, onChange }: 
         <span className="block font-bold">{label}</span>
         {hint && <span className="block text-sm text-muted">{hint}</span>}
       </span>
-      <input
-        type="checkbox"
-        role="switch"
-        checked={checked}
-        disabled={disabled}
-        onChange={(e) => onChange(e.target.checked)}
-        className="size-11 shrink-0 accent-brand-600"
-      />
+      {/* A real checkbox (keyboard, screen readers, forms) laid invisibly over a drawn switch:
+          phones ignore the size of a native checkbox and show a small empty square. */}
+      <span className="relative inline-flex min-h-touch shrink-0 items-center">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={checked}
+          disabled={disabled}
+          onChange={(e) => onChange(e.target.checked)}
+          className="peer absolute inset-0 z-10 m-0 size-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed"
+        />
+        <span
+          aria-hidden
+          className="flex h-8 w-14 items-center rounded-full bg-slate-500 p-1 transition-colors peer-checked:bg-brand-600 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 peer-checked:*:translate-x-6"
+        >
+          <span className="size-6 rounded-full bg-white shadow transition-transform" />
+        </span>
+      </span>
     </label>
   );
 }

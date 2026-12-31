@@ -50,3 +50,18 @@ test('a 4-player game fits a phone: controls and all four answers without scroll
   await page.getByRole('button', { name: 'Leave game' }).click();
   await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
 });
+
+test('settings switches are drawn switches that toggle by tap', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/settings');
+  const sound = page.getByRole('switch', { name: /Sound/ });
+  await expect(sound).not.toBeChecked();
+  // The visible switch is a 56x32 track, not a bare native checkbox.
+  const box = (await sound.boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(56);
+  expect(box.height).toBeGreaterThanOrEqual(32);
+  await sound.click();
+  await expect(sound).toBeChecked();
+  await page.getByText('Read aloud', { exact: true }).click();
+  await expect(page.getByRole('switch', { name: /Read aloud/ })).toBeChecked();
+});
