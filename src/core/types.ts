@@ -157,7 +157,7 @@ export interface ProfileStats {
   bestByGame: Record<string, number>;
 }
 
-export type AppTheme = 'classic' | 'unicorn' | 'ocean';
+export type AppTheme = 'classic' | 'unicorn' | 'ocean' | 'minimal';
 
 export interface AppSettings {
   /** Absent in older saves/backups; rendered as Classic. */

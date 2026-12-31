@@ -109,6 +109,42 @@
       radial-gradient(ellipse at 0% 0%, #d8f2f5 0, transparent 50%),
       radial-gradient(ellipse at 100% 100%, #e0eee7 0, transparent 50%);
   }
+
+  [data-theme='minimal'] {
+    --color-canvas: #f5f5f7;
+    --color-surface: #ffffff;
+    --color-surface-soft: #f0f0f2;
+    --color-ink: #1d1d1f;
+    --color-muted: #6e6e73;
+    --color-edge: #e5e5ea;
+    --color-edge-strong: #c7c7cc;
+    --color-brand-50: #f2f2f4;
+    --color-brand-200: #d2d2d7;
+    --color-brand-500: #6e6e73;
+    --color-brand-600: #1d1d1f;
+    --color-brand-700: #000000;
+    --color-geography-100: #e8efeb;
+    --color-geography-700: #2f5d4a;
+    --color-general-100: #f1ece0;
+    --color-general-700: #6b5420;
+    --color-board-100: #f1e6e4;
+    --color-board-700: #8a3a30;
+    --color-brain-100: #ebe8f1;
+    --color-brain-700: #4f4380;
+    --color-party-100: #f1e6ec;
+    --color-party-700: #8a3a62;
+    --color-arcade-100: #e4eef2;
+    --color-arcade-700: #2a5a70;
+    --color-spirit-50: #f5f5f7;
+    --color-spirit-100: #ececef;
+    --color-spirit-500: #6e6e73;
+    --color-spirit-700: #3a3a3c;
+    --font-display:
+      -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+    --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.2);
+    --pal-canvas-art: none;
+  }
 }
 
 /* Unicorn-only finishes: keep decoration separate from readable text and game state. */
@@ -243,4 +279,56 @@ html[data-theme='unicorn'] .pal-unicorn-motif {
 .pal-theme-preview {
   background-color: var(--color-canvas);
   background-image: var(--pal-canvas-art, none);
+}
+
+/* Minimal: quiet graphite, hairlines, soft depth and frosted bars. Colour stays in game pieces. */
+html[data-theme='minimal'] {
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+html[data-theme='minimal'] h1,
+html[data-theme='minimal'] h2,
+html[data-theme='minimal'] h3,
+html[data-theme='minimal'] .pal-brand-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+html[data-theme='minimal'] .pal-game-card,
+html[data-theme='minimal'] .pal-settings-card {
+  border: 1px solid var(--color-edge);
+  border-radius: 1.25rem;
+}
+html[data-theme='minimal'] button {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+html[data-theme='minimal'] button[data-variant] {
+  border-radius: 9999px;
+  box-shadow: none;
+}
+html[data-theme='minimal'] button[data-variant='secondary'] {
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-edge-strong);
+}
+html[data-theme='minimal'] button[data-variant='secondary']:enabled:hover {
+  background: var(--color-surface-soft);
+}
+html[data-theme='minimal'] .pal-mobile-bar,
+html[data-theme='minimal'] .pal-sidebar {
+  background: rgb(255 255 255 / 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-color: var(--color-edge);
+}
+html[data-theme='minimal'] .pal-nav-item {
+  border-radius: 0.75rem;
+}
+html[data-theme='minimal'] .pal-nav-item[aria-current='page'] {
+  background: var(--color-ink);
+  color: #fff;
+}
+html[data-theme='minimal'] .pal-unicorn-sidebar-art,
+html[data-theme='minimal'] .pal-unicorn-motif {
+  display: none;
 }
