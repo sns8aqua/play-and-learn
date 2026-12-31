@@ -6,6 +6,7 @@ import { persistOptions } from './storage';
 
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'classic',
+  textSize: 'normal',
   soundOn: false,
   volume: 0.6,
   reducedMotion: 'system',

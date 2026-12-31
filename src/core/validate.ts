@@ -7,6 +7,7 @@ import type {
   GameRecord,
   Profile,
   ProfileStats,
+  TextSize,
 } from './types';
 import { MAX_DAY_MS, MAX_GAMES_PER_DAY, MAX_PLAYS, type DayUsage, type UsageData } from './usage';
 
@@ -39,10 +40,14 @@ export const isProfileList = (v: unknown): v is Profile[] => Array.isArray(v) &&
 export const isAppTheme = (v: unknown): v is AppTheme =>
   v === 'classic' || v === 'unicorn' || v === 'ocean' || v === 'minimal';
 
+export const isTextSize = (v: unknown): v is TextSize =>
+  v === 'small' || v === 'normal' || v === 'large';
+
 export function isAppSettings(v: unknown): v is AppSettings {
   return (
     isObject(v) &&
     (v.theme === undefined || isAppTheme(v.theme)) &&
+    (v.textSize === undefined || isTextSize(v.textSize)) &&
     typeof v.soundOn === 'boolean' &&
     isNum(v.volume) &&
     v.volume >= 0 &&

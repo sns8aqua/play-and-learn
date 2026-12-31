@@ -229,3 +229,23 @@ describe('backup', () => {
     expect(isAppSettings({})).toBe(false);
   });
 });
+
+describe('text size setting', () => {
+  const base = {
+    soundOn: false,
+    volume: 0.6,
+    reducedMotion: 'system',
+    readAloud: false,
+    difficultyMode: 'individual',
+    snakesExactRoll: false,
+  };
+  it('is optional, so older saves and backups stay valid', () => {
+    expect(isAppSettings(base)).toBe(true);
+  });
+  it.each(['small', 'normal', 'large'])('accepts %s', (textSize) => {
+    expect(isAppSettings({ ...base, textSize })).toBe(true);
+  });
+  it.each(['huge', 12, '', null])('rejects %s', (textSize) => {
+    expect(isAppSettings({ ...base, textSize })).toBe(false);
+  });
+});

@@ -3,7 +3,8 @@ import type { ComponentType } from 'react';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type AgeGroup = '4-6' | '7-9' | '10-12' | '13+' | 'adult';
 
-export type GameCategory = 'geography' | 'general' | 'board' | 'brain' | 'party' | 'arcade' | 'little';
+export type GameCategory =
+  'geography' | 'general' | 'board' | 'brain' | 'party' | 'arcade' | 'little';
 
 export const GAME_CATEGORIES: readonly GameCategory[] = [
   'geography',
@@ -159,10 +160,14 @@ export interface ProfileStats {
 }
 
 export type AppTheme = 'classic' | 'unicorn' | 'ocean' | 'minimal';
+/** Scales all text and spacing: 87.5%, 100% or 112.5% of the normal size. */
+export type TextSize = 'small' | 'normal' | 'large';
 
 export interface AppSettings {
   /** Absent in older saves/backups; rendered as Classic. */
   theme?: AppTheme;
+  /** Absent in older saves/backups; rendered as normal. */
+  textSize?: TextSize;
   soundOn: boolean;
   volume: number; // 0..1
   reducedMotion: 'system' | 'on' | 'off';

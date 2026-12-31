@@ -296,11 +296,11 @@ html[data-theme='minimal'] {
 }
 /* Smaller, lighter type than the other themes: easier on the eyes, less bulky. */
 html[data-theme='minimal'] {
-  font-size: 93.75%;
+  font-size: calc(93.75% * var(--pal-text-scale));
 }
 @media (min-width: 640px) {
   html[data-theme='minimal'] {
-    font-size: 100%;
+    font-size: calc(100% * var(--pal-text-scale));
   }
 }
 html[data-theme='minimal'] h1,

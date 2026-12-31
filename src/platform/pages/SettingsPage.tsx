@@ -3,6 +3,7 @@ import { Button } from '@/components/Button';
 import type { AppSettings } from '@/core/types';
 import { BackupSection } from '@/platform/settings/BackupSection';
 import { ProfilesManager } from '@/platform/settings/ProfilesManager';
+import { TextSizePicker } from '@/platform/settings/TextSizePicker';
 import { ThemePicker } from '@/platform/settings/ThemePicker';
 import { SettingsCard, ToggleRow } from '@/platform/settings/ToggleRow';
 import { speechSupported } from '@/platform/speech/speech';
@@ -63,6 +64,7 @@ export function SettingsPage() {
       </SettingsCard>
 
       <SettingsCard title="Display">
+        <TextSizePicker />
         <ThemePicker />
         <label className="flex flex-col gap-1 font-bold">
           Reduced motion

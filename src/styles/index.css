@@ -56,20 +56,44 @@
   --radius-card: 1.25rem;
   --shadow-card: 0 4px 14px -4px rgb(30 27 75 / 0.18);
   --shadow-pop: 0 12px 32px -8px rgb(30 27 75 / 0.35);
-  --spacing-touch: 3rem;
+  /* Never under 44px, even with the smallest text size. */
+  --spacing-touch: max(3rem, 44px);
 }
 
 /* Landscape on a short, wide screen (phone sideways, small tablet): boards sit beside their controls. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 760px) and (min-width: 600px));
 
 /* Phones use the browser's own text size (100%, normally 16px, and it follows the user's
-   setting); tablets and desktops step up to 18px. Everything sized in rem scales with it. */
+   setting); tablets and desktops step up to 18px. Everything sized in rem scales with it, and
+   the Text size setting multiplies it (Smaller 87.5%, Bigger 112.5%). */
 html {
-  font-size: 100%;
+  --pal-text-scale: 1;
+  font-size: calc(100% * var(--pal-text-scale));
+}
+html[data-text-size='small'] {
+  --pal-text-scale: 0.875;
+}
+html[data-text-size='large'] {
+  --pal-text-scale: 1.125;
 }
 @media (min-width: 640px) {
   html {
-    font-size: 112.5%;
+    font-size: calc(112.5% * var(--pal-text-scale));
+  }
+}
+/* iPhones zoom into any text box whose text is under 16px, so boxes keep 16px on phones. */
+@media (max-width: 639.98px) {
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+}
+
+/* Phones: the sticky top bar must never cover what is scrolled to or focused (WCAG 2.4.11). */
+@media (max-width: 767.98px) {
+  html {
+    scroll-padding-top: calc(4rem + env(safe-area-inset-top));
   }
 }
 

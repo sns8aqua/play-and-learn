@@ -65,3 +65,38 @@ test('settings switches are drawn switches that toggle by tap', async ({ page })
   await page.getByText('Read aloud', { exact: true }).click();
   await expect(page.getByRole('switch', { name: /Read aloud/ })).toBeChecked();
 });
+
+test('Smaller text shrinks the page but keeps 16px text boxes and 44px targets', async ({
+  page,
+}) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/settings');
+  const rootPx = () =>
+    page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  expect(await rootPx()).toBe(16);
+  await page.getByText('Smaller', { exact: true }).click();
+  expect(await rootPx()).toBe(14);
+  await page.reload();
+  expect(await rootPx()).toBe(14);
+
+  // Every control on Settings still has a 44px target.
+  const small = await page.evaluate(
+    () =>
+      [...document.querySelectorAll<HTMLElement>('main button, main select, main [role="switch"]')]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.height < 44).length,
+  );
+  expect(small).toBe(0);
+
+  // iPhones zoom into text boxes under 16px.
+  await page.goto('/play/flag-challenge');
+  await page.getByRole('button', { name: /Add new player/ }).click();
+  const box = await page
+    .getByLabel('Name')
+    .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(box).toBeGreaterThanOrEqual(16);
+
+  await page.goto('/settings');
+  await page.getByText('Bigger', { exact: true }).click();
+  expect(await rootPx()).toBe(18);
+});

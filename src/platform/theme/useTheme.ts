@@ -8,3 +8,11 @@ export function useSyncThemeAttribute(): void {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 }
+
+/** `data-text-size` on <html> scales the root font size (see index.css). */
+export function useSyncTextSizeAttribute(): void {
+  const size = useSettingsStore((s) => s.settings.textSize ?? 'normal');
+  useLayoutEffect(() => {
+    document.documentElement.dataset.textSize = size;
+  }, [size]);
+}

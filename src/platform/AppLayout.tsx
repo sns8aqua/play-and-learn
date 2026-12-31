@@ -3,7 +3,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { useSyncMotionAttribute } from '@/platform/motion/useMotion';
 import { ThemeQuickSwitch } from '@/platform/theme/ThemeQuickSwitch';
-import { useSyncThemeAttribute } from '@/platform/theme/useTheme';
+import { useSyncTextSizeAttribute, useSyncThemeAttribute } from '@/platform/theme/useTheme';
 import { MainNav } from './MainNav';
 import { MobileMenu } from './MobileMenu';
 import { NoticeBanner } from './NoticeBanner';
@@ -14,6 +14,7 @@ import { useUsageTracker } from './useUsageTracker';
 export function AppLayout() {
   useSyncMotionAttribute();
   useSyncThemeAttribute();
+  useSyncTextSizeAttribute();
   useUsageTracker();
   const { pathname } = useLocation();
   useScrollToTop(pathname);
