@@ -104,9 +104,17 @@ export function Dice({ value, disabled, onRoll, onRollingChange, label = 'Roll d
           rolling ? 'Dice rolling' : value ? `Dice shows ${value}` : 'Dice not rolled yet'
         }
         className="shrink-0 p-2"
-        style={{ width: SIZE + 16, height: SIZE + 16, perspective: 500 }}
+        style={{
+          width: SIZE + 16,
+          height: SIZE + 16,
+          perspective: 500,
+          WebkitPerspective: 500,
+        }}
       >
-        <motion.div animate={hop} style={{ transformStyle: 'preserve-3d' }}>
+        <motion.div
+          animate={hop}
+          style={{ transformStyle: 'preserve-3d', WebkitTransformStyle: 'preserve-3d' }}
+        >
           <motion.div
             data-testid="die"
             initial={false}
@@ -118,6 +126,8 @@ export function Dice({ value, disabled, onRoll, onRollingChange, label = 'Roll d
               width: SIZE,
               height: SIZE,
               transformStyle: 'preserve-3d',
+              WebkitTransformStyle: 'preserve-3d',
+              willChange: 'transform',
               position: 'relative',
             }}
           >
@@ -129,6 +139,7 @@ export function Dice({ value, disabled, onRoll, onRollingChange, label = 'Roll d
                 style={{
                   transform: `${FACES[n]!.place} translateZ(${HALF}px)`,
                   backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
                 }}
               >
                 <Pips face={n} />

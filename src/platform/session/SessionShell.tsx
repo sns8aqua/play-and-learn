@@ -38,17 +38,35 @@ export function SessionShell({ session, onExit }: { session: Session; onExit: ()
 
   return (
     <div className="flex flex-col gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold sm:text-3xl">{game.name}</h1>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" aria-label="Pause" onClick={() => setDialog('pause')}>
-            <Pause aria-hidden /> Pause
+      <header className="flex items-center justify-between gap-2">
+        <h1 className="min-w-0 truncate text-xl font-bold sm:text-3xl">{game.name}</h1>
+        <div className="flex shrink-0 gap-1.5 sm:gap-2">
+          <Button
+            variant="secondary"
+            aria-label="Pause"
+            className="px-2.5 text-base sm:px-5 sm:text-lg"
+            onClick={() => setDialog('pause')}
+          >
+            <Pause aria-hidden />
+            <span className="hidden sm:inline">Pause</span>
           </Button>
-          <Button variant="secondary" aria-label="Restart" onClick={() => setDialog('restart')}>
-            <RotateCcw aria-hidden /> Restart
+          <Button
+            variant="secondary"
+            aria-label="Restart"
+            className="px-2.5 text-base sm:px-5 sm:text-lg"
+            onClick={() => setDialog('restart')}
+          >
+            <RotateCcw aria-hidden />
+            <span className="hidden sm:inline">Restart</span>
           </Button>
-          <Button variant="secondary" aria-label="Exit" onClick={() => setDialog('exit')}>
-            <LogOut aria-hidden /> Exit
+          <Button
+            variant="secondary"
+            aria-label="Exit"
+            className="px-2.5 text-base sm:px-5 sm:text-lg"
+            onClick={() => setDialog('exit')}
+          >
+            <LogOut aria-hidden />
+            <span className="hidden sm:inline">Exit</span>
           </Button>
         </div>
       </header>

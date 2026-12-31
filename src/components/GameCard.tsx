@@ -3,7 +3,7 @@ import { CategoryChip } from './CategoryChip';
 import { Button } from './Button';
 import { GameIcon } from './GameIcon';
 import { CATEGORY_META } from './categories';
-import { Users, Clock } from 'lucide-react';
+import { Users, Clock, Play } from 'lucide-react';
 
 interface Props {
   game: GameDefinition;
@@ -51,8 +51,9 @@ export function GameCard({ game, onPlay }: Props) {
       </div>
       <div className="col-start-3 row-span-2 row-start-1 sm:col-span-2 sm:col-start-1 sm:row-span-1 sm:row-start-3 sm:grid">
         {playable ? (
-          <Button onClick={() => onPlay?.(game)} className="px-4 sm:px-5">
-            Play
+          <Button aria-label="Play" onClick={() => onPlay?.(game)} className="px-3 sm:px-5">
+            <Play aria-hidden fill="currentColor" size={22} />
+            <span className="hidden sm:inline">Play</span>
           </Button>
         ) : (
           <span className="inline-block rounded-full bg-surface-soft px-3 py-1 text-center text-sm font-bold text-muted sm:self-start sm:justify-self-start">
