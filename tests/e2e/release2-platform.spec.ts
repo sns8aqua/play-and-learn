@@ -29,7 +29,15 @@ test('one person plays against the computer; the computer is never on the leader
     if (await page.getByRole('region', { name: 'Result' }).count()) break;
     const mine = page.getByRole('button', { name: 'Draw for Ann', exact: true });
     if (await mine.isVisible()) await mine.click();
-    else await expect(page.getByText('Computer is thinking…')).toBeVisible();
+    // The computer is thinking, or its move just ended the game (R2-QA-2: waiting for "thinking"
+    // alone failed whenever the computer's last move finished the game).
+    else
+      await expect(
+        page
+          .getByText('Computer is thinking…')
+          .or(mine)
+          .or(page.getByRole('region', { name: 'Result' })),
+      ).toBeVisible();
     await page.waitForTimeout(300);
   }
   await expect(page.getByRole('region', { name: 'Result' })).toBeVisible({ timeout: 10_000 });
