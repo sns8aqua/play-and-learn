@@ -45,7 +45,7 @@ export function SettingsCard({ title, children }: { title: string; children: Rea
       aria-label={title}
       className="pal-settings-card flex flex-col gap-3 rounded-card bg-surface p-4 shadow-card"
     >
-      <h2 className="text-2xl font-bold">{title}</h2>
+      <h2 className="text-xl font-bold sm:text-2xl">{title}</h2>
       {children}
     </section>
   );

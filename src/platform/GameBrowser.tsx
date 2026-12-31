@@ -92,7 +92,7 @@ function Section({
   if (games.length === 0 && !empty) return null;
   return (
     <section aria-label={title}>
-      <h2 className="mb-3 text-2xl font-bold">{title}</h2>
+      <h2 className="mb-3 text-xl font-bold sm:text-2xl">{title}</h2>
       {games.length === 0 ? (
         <p className="text-muted">{empty}</p>
       ) : (

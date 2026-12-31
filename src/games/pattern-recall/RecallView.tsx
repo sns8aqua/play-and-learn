@@ -66,7 +66,7 @@ export function RecallView({
         <p aria-live="polite" className="min-h-6 text-xl font-bold">
           {turnOverMessage(state, players)}
         </p>
-        <h2 className="text-2xl font-bold">{mover.name}, get ready!</h2>
+        <h2 className="text-xl font-bold sm:text-2xl">{mover.name}, get ready!</h2>
         <p className="text-muted">
           Watch the tiles light up, then press them in the same order. The pattern starts with{' '}
           {config.start} {config.start === 1 ? 'tile' : 'tiles'} and grows each time you get it

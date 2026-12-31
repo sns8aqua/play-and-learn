@@ -40,7 +40,7 @@ export function FestivalsPage() {
             >
               <ContentImage kind="festivals" id={f.id} alt={f.visual} fallback={f.name} />
               <div className="px-1 pb-1">
-                <h2 className="text-2xl font-bold">{f.name}</h2>
+                <h2 className="text-xl font-bold sm:text-2xl">{f.name}</h2>
                 <p className="text-muted">{f.summary}</p>
                 <p className="mt-1 text-sm font-bold text-spirit-700">{f.when}</p>
               </div>

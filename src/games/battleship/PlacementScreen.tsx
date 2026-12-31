@@ -43,7 +43,7 @@ export function PlacementScreen({ state, me, dispatch }: Props) {
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
-      <h2 className="text-2xl font-bold">{me.name}, place your fleet</h2>
+      <h2 className="text-xl font-bold sm:text-2xl">{me.name}, place your fleet</h2>
       <p className="text-muted">
         Pick a ship, choose across or down, then tap the square for its front end.
       </p>

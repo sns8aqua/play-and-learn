@@ -63,7 +63,7 @@ export function Chip({ children }: { children: ReactNode }) {
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2 rounded-card bg-surface p-5 shadow-card">
-      <h2 className="text-2xl font-bold text-spirit-700">{title}</h2>
+      <h2 className="text-xl font-bold sm:text-2xl text-spirit-700">{title}</h2>
       {children}
     </section>
   );

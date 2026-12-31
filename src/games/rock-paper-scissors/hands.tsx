@@ -31,7 +31,7 @@ export function HandPicker({
 }) {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-4 text-center">
-      <h2 className="text-2xl font-bold">{player.name}, pick in secret</h2>
+      <h2 className="text-xl font-bold sm:text-2xl">{player.name}, pick in secret</h2>
       <div role="group" aria-label="Your pick" className="grid gap-3 sm:grid-cols-3">
         {HANDS.map((hand) => (
           <Button

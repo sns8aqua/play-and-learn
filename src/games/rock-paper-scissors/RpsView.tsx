@@ -15,7 +15,7 @@ import { HandBadge, HandPicker } from './hands';
 function LengthPicker({ onPick }: { onPick: (bestOf: number) => void }) {
   return (
     <section aria-label="Match length" className="mx-auto flex w-full max-w-md flex-col gap-3">
-      <h2 className="text-center text-2xl font-bold">How long should the match be?</h2>
+      <h2 className="text-center text-xl font-bold sm:text-2xl">How long should the match be?</h2>
       <p className="text-center text-muted">Ties are played again and do not count.</p>
       <div role="group" aria-label="Match lengths" className="grid grid-cols-2 gap-3">
         {BEST_OF_OPTIONS.map((bestOf) => (
@@ -66,7 +66,7 @@ function Reveal({
           );
         })}
       </ul>
-      <h3 className="text-2xl font-bold">
+      <h3 className="text-xl font-bold sm:text-2xl">
         {winner ? `${winner.name} wins the round!` : "It's a tie! Play that round again."}
       </h3>
       <Button autoFocus onClick={onNext}>

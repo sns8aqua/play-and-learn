@@ -77,7 +77,7 @@ export function GuesserPicker({
 }) {
   return (
     <section aria-label="Who guessed it?" className="mx-auto flex w-full max-w-md flex-col gap-3">
-      <h2 className="text-center text-2xl font-bold">Who guessed it?</h2>
+      <h2 className="text-center text-xl font-bold sm:text-2xl">Who guessed it?</h2>
       <div role="group" aria-label="Guessers" className="grid gap-3 sm:grid-cols-2">
         {guessers.map((g) => (
           <Button key={g.id} variant="secondary" silent onClick={() => onPick(g.id)}>

@@ -115,7 +115,7 @@ export function TttView({
           aria-live="polite"
           className="flex flex-col items-center gap-3 rounded-2xl bg-amber-50 p-4 ring-2 ring-amber-500"
         >
-          <h3 className="text-2xl font-bold">
+          <h3 className="text-xl font-bold sm:text-2xl">
             {roundWinner ? `${roundWinner.name} wins the round!` : 'This round is a draw.'}
           </h3>
           {/* Between rounds nobody is on turn, so whoever holds the device continues. */}

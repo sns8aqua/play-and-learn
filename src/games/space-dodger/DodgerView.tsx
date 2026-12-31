@@ -27,7 +27,7 @@ export function DodgerView({
     if (autoCalm) return null;
     return (
       <div className="mx-auto flex max-w-md flex-col gap-3 text-center">
-        <h2 className="text-2xl font-bold">{mover.name}, pick a mode for everyone</h2>
+        <h2 className="text-xl font-bold sm:text-2xl">{mover.name}, pick a mode for everyone</h2>
         <Button autoFocus onClick={() => choose('normal')}>
           <Rocket aria-hidden /> Normal
         </Button>

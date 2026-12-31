@@ -11,7 +11,7 @@ export function SizePicker({
 }) {
   return (
     <section aria-label="Board size" className="mx-auto flex w-full max-w-md flex-col gap-3">
-      <h2 className="text-center text-2xl font-bold">Pick a board size</h2>
+      <h2 className="text-center text-xl font-bold sm:text-2xl">Pick a board size</h2>
       <p className="text-center text-slate-600">
         {playerName ? `${playerName} chooses for everyone.` : 'Choose how many cards to play with.'}
       </p>

@@ -29,7 +29,7 @@ export function MapExplorerView({
       <p className="font-bold text-slate-600">
         Question {state.asked + 1} of {state.totalQuestions} · {player.name}&apos;s turn
       </p>
-      <h2 className="flex items-center gap-2 text-2xl font-bold">
+      <h2 className="flex items-center gap-2 text-xl font-bold sm:text-2xl">
         <MapPinned aria-hidden className="shrink-0" />
         <span>
           {player.name}, find <strong className="text-brand-700">{target.name}</strong> on the map

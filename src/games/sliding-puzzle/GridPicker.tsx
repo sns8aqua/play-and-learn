@@ -11,7 +11,7 @@ export function GridPicker({
 }) {
   return (
     <section aria-label="Grid size" className="mx-auto flex w-full max-w-md flex-col gap-3">
-      <h2 className="text-center text-2xl font-bold">Pick a puzzle size</h2>
+      <h2 className="text-center text-xl font-bold sm:text-2xl">Pick a puzzle size</h2>
       <p className="text-center text-muted">
         {playerName ? `${playerName} chooses for everyone.` : 'Choose how big the puzzle is.'}{' '}
         Everyone solves the same puzzle, one after another.

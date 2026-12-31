@@ -44,7 +44,7 @@ export function GodsPage() {
             >
               <ContentImage kind="gods" id={g.id} alt={g.visual} fallback={g.name} />
               <div className="px-1 pb-1">
-                <h2 className="text-2xl font-bold">{g.name}</h2>
+                <h2 className="text-xl font-bold sm:text-2xl">{g.name}</h2>
                 <p lang="ta" className="text-spirit-700">
                   {g.tamilName}
                 </p>

@@ -65,7 +65,7 @@ export function HotPotatoView({
       <LivesList players={state.order.map((id) => byId.get(id)!)} lives={state.lives} />
       {state.phase === 'ready' && (
         <section aria-label="Get ready" className="flex flex-col items-center gap-3 text-center">
-          <h2 className="text-2xl font-bold">{holder.name} starts</h2>
+          <h2 className="text-xl font-bold sm:text-2xl">{holder.name} starts</h2>
           <p className="text-muted">
             Nobody knows how long the fuse is. Pass the device on quickly!
           </p>

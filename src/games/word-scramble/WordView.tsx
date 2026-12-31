@@ -40,7 +40,7 @@ export function WordView({
         aria-label="Word puzzle"
         className="flex flex-col gap-4"
       >
-        <h2 className="text-2xl font-bold">Unscramble the letters</h2>
+        <h2 className="text-xl font-bold sm:text-2xl">Unscramble the letters</h2>
         <p className="font-bold text-muted">
           Category: {question.category} · {word.length} letters
         </p>

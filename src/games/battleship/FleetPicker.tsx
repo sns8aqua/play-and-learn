@@ -14,7 +14,7 @@ export function FleetPicker({
 }) {
   return (
     <section aria-label="Choose the fleet" className="mx-auto flex w-full max-w-md flex-col gap-3">
-      <h2 className="text-2xl font-bold">{player.name}, choose the fleet</h2>
+      <h2 className="text-xl font-bold sm:text-2xl">{player.name}, choose the fleet</h2>
       {ORDER.map((id) => {
         const f = FLEETS[id];
         return (
