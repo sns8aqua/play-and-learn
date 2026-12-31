@@ -3,6 +3,7 @@ import { DEFAULT_SETTINGS, useSettingsStore } from '@/platform/stores/settingsSt
 import { useHistoryStore } from '@/platform/stores/historyStore';
 import { useNoticeStore } from '@/platform/stores/notices';
 import { useProfilesStore } from '@/platform/stores/profilesStore';
+import { useUsageStore } from '@/platform/stores/usageStore';
 import { useSessionStore } from '@/platform/stores/sessionStore';
 
 export const testGame: GameDefinition = {
@@ -26,5 +27,6 @@ export function resetStores() {
   useSettingsStore.setState({ settings: DEFAULT_SETTINGS });
   useHistoryStore.setState({ records: [], aggregates: {} });
   useSessionStore.setState({ session: null, rejection: null });
+  useUsageStore.setState({ days: {} });
   useNoticeStore.setState({ notices: [] });
 }

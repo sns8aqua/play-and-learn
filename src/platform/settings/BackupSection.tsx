@@ -3,6 +3,7 @@ import { Download, RotateCcw, Upload } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { createBackup, parseBackup, type BackupData } from '@/core/backup';
+import { useUsageStore } from '@/platform/stores/usageStore';
 import { useHistoryStore } from '@/platform/stores/historyStore';
 import { useProfilesStore } from '@/platform/stores/profilesStore';
 import { useSessionStore } from '@/platform/stores/sessionStore';
@@ -60,6 +61,7 @@ export function BackupSection() {
     useProfilesStore.getState().replaceAll([]);
     useSettingsStore.getState().reset();
     useHistoryStore.getState().reset();
+    useUsageStore.getState().reset();
     useSessionStore.getState().exit();
     setConfirmReset(false);
     setMessage({ ok: true, text: 'All data was erased.' });

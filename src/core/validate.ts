@@ -8,6 +8,7 @@ import type {
   Profile,
   ProfileStats,
 } from './types';
+import { MAX_DAY_MS, MAX_GAMES_PER_DAY, MAX_PLAYS, type DayUsage, type UsageData } from './usage';
 
 export const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -107,4 +108,30 @@ export function isHistoryData(v: unknown): v is HistoryData {
     isObject(v.aggregates) &&
     Object.values(v.aggregates).every(isStats)
   );
+}
+
+const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
+const isCount = (v: unknown, max: number): v is number =>
+  typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max;
+
+function isDayUsage(v: unknown): v is DayUsage {
+  if (!isObject(v) || !isCount(v.ms, MAX_DAY_MS) || !isObject(v.games)) return false;
+  const entries = Object.entries(v.games);
+  return (
+    entries.length <= MAX_GAMES_PER_DAY &&
+    entries.every(
+      ([id, g]) =>
+        id.length > 0 &&
+        id.length <= 64 &&
+        isObject(g) &&
+        isCount(g.plays, MAX_PLAYS) &&
+        isCount(g.ms, MAX_DAY_MS),
+    )
+  );
+}
+
+export function isUsageData(v: unknown): v is UsageData {
+  if (!isObject(v) || !isObject(v.days)) return false;
+  const entries = Object.entries(v.days);
+  return entries.length <= 10 && entries.every(([k, d]) => DAY_KEY.test(k) && isDayUsage(d));
 }

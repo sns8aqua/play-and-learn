@@ -8,10 +8,12 @@ import { MainNav } from './MainNav';
 import { MobileMenu } from './MobileMenu';
 import { NoticeBanner } from './NoticeBanner';
 import { PwaStatus } from './pwa/PwaStatus';
+import { useUsageTracker } from './useUsageTracker';
 
 export function AppLayout() {
   useSyncMotionAttribute();
   useSyncThemeAttribute();
+  useUsageTracker();
   const { pathname } = useLocation();
   return (
     <div className="min-h-dvh md:flex">

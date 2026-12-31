@@ -6,6 +6,7 @@ import { GAMES } from '@/games/registry';
 import { useHistoryStore } from '@/platform/stores/historyStore';
 import { useProfilesStore } from '@/platform/stores/profilesStore';
 import { LeaderboardTable } from './LeaderboardTable';
+import { UsageSummary } from './UsageSummary';
 
 const PERIODS: { id: Period; label: string }[] = [
   { id: 'all', label: 'All time' },
@@ -64,6 +65,7 @@ export function LeaderboardPage() {
   return (
     <div className="flex flex-col gap-5">
       <h1 className="text-3xl font-bold sm:text-4xl">Leaderboard</h1>
+      <UsageSummary />
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <select
           aria-label="Game"

@@ -11,6 +11,7 @@ import type {
   Rng,
 } from '@/core/types';
 import { useHistoryStore } from './historyStore';
+import { useUsageStore } from './usageStore';
 
 export interface Session {
   game: GameDefinition;
@@ -75,8 +76,10 @@ function init(
 export const useSessionStore = create<SessionState>((set, get) => ({
   session: null,
   rejection: null,
-  start: (game, module, players, settings, seed = freshSeed()) =>
-    set({ session: init(game, module, players, settings, seed), rejection: null }),
+  start: (game, module, players, settings, seed = freshSeed()) => {
+    useUsageStore.getState().addPlay(Date.now(), game.id);
+    set({ session: init(game, module, players, settings, seed), rejection: null });
+  },
   dispatch: (playerId, action) => {
     const { session } = get();
     if (!session || session.outcome) return false;
