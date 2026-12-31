@@ -31,14 +31,14 @@ export function HomePage() {
           🦄<span className="hidden sm:inline">🌈</span>
         </span>
       </header>
-      <nav aria-label="Categories" className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-7">
+      <nav aria-label="Categories" className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
         {GAME_CATEGORIES.map((c) => {
           const m = CATEGORY_META[c];
           return (
             <Link
               key={c}
               to={m.path}
-              className={`flex min-h-touch flex-col items-center gap-1 rounded-card p-4 text-center font-display text-lg font-bold shadow-card ${m.soft} ${m.text}`}
+              className={`flex min-h-touch flex-col items-center gap-1 rounded-card p-4 max-sm:last:col-span-2 text-center font-display text-lg font-bold shadow-card ${m.soft} ${m.text}`}
             >
               <GameIcon name={CATEGORY_ICON[c]} size={32} />
               {m.label}

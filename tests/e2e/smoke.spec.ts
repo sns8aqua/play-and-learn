@@ -83,3 +83,25 @@ test('game cards are compact rows on phones and full cards on desktop', async ({
   expect(desktop.b.y).toBeGreaterThan(desktop.h.y + desktop.h.height);
   expect(desktop.b.width).toBeGreaterThan(desktop.c.width * 0.8);
 });
+
+test('tablet (sidebar visible): game names are not cut off and cards are one per row', async ({
+  page,
+}) => {
+  for (const width of [768, 900, 1023]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const names = page.locator('article h3');
+    const count = await names.count();
+    expect(count).toBeGreaterThan(10);
+    const cut = await names.evaluateAll((els) =>
+      els.filter((el) => el.scrollWidth > el.clientWidth).map((el) => el.textContent),
+    );
+    expect(cut, `names cut off at ${width}px`).toEqual([]);
+    // One card per row: the first two cards sit one under the other.
+    const [a, b] = await Promise.all([
+      page.locator('article').nth(0).boundingBox(),
+      page.locator('article').nth(1).boundingBox(),
+    ]);
+    expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1);
+  }
+});
